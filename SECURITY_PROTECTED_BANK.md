@@ -1,0 +1,89 @@
+# Protección de «Preguntas reales examen final 2026»
+
+## Objetivo
+
+La tarjeta de este banco se protege de forma independiente. Los demás bancos del simulador conservan su funcionamiento público actual.
+
+La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegador: la contraseña y las 21 preguntas viven en Firebase Secret Manager. Una Cloud Function valida la contraseña y recién entonces entrega las preguntas a la sesión que las solicita.
+
+## Qué queda protegido
+
+- La contraseña no está escrita en `index.html`, en los archivos JavaScript ni en GitHub.
+- El archivo del banco no debe estar publicado en `data/` ni incluido en el repositorio.
+- La función exige una sesión Firebase autenticada, valida la contraseña en el servidor y aplica un límite de cinco intentos fallidos por combinación de sesión/IP, con bloqueo de 15 minutos.
+- La tarjeta mantiene su rótulo y los otros bancos no solicitan contraseña.
+
+## Requisitos previos para desplegar
+
+1. Tener Node.js 22 y Firebase CLI instalados.
+2. Tener acceso de propietario o editor al proyecto Firebase `esbas-2026`.
+3. Habilitar **Authentication > Sign-in method > Anonymous** en Firebase Console. El acceso anónimo se usa para identificar y limitar los intentos de visitantes públicos; no sustituye a la contraseña.
+4. Recuperar el archivo JSON original de las 21 preguntas, por ejemplo `preguntas_esbas_21(1).json`. No volver a subirlo a GitHub.
+
+## Configurar los secretos
+
+Desde la carpeta raíz del repositorio, ejecutar:
+
+```powershell
+firebase functions:secrets:set ESBAS_EXAM_PASSWORD --project esbas-2026
+```
+
+Cuando Firebase lo solicite, ingresar una contraseña NUEVA de al menos 16 caracteres. No reutilizar un PIN de cuatro dígitos ni una contraseña usada en otros servicios. No compartirla en chats ni guardarla en el repositorio.
+
+Luego, convertir el JSON original a una sola línea para facilitar su pegado en Secret Manager:
+
+```powershell
+$bankPath = "C:\RUTA\preguntas_esbas_21(1).json"
+$bankCompact = Get-Content $bankPath -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 20 -Compress
+Set-Clipboard -Value $bankCompact
+firebase functions:secrets:set ESBAS_EXAM_BANK_JSON --project esbas-2026
+```
+
+Cuando Firebase solicite el valor de `ESBAS_EXAM_BANK_JSON`, pegar el contenido del portapapeles y confirmar. Después, vaciar el portapapeles:
+
+```powershell
+Set-Clipboard -Value ""
+```
+
+El valor de este secreto debe ser el arreglo JSON completo con los campos `pregunta`, `alternativas.A`, `alternativas.B`, `alternativas.C`, `alternativas.D` y `respuesta_correcta`.
+
+## Desplegar la función
+
+```powershell
+cd functions
+npm install
+cd ..
+firebase deploy --only functions:getProtectedRealFinal2026Bank --project esbas-2026
+```
+
+Se despliega únicamente la función nueva `getProtectedRealFinal2026Bank`; no se debe ejecutar un despliegue global de todas las funciones porque el código fuente de las funciones anteriores no está en este repositorio.
+
+## Verificación posterior
+
+1. Abrir la página publicada y seleccionar la tarjeta protegida.
+2. Comprobar que solicita contraseña.
+3. Probar una contraseña incorrecta: no debe mostrar preguntas.
+4. Probar la contraseña correcta: debe cargar el banco y permitir iniciar el simulacro.
+5. Abrir la dirección antigua del JSON: debe devolver 404 después de retirar el archivo del repositorio.
+6. Probar cinco contraseñas erróneas: la función debe bloquear nuevos intentos durante 15 minutos.
+
+## Retirar el archivo del historial de Git
+
+Borrar el archivo de la rama actual no elimina las versiones anteriores. Para retirar ese archivo de los commits históricos se necesita reescribir el historial local y hacer un force-push. GitHub advierte que también pueden quedar copias en clones, forks y cachés; los compañeros que hayan clonado el repositorio deben limpiar sus copias. Consulta la guía oficial: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+
+Después de confirmar que los secretos ya están guardados en Firebase, ejecutar desde una copia local del repositorio (con `git-filter-repo` 2.47 o posterior):
+
+```powershell
+git clone https://github.com/SOMERITO/Simulacro-ESBAS-2026.git
+cd Simulacro-ESBAS-2026
+git filter-repo --sensitive-data-removal --invert-paths --path data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json
+git remote add origin https://github.com/SOMERITO/Simulacro-ESBAS-2026.git
+git push --force --all origin
+git push --force --tags origin
+```
+
+Este paso cambia los identificadores de los commits y exige que cualquier clon existente se sincronice con la nueva historia. No debe ejecutarse hasta confirmar que las preguntas ya están guardadas en Firebase Secret Manager.
+
+## Límites reales
+
+Una persona que obtenga la contraseña puede compartirla. Después de un desbloqueo correcto, las preguntas necesariamente se descargan a la memoria del navegador autorizado y podrían copiarse desde las herramientas de desarrollo. La medida impide que alguien obtenga el banco directamente desde los archivos públicos o sin conocer la contraseña; no impide la redistribución por parte de una persona autorizada.
