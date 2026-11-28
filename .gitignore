@@ -1,0 +1,8 @@
+# Secretos y archivos locales del banco protegido
+data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json
+functions/node_modules/
+functions/.env*
+.env*
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
