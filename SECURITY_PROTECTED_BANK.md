@@ -40,22 +40,17 @@ firebase functions:secrets:set ESBAS_EXAM_PASSWORD --project esbas-2026
 
 Cuando Firebase lo solicite, ingresar una contraseña NUEVA de al menos 16 caracteres. No reutilizar un PIN de cuatro dígitos ni una contraseña usada en otros servicios. No compartirla en chats ni guardarla en el repositorio.
 
-Luego, convertir el JSON original a una sola línea para facilitar su pegado en Secret Manager:
+Descarga el archivo original y guárdalo temporalmente dentro de la carpeta `data` del repositorio local con este nombre exacto:
+
+`data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json`
+
+Ese nombre está incluido en `.gitignore` para evitar que se vuelva a subir a GitHub. Después, desde la raíz del repositorio, ejecuta:
 
 ```powershell
-$bankPath = "C:\RUTA\preguntas_esbas_21(1).json"
-$bankCompact = Get-Content $bankPath -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 20 -Compress
-Set-Clipboard -Value $bankCompact
-firebase functions:secrets:set ESBAS_EXAM_BANK_JSON --project esbas-2026
+firebase functions:secrets:set ESBAS_EXAM_BANK_JSON --data-file "data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json" --project esbas-2026
 ```
 
-Cuando Firebase solicite el valor de `ESBAS_EXAM_BANK_JSON`, pegar el contenido del portapapeles y confirmar. Después, vaciar el portapapeles:
-
-```powershell
-Set-Clipboard -Value ""
-```
-
-El valor de este secreto debe ser el arreglo JSON completo con los campos `pregunta`, `alternativas.A`, `alternativas.B`, `alternativas.C`, `alternativas.D` y `respuesta_correcta`.
+El archivo debe ser el arreglo JSON completo con los campos `pregunta`, `alternativas.A`, `alternativas.B`, `alternativas.C`, `alternativas.D` y `respuesta_correcta`. Una vez confirmado que se creó el secreto, puedes borrar esa copia local.
 
 ## Desplegar la función
 
