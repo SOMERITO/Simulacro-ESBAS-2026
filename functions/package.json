@@ -7,7 +7,7 @@
     "node": "22"
   },
   "scripts": {
-    "deploy": "firebase deploy --only functions:getProtectedRealFinal2026Bank --project esbas-2026"
+    "deploy": "firebase deploy --only functions:esbas-protected-bank:getProtectedRealFinal2026Bank --project esbas-2026"
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",
