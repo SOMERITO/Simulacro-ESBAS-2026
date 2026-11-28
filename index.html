@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V69 (Corrección de navegación visible entre preguntas) -->
+    <!-- VERSIÓN: V70 (Plan de estudio personalizado a partir de errores) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -2036,6 +2036,146 @@
         .m-error { color: #b4232c; }
         .m-blank { color: #9a681b; }
         .metric-label { color: #788497; font-weight: 700; }
+        .study-plan-panel {
+            margin: 1.15rem 0 1.35rem;
+            padding: 1.25rem;
+            border: 1px solid #dfe7ef;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 6px 22px rgba(25,39,58,.045);
+        }
+        .study-plan-header {
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-between;
+            gap:1rem;
+            margin-bottom:1rem;
+        }
+        .study-plan-eyebrow {
+            display:inline-block;
+            margin-bottom:.3rem;
+            color:#a52a35;
+            font-size:.62rem;
+            font-weight:850;
+            letter-spacing:.12em;
+        }
+        .study-plan-header h3 {
+            margin:0 0 .35rem;
+            color:#253449;
+            font-size:1.05rem;
+            font-weight:850;
+        }
+        .study-plan-header p {
+            max-width:720px;
+            color:#66758a;
+            font-size:.8rem;
+            line-height:1.5;
+        }
+        .study-plan-priority {
+            flex:0 0 auto;
+            padding:.38rem .65rem;
+            border:1px solid #e1e7ef;
+            border-radius:999px;
+            background:#f3f6fa;
+            color:#47566c;
+            font-size:.68rem;
+            font-weight:800;
+            white-space:nowrap;
+        }
+        .study-plan-topics {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:.65rem;
+        }
+        .study-plan-topic {
+            min-width:0;
+            padding:.8rem .9rem;
+            border:1px solid #e4e9f0;
+            border-left:3px solid #b52a34;
+            border-radius:11px;
+            background:#fff;
+        }
+        .study-plan-topic-heading {
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-between;
+            gap:.6rem;
+            margin-bottom:.35rem;
+        }
+        .study-plan-topic-title {
+            color:#2d3c51;
+            font-size:.78rem;
+            font-weight:830;
+            line-height:1.4;
+        }
+        .study-plan-topic-count {
+            flex:0 0 auto;
+            color:#a51e2a;
+            font-size:.66rem;
+            font-weight:850;
+            white-space:nowrap;
+        }
+        .study-plan-topic p {
+            color:#718096;
+            font-size:.72rem;
+            line-height:1.5;
+        }
+        .study-plan-clear {
+            grid-column:1/-1;
+            padding:1rem;
+            border:1px solid #d8e9df;
+            border-radius:11px;
+            background:#f3faf5;
+            color:#236343;
+            font-size:.8rem;
+            line-height:1.5;
+        }
+        .study-plan-footer {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:1rem;
+            flex-wrap:wrap;
+            margin-top:1rem;
+            padding-top:.9rem;
+            border-top:1px solid #e8edf2;
+        }
+        .study-plan-footer p {
+            flex:1 1 260px;
+            color:#7a8798;
+            font-size:.68rem;
+            line-height:1.45;
+        }
+        .study-plan-copy-btn {
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.55rem;
+            min-height:43px;
+            padding:.68rem .95rem;
+            border:1px solid #a51e2a;
+            border-radius:11px;
+            background:linear-gradient(180deg,#c8323b 0%,#a91f2c 100%);
+            color:#fff;
+            box-shadow:0 4px 11px rgba(165,30,42,.15);
+            font-size:.76rem;
+            font-weight:820;
+            cursor:pointer;
+            transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+        }
+        .study-plan-copy-btn:hover:not(:disabled) {
+            transform:translateY(-2px);
+            box-shadow:0 7px 16px rgba(165,30,42,.2);
+        }
+        .study-plan-copy-btn:disabled { opacity:.6; cursor:wait; }
+        .study-plan-copy-btn.is-loading { pointer-events:none; }
+        @media(max-width:680px) {
+            .study-plan-panel { padding:.95rem; }
+            .study-plan-header { flex-direction:column; gap:.55rem; }
+            .study-plan-topics { grid-template-columns:1fr; }
+            .study-plan-footer { align-items:stretch; }
+            .study-plan-copy-btn { width:100%; }
+        }
         .review-export-panel {
             display: flex;
             align-items: center;
@@ -3857,6 +3997,24 @@
                     <div class="metric-card"><div class="metric-value m-error" id="res-error">0</div><div class="metric-label">Errores</div></div>
                     <div class="metric-card"><div class="metric-value m-blank" id="res-blank">0</div><div class="metric-label">Sin responder</div></div>
                 </div>
+                <section class="study-plan-panel" id="study-plan-panel" aria-live="polite" aria-labelledby="study-plan-title">
+                    <div class="study-plan-header">
+                        <div>
+                            <span class="study-plan-eyebrow">TU SIGUIENTE PASO</span>
+                            <h3 id="study-plan-title">Plan de repaso recomendado</h3>
+                            <p id="study-plan-summary">Analizando tus respuestas para identificar qué necesitas reforzar…</p>
+                        </div>
+                        <span class="study-plan-priority" id="study-plan-priority">0 temas</span>
+                    </div>
+                    <div class="study-plan-topics" id="study-plan-topics"></div>
+                    <div class="study-plan-footer">
+                        <p>El plan se organiza según tus errores y preguntas pendientes, agrupados por tema o lección.</p>
+                        <button class="study-plan-copy-btn" id="btn-copy-study-plan" type="button" onclick="copySimulationStudyPlan(this)">
+                            <span aria-hidden="true">▤</span>
+                            <span class="study-plan-copy-label">Copiar errores y plan de estudio</span>
+                        </button>
+                    </div>
+                </section>
                 <div class="sim-results-actions">
                     <button class="btn btn-repeat" id="btn-repeat-simulation" type="button" onclick="repeatLastSimulation()" aria-label="Volver a hacer el mismo examen con las mismas preguntas">
                         <span class="repeat-icon" aria-hidden="true">↻</span>
@@ -4607,6 +4765,93 @@
         return cachedRealQuestionBank;
     }
 
+    function classifyRealFinal2026StudyFocus(statement) {
+        const text = String(statement || '').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        const rules = [
+            {
+                match: /reglamento nacional de edificaciones|hidrantes de via publica/,
+                topic: 'Normativa y requisitos de instalación de hidrantes',
+                lesson: 'Lección 4 · Organización, normas y reglamentos'
+            },
+            {
+                match: /sotano/,
+                topic: 'Acceso, definición y prevención en incendios de sótanos',
+                lesson: 'Lección 23 · Incendios en sótanos'
+            },
+            {
+                match: /espuma|dosificacion por inyeccion|metodo de induccion|metodo de inyeccion/,
+                topic: 'Concentrados, expansión y dosificación de espumas',
+                lesson: 'Lección 27 · Concentrados y espumas contra incendio'
+            },
+            {
+                match: /zona de presion positiva|rollover|flameover|energia potencial en un combustible/,
+                topic: 'Comportamiento del fuego, gases y combustión',
+                lesson: 'Lecciones 10–11 · Comportamiento del fuego I y II'
+            },
+            {
+                match: /picota del hacha|hacha tipo bombero|realizar palanca/,
+                topic: 'Uso seguro de herramientas y entrada forzada',
+                lesson: 'Lección 17 · Entrada forzada'
+            },
+            {
+                match: /webbing|cinta de extraccion|extraccion de victimas/,
+                topic: 'Cinta webbing y técnicas de extracción de víctimas',
+                lesson: 'Lección 29 · Rescate en incendios'
+            },
+            {
+                match: /funcionamiento permanente de la bomba|caudal de salida|abastecimiento con hidrante/,
+                topic: 'Abastecimiento de agua y funcionamiento de bombas',
+                lesson: 'Lección 13 · Métodos de abastecimiento de agua'
+            },
+            {
+                match: /asamblea nor peruana|giovanni battista berninzon/,
+                topic: 'Historia y antecedentes del CGBVP',
+                lesson: 'Lección 3 · Historia del CGBVP'
+            },
+            {
+                match: /doctrina|mistica del cgbvp/,
+                topic: 'Doctrina y mística institucional',
+                lesson: 'Lección 2 · Doctrina y mística del CGBVP'
+            },
+            {
+                match: /investigacion de incendios|primeros respondedores/,
+                topic: 'Funciones y límites en la investigación de incendios',
+                lesson: 'Lección 28 · Investigación de incendios'
+            },
+            {
+                match: /acetileno|formula quimica/,
+                topic: 'Identificación de gases inflamables',
+                lesson: 'Lección 26 · Fugas e incendios en gases inflamables'
+            },
+            {
+                match: /linea armada|subir.*escala/,
+                topic: 'Seguridad al subir líneas por escaleras',
+                lesson: 'Lección 19 · Escaleras de incendio: tipos y usos'
+            },
+            {
+                match: /agente quimico humedo/,
+                topic: 'Agentes químicos húmedos y prevención de reignición',
+                lesson: 'Lección 12 · Extintores portátiles'
+            },
+            {
+                match: /conservacion de la propiedad/,
+                topic: 'Objetivos de la conservación de la propiedad',
+                lesson: 'Lección 20 · Conservación de la propiedad'
+            },
+            {
+                match: /ascensor|pulsador de bomberos/,
+                topic: 'Funcionamiento del ascensor en modo de bomberos',
+                lesson: 'Lección 30 · Rescate en ascensores'
+            }
+        ];
+        const found = rules.find(rule => rule.match.test(text));
+        return found || {
+            topic: 'Concepto específico de la pregunta',
+            lesson: 'Repasar el contenido de esta pregunta'
+        };
+    }
+
     function normalizeRealFinal2026QuestionBank(rawBank) {
         if (!Array.isArray(rawBank) || rawBank.length !== 21) {
             throw new Error('El banco Preguntas reales examen final 2026 debe contener exactamente las 21 preguntas recibidas.');
@@ -4630,6 +4875,7 @@
             if (ids.has(id)) throw new Error('El banco de examen final contiene identificadores duplicados.');
             ids.add(id);
 
+            const studyFocus = classifyRealFinal2026StudyFocus(statement);
             return {
                 id,
                 modulo: 'Mixto',
@@ -4647,6 +4893,8 @@
                 },
                 respuesta: answer,
                 sustento: '',
+                studyTopic: studyFocus.topic,
+                studyLessonLabel: studyFocus.lesson,
                 _source: 'real-final-2026-bank'
             };
         });
@@ -6810,7 +7058,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 leccion_num: source.leccion_num ?? question.leccion_num ?? null,
                 leccion_nombre: source.leccion_nombre || question.leccion_nombre || '',
                 tipo: source.tipo || question.tipo || '',
-                lessonLabel: formatSimulationLessonLabel(source)
+                lessonLabel: formatSimulationLessonLabel(source),
+                studyTopic: source.studyTopic || '',
+                studyLessonLabel: source.studyLessonLabel || ''
             };
         });
         return {
@@ -7089,6 +7339,215 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         }
     };
 
+    function getSimulationReviewStatus(item) {
+        if (['is-correct', 'is-incorrect', 'is-blank'].includes(item?.statusClass)) return item.statusClass;
+        if (item?.userStatus === 'user-right') return 'is-correct';
+        if (item?.userStatus === 'user-wrong') return 'is-incorrect';
+        return 'is-blank';
+    }
+
+    function getSimulationStudyFocus(item) {
+        const topic = String(item?.studyTopic || '').trim();
+        const lesson = String(item?.studyLessonLabel || '').trim();
+        if (topic || lesson) {
+            return {
+                key: (topic || lesson) + '||' + (lesson || ''),
+                topic: topic || lesson,
+                lesson: lesson
+            };
+        }
+        const lessonLabel = String(item?.lessonLabel || '').trim();
+        if (lessonLabel && !/examen final general|practica general|varias lecciones/i.test(lessonLabel)) {
+            return {key: lessonLabel, topic: lessonLabel, lesson: lessonLabel};
+        }
+        return {
+            key: 'tema-general',
+            topic: 'Concepto específico de la pregunta',
+            lesson: 'Repasar el contenido de la pregunta'
+        };
+    }
+
+    function buildSimulationStudyPlan(data) {
+        const review = Array.isArray(data?.review) ? data.review : [];
+        const issues = review.map((item, index) => ({
+            ...item,
+            displayNumber: index + 1,
+            reviewStatus: getSimulationReviewStatus(item)
+        })).filter(item => item.reviewStatus !== 'is-correct');
+
+        const groups = new Map();
+        issues.forEach(item => {
+            const focus = getSimulationStudyFocus(item);
+            if (!groups.has(focus.key)) {
+                groups.set(focus.key, {
+                    ...focus,
+                    incorrect: 0,
+                    blank: 0,
+                    questionNumbers: []
+                });
+            }
+            const group = groups.get(focus.key);
+            if (item.reviewStatus === 'is-incorrect') group.incorrect++;
+            else group.blank++;
+            group.questionNumbers.push(item.displayNumber);
+        });
+        const topics = Array.from(groups.values()).sort((a, b) =>
+            (b.incorrect + b.blank) - (a.incorrect + a.blank) ||
+            b.incorrect - a.incorrect ||
+            a.topic.localeCompare(b.topic, 'es')
+        );
+        const incorrectCount = issues.filter(item => item.reviewStatus === 'is-incorrect').length;
+        const blankCount = issues.filter(item => item.reviewStatus === 'is-blank').length;
+        const correctCount = review.filter(item => getSimulationReviewStatus(item) === 'is-correct').length;
+        return {review, issues, topics, incorrectCount, blankCount, correctCount};
+    }
+
+    function renderSimulationStudyPlan(data) {
+        const panel = document.getElementById('study-plan-panel');
+        const summary = document.getElementById('study-plan-summary');
+        const badge = document.getElementById('study-plan-priority');
+        const container = document.getElementById('study-plan-topics');
+        const copyLabel = document.querySelector('#btn-copy-study-plan .study-plan-copy-label');
+        if (!panel || !summary || !badge || !container) return;
+
+        const plan = buildSimulationStudyPlan(data);
+        badge.textContent = plan.topics.length
+            ? plan.topics.length + (plan.topics.length === 1 ? ' tema por reforzar' : ' temas por reforzar')
+            : 'Sin temas pendientes';
+
+        if (!plan.issues.length) {
+            summary.textContent = '¡Excelente! No registraste errores ni preguntas sin responder en este intento.';
+            container.innerHTML = '<div class="study-plan-clear">No se detectaron temas débiles en este examen. Mantén el dominio alcanzado y continúa practicando para consolidar lo aprendido.</div>';
+            if (copyLabel) copyLabel.textContent = 'Copiar resumen de resultados';
+            return;
+        }
+
+        summary.textContent = 'Detectamos ' + plan.incorrectCount + ' ' +
+            (plan.incorrectCount === 1 ? 'respuesta incorrecta' : 'respuestas incorrectas') +
+            ' y ' + plan.blankCount + ' ' +
+            (plan.blankCount === 1 ? 'pregunta sin responder' : 'preguntas sin responder') +
+            '. Empieza por los temas con más preguntas pendientes.';
+        if (copyLabel) copyLabel.textContent = 'Copiar errores y plan de estudio';
+
+        container.innerHTML = plan.topics.map((topic, index) => {
+            const total = topic.incorrect + topic.blank;
+            const status = [];
+            if (topic.incorrect) status.push(topic.incorrect + (topic.incorrect === 1 ? ' error' : ' errores'));
+            if (topic.blank) status.push(topic.blank + (topic.blank === 1 ? ' sin responder' : ' sin responder'));
+            const recommendation = 'Prioriza el repaso de ' + (topic.lesson || topic.topic) +
+                ' y vuelve a resolver las preguntas ' + topic.questionNumbers.map(number => '#' + number).join(', ') + '.';
+            return '<article class="study-plan-topic">' +
+                '<div class="study-plan-topic-heading">' +
+                    '<h4 class="study-plan-topic-title">' + (index + 1) + '. ' + escapeHTML(topic.topic) + '</h4>' +
+                    '<span class="study-plan-topic-count">' + total + (total === 1 ? ' pendiente' : ' pendientes') + '</span>' +
+                '</div>' +
+                (topic.lesson ? '<p><strong>Repasar:</strong> ' + escapeHTML(topic.lesson) + '</p>' : '') +
+                '<p>' + escapeHTML(status.join(' · ')) + ' · ' + escapeHTML(recommendation) + '</p>' +
+            '</article>';
+        }).join('');
+    }
+
+    function buildSimulationStudyPlanText(data) {
+        const plan = buildSimulationStudyPlan(data);
+        const lines = [
+            'PLAN DE REPASO — SIMULACRO ESBAS 2026',
+            'Evaluación: ' + String(data?.exportLessonLabel || 'Simulacro ESBAS 2026'),
+            'Resultado: ' + String(data?.precision ?? 0) + '% de precisión',
+            'Aciertos: ' + plan.correctCount + ' | Errores: ' + plan.incorrectCount + ' | Sin responder: ' + plan.blankCount,
+            ''
+        ];
+
+        if (!plan.issues.length) {
+            lines.push('¡Excelente! No registraste errores ni preguntas sin responder en este intento.');
+            lines.push('Recomendación: continúa practicando para consolidar lo aprendido.');
+            return lines.join('\n');
+        }
+
+        lines.push('PRIORIDADES DE ESTUDIO');
+        plan.topics.forEach((topic, index) => {
+            lines.push(
+                (index + 1) + '. ' + topic.topic +
+                (topic.lesson ? ' — ' + topic.lesson : '') +
+                ' (' + topic.incorrect + ' errores, ' + topic.blank + ' sin responder)'
+            );
+            lines.push('   Acción: repasar este tema y volver a resolver las preguntas ' +
+                topic.questionNumbers.map(number => '#' + number).join(', ') + '.');
+        });
+
+        lines.push('');
+        lines.push('PREGUNTAS QUE DEBES REPASAR');
+        plan.issues.forEach(item => {
+            const focus = getSimulationStudyFocus(item);
+            lines.push('');
+            lines.push('Pregunta ' + item.displayNumber + ': ' + String(item.pregunta || '').trim());
+            lines.push('Tu respuesta: ' + (item.reviewStatus === 'is-blank'
+                ? 'Sin responder'
+                : String(item.userAnswerText || 'No disponible').replace(/^Tu respuesta:\s*/i, '')));
+            lines.push('Respuesta correcta: ' +
+                String(item.correctKey || 'N/A').toUpperCase() + ') ' + String(item.correctText || 'No disponible'));
+            lines.push('Tema a reforzar: ' + focus.topic +
+                (focus.lesson ? ' (' + focus.lesson + ')' : ''));
+        });
+
+        lines.push('');
+        lines.push('RECOMENDACIÓN FINAL');
+        lines.push('Estudia primero el tema con más errores o preguntas pendientes. Después, vuelve a resolver las preguntas señaladas y repite el simulacro para comprobar tu mejora.');
+        return lines.join('\n');
+    }
+
+    window.copySimulationStudyPlan = async function(button) {
+        const data = window.__lastSimulationResultData;
+        if (!data || !Array.isArray(data.review)) {
+            window.showToast('No hay resultados disponibles para preparar el plan de estudio.', 'error');
+            return;
+        }
+        const label = button?.querySelector('.study-plan-copy-label');
+        const originalLabel = label?.textContent || '';
+        if (button) {
+            button.disabled = true;
+            button.classList.add('is-loading');
+            button.setAttribute('aria-busy', 'true');
+            if (label) label.textContent = 'Copiando informe…';
+        }
+
+        try {
+            const report = buildSimulationStudyPlanText(data);
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(report);
+                    window.showToast('Errores y plan de estudio copiados. Ya puedes pegarlos donde quieras.', 'success');
+                    return;
+                } catch (clipboardError) {
+                    console.warn('No se pudo usar el portapapeles moderno:', clipboardError);
+                }
+            }
+
+            const textarea = document.createElement('textarea');
+            textarea.value = report;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.pointerEvents = 'none';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+            const copied = document.execCommand('copy');
+            textarea.remove();
+            if (!copied) throw new Error('El navegador no permitió copiar el informe. Inténtalo desde una página segura HTTPS.');
+            window.showToast('Errores y plan de estudio copiados. Ya puedes pegarlos donde quieras.', 'success');
+        } catch (error) {
+            console.error('No se pudo copiar el plan de estudio:', error);
+            window.showToast(error.message || 'No se pudo copiar el plan de estudio.', 'error');
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.classList.remove('is-loading');
+                button.removeAttribute('aria-busy');
+                if (label) label.textContent = originalLabel;
+            }
+        }
+    };
+
     window.filterSimulationReview = function(filterType = 'all') {
         const allowedFilters = ['correct', 'incorrect', 'all'];
         const activeFilter = allowedFilters.includes(filterType) ? filterType : 'all';
@@ -7154,7 +7613,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             };
             return Object.assign({}, item, metadata, {
                 id: id || String(simulationQuestion.id || ''),
-                lessonLabel: item.lessonLabel || formatSimulationLessonLabel(metadata)
+                lessonLabel: item.lessonLabel || formatSimulationLessonLabel(metadata),
+                studyTopic: item.studyTopic || sourceQuestion.studyTopic || simulationQuestion.studyTopic || '',
+                studyLessonLabel: item.studyLessonLabel || sourceQuestion.studyLessonLabel || simulationQuestion.studyLessonLabel || ''
             });
         });
         const lessonLabels = Array.from(new Set(data.review.map(item => item.lessonLabel).filter(Boolean)));
@@ -7200,6 +7661,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 countElement.classList.add('count-pop');
             }
         });
+        renderSimulationStudyPlan(data);
         const exportPanel = document.querySelector('.review-export-panel');
         if (exportPanel) {
             exportPanel.classList.remove('is-visible');
