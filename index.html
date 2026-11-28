@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V68 (Restaurado banco original de 400 preguntas con IA) -->
+    <!-- VERSIÓN: V69 (Corrección de navegación visible entre preguntas) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -3391,13 +3391,15 @@
             gap: 9px !important;
             flex: 0 0 auto;
         }
-        /* En la primera pregunta no dejamos un hueco reservado para Anterior. */
+        /* En la primera pregunta, Anterior permanece visible pero deshabilitado. */
         #sim-active .sim-nav-footer.is-first-question {
             width: max-content;
             min-width: 0;
         }
-        #sim-active .sim-nav-footer.is-first-question #btn-sim-prev {
-            display: none;
+        #sim-active #btn-sim-prev:disabled {
+            opacity: .48;
+            cursor: not-allowed;
+            box-shadow: none;
         }
         #sim-active #btn-sim-prev {
             min-width: 118px;
@@ -7301,6 +7303,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             const timeLimitMinutes = getSimulationTimeLimitMinutes(lessonFilter);
             startSimulationTimer(timeLimitMinutes);
             window.updateSimulationProgress();
+            if (typeof window.resetSimulationNavigationPosition === 'function') {
+                window.resetSimulationNavigationPosition();
+            }
             document.getElementById('sim-setup').style.display = 'none';
             document.getElementById('sim-active').style.display = 'block';
             document.getElementById('sim-results').style.display = 'none';
@@ -7619,7 +7624,12 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         window.updateSimulationProgress();
         const navigationFooter = document.querySelector('#sim-active .sim-nav-footer');
         if (navigationFooter) navigationFooter.classList.toggle('is-first-question', index === 0);
-        document.getElementById('btn-sim-prev').style.visibility = index === 0 ? 'hidden' : 'visible';
+        const previousButton = document.getElementById('btn-sim-prev');
+        if (previousButton) {
+            previousButton.disabled = index === 0;
+            previousButton.style.visibility = 'visible';
+            previousButton.setAttribute('aria-disabled', String(index === 0));
+        }
         if (index === currentSimulationQuestions.length - 1) {
             document.getElementById('btn-sim-next').style.display = 'none';
             document.getElementById('btn-sim-finish').style.display = 'inline-flex';
@@ -7967,6 +7977,24 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             console.warn('No se pudo recuperar la posición de los controles:', error);
         }
     }
+
+    // Cada nuevo examen vuelve a ubicar la navegación en su posición fija predeterminada.
+    // Durante el examen se puede seguir moviendo con pulsación prolongada.
+    function resetPositionForNewSimulation() {
+        clearHoldTimer();
+        dock.classList.remove('is-drag-armed', 'is-dragging');
+        dock.style.removeProperty('left');
+        dock.style.removeProperty('top');
+        dock.style.removeProperty('right');
+        dock.style.removeProperty('bottom');
+        hasCustomPosition = false;
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+            console.warn('No se pudo restablecer la posición de los controles:', error);
+        }
+    }
+    window.resetSimulationNavigationPosition = resetPositionForNewSimulation;
 
     function clearHoldTimer() {
         if (holdTimer !== null) {
