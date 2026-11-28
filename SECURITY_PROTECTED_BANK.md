@@ -16,7 +16,7 @@ La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegad
 ## Requisitos previos para desplegar
 
 1. Tener Node.js 22 y Firebase CLI instalados.
-2. Tener acceso de propietario o editor al proyecto Firebase `esbas-2026`.
+2. Tener acceso de propietario o editor al proyecto Firebase `esbas-2026`. Cloud Functions for Firebase requiere que el proyecto use el plan Blaze (pago por uso); configura una alerta de presupuesto en Google Cloud antes del despliegue. La función limita sus instancias a tres, pero eso no sustituye una alerta de facturación.
 3. Habilitar **Authentication > Sign-in method > Anonymous** en Firebase Console. El acceso anónimo se usa para identificar y limitar los intentos de visitantes públicos; no sustituye a la contraseña.
 4. Añadir esta regla dentro de `match /databases/{database}/documents` de las Firestore Rules actuales, antes de cualquier regla general. No reemplaces las reglas existentes del simulador:
 
