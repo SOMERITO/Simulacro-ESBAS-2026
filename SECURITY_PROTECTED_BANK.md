@@ -28,7 +28,7 @@ match /_protectedExamAttemptLimits/{attemptId} {
 
 Importante: Firestore combina permisos de bloques `match` coincidentes; una regla general que permita acceso también puede abrir esta colección aunque agregues la regla anterior. Revisa las reglas actuales y asegúrate de que no exista un permiso general que conceda lectura o escritura a `_protectedExamAttemptLimits`. No reemplaces las reglas existentes del simulador sin revisarlas. La función usa Firebase Admin y puede acceder a la colección del servidor.
 
-5. Recuperar el archivo JSON original de las 21 preguntas, por ejemplo `preguntas_esbas_21(1).json`. No volver a subirlo a GitHub.
+5. Recuperar el archivo JSON original de las 21 preguntas, usa el archivo que te dejo adjunto en esta conversación. No volver a subirlo a GitHub.
 
 ## Configurar los secretos
 
