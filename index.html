@@ -3725,22 +3725,58 @@
     .protected-exam-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
     .protected-exam-dialog-kicker { display: block; margin-bottom: 7px; color: #93c5fd; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .protected-exam-dialog-title { margin: 0; color: #fff; font-size: 21px; line-height: 1.25; }
-    .protected-exam-dialog-copy { margin: 12px 0 20px; color: #b8c5d8; font-size: 13px; line-height: 1.6; }
+    .protected-exam-dialog-copy { margin: 12px 0 18px; color: #b8c5d8; font-size: 13px; line-height: 1.6; }
+    .protected-exam-dialog-error {
+        margin: 0 0 16px;
+        padding: 11px 13px;
+        border: 1px solid rgba(248, 113, 113, .45);
+        border-radius: 12px;
+        background: rgba(185, 28, 28, .22);
+        color: #fecaca;
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+    .protected-exam-dialog-error[hidden] { display: none; }
     .protected-exam-dialog-label { display: block; margin-bottom: 8px; color: #dbeafe; font-size: 12px; font-weight: 700; }
     .protected-exam-dialog-input {
         width: 100%; box-sizing: border-box; border: 1px solid #52627a; border-radius: 12px;
         padding: 13px 14px; outline: none; background: #0f1a2b; color: #fff; font: inherit;
     }
     .protected-exam-dialog-input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96, 165, 250, .18); }
+    .protected-exam-dialog-input:disabled { opacity: .65; cursor: not-allowed; }
+    .protected-exam-password-wrap { position: relative; display: flex; align-items: center; }
+    .protected-exam-password-wrap .protected-exam-dialog-input { padding-right: 46px; }
+    .protected-exam-password-toggle {
+        position: absolute;
+        right: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #94a3b8;
+        cursor: pointer;
+    }
+    .protected-exam-password-toggle:hover,
+    .protected-exam-password-toggle:focus-visible {
+        color: #e2e8f0;
+        background: rgba(148, 163, 184, .16);
+        outline: none;
+    }
     .protected-exam-dialog-hint { display: block; margin-top: 8px; color: #94a3b8; font-size: 11px; line-height: 1.5; }
     .protected-exam-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
     .protected-exam-dialog-actions button {
         border: 0; border-radius: 11px; padding: 11px 15px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 750;
     }
     .protected-exam-dialog-cancel { background: #334155; color: #e2e8f0; }
+    .protected-exam-dialog-cancel:disabled { opacity: .6; cursor: not-allowed; }
     .protected-exam-dialog-submit { background: #2563eb; color: #fff; }
-    .protected-exam-dialog-submit:disabled { cursor: wait; opacity: .65; }
+    .protected-exam-dialog-submit:disabled { cursor: wait; opacity: .7; }
     .protected-exam-dialog-close { border: 0; padding: 4px; background: transparent; color: #94a3b8; cursor: pointer; font-size: 22px; line-height: 1; }
+    .protected-exam-dialog-close:disabled { opacity: .5; cursor: not-allowed; }
 
 </style>
 </head>
@@ -3960,7 +3996,7 @@
                         <span class="bank-mode-symbol" aria-hidden="true">▤</span>
                         <span class="bank-mode-card-copy">
                             <span class="bank-mode-title">Preguntados</span>
-                            <span class="bank-mode-description">Banco privado del examen final real de 2026. Requiere contraseña para desbloquearlo.</span>
+                            <span class="bank-mode-description">Banco privado del examen final real de 2026. Requiere iniciar sesión con tu correo y contraseña.</span>
                             <span class="bank-mode-meta"><span class="bank-mode-count" id="bank-real-final-2026-count">🔒 Acceso protegido</span></span>
                         </span>
                         <span class="bank-mode-check" aria-hidden="true">✓</span>
@@ -4355,7 +4391,7 @@
 </div>
 
 
-<dialog id="protected-exam-access-dialog" class="protected-exam-dialog" aria-labelledby="protected-exam-access-title">
+<dialog id="protected-exam-access-dialog" class="protected-exam-dialog" aria-labelledby="protected-exam-access-title" aria-modal="true">
     <form id="protected-exam-access-form" class="protected-exam-dialog-form">
         <div class="protected-exam-dialog-heading">
             <div>
@@ -4365,11 +4401,20 @@
             <button class="protected-exam-dialog-close" id="protected-exam-access-close" type="button" aria-label="Cerrar">×</button>
         </div>
         <p class="protected-exam-dialog-copy">Utiliza tu cuenta personal del simulador. Solo el correo autorizado puede abrir este banco; los demás bancos seguirán disponibles sin iniciar sesión.</p>
+        <div class="protected-exam-dialog-error" id="protected-exam-access-error" role="alert" aria-live="assertive" hidden></div>
         <label class="protected-exam-dialog-label" for="protected-exam-access-email">Correo electrónico</label>
-        <input class="protected-exam-dialog-input" id="protected-exam-access-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <input class="protected-exam-dialog-input" id="protected-exam-access-email" name="email" type="email" autocomplete="username" placeholder="tu-correo@ejemplo.com" maxlength="254" required>
         <label class="protected-exam-dialog-label" for="protected-exam-access-password" style="margin-top:14px;">Contraseña de tu cuenta</label>
-        <input class="protected-exam-dialog-input" id="protected-exam-access-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
-        <span class="protected-exam-dialog-hint">Tus credenciales se usan solo para iniciar sesión en Firebase. No se guardan en el repositorio ni se envían como contraseña a la función del banco.</span>
+        <div class="protected-exam-password-wrap">
+            <input class="protected-exam-dialog-input" id="protected-exam-access-password" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" maxlength="256" required>
+            <button class="protected-exam-password-toggle" id="protected-exam-access-toggle-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar u ocultar contraseña">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </button>
+        </div>
+        <span class="protected-exam-dialog-hint">Tus credenciales se validan directamente en Firebase Authentication y las reglas de seguridad de Firestore.</span>
         <div class="protected-exam-dialog-actions">
             <button class="protected-exam-dialog-cancel" id="protected-exam-access-cancel" type="button">Cancelar</button>
             <button class="protected-exam-dialog-submit" id="protected-exam-access-submit" type="submit">Ingresar y desbloquear</button>
@@ -4398,6 +4443,7 @@
     // Segunda instancia aislada: el inicio de sesión de Preguntados no altera la sesión pública del simulador.
     const protectedAuthApp = initializeApp(firebaseConfig, 'esbasProtectedBankAuth');
     const protectedAuth = getAuth(protectedAuthApp);
+    const protectedDb = initializeFirestore(protectedAuthApp, { experimentalForceLongPolling: true });
     const protectedFunctions = getFunctions(protectedAuthApp, 'us-central1');
     const db = initializeFirestore(app, { experimentalForceLongPolling: true });
     const functions = getFunctions(app, 'us-central1');
@@ -5022,47 +5068,121 @@
         });
     }
 
-    function requestProtectedExamCredentials() {
+    function unlockProtectedExamWithDialog() {
         const dialog = document.getElementById('protected-exam-access-dialog');
         const form = document.getElementById('protected-exam-access-form');
         const emailInput = document.getElementById('protected-exam-access-email');
         const passwordInput = document.getElementById('protected-exam-access-password');
+        const togglePasswordButton = document.getElementById('protected-exam-access-toggle-password');
+        const errorBox = document.getElementById('protected-exam-access-error');
+        const submitButton = document.getElementById('protected-exam-access-submit');
         const cancelButton = document.getElementById('protected-exam-access-cancel');
         const closeButton = document.getElementById('protected-exam-access-close');
-        if (!dialog || !form || !emailInput || !passwordInput || typeof dialog.showModal !== 'function') {
+
+        if (!dialog || !form || !emailInput || !passwordInput || !submitButton || typeof dialog.showModal !== 'function') {
             throw new Error('No se pudo abrir el cuadro de acceso protegido en este navegador.');
         }
 
+        const defaultSubmitText = 'Ingresar y desbloquear';
+
         return new Promise((resolve) => {
             let completed = false;
-            const finish = (credentials) => {
+            let submitting = false;
+
+            const setError = (message) => {
+                if (!errorBox) return;
+                if (message) {
+                    errorBox.textContent = message;
+                    errorBox.hidden = false;
+                } else {
+                    errorBox.textContent = '';
+                    errorBox.hidden = true;
+                }
+            };
+
+            const setBusy = (busy) => {
+                submitting = busy;
+                emailInput.disabled = busy;
+                passwordInput.disabled = busy;
+                if (togglePasswordButton) togglePasswordButton.disabled = busy;
+                submitButton.disabled = busy;
+                submitButton.textContent = busy ? 'Validando acceso…' : defaultSubmitText;
+                if (cancelButton) cancelButton.disabled = busy;
+                if (closeButton) closeButton.disabled = busy;
+            };
+
+            const resetPasswordVisibility = () => {
+                passwordInput.type = 'password';
+                if (togglePasswordButton) {
+                    togglePasswordButton.setAttribute('aria-pressed', 'false');
+                    togglePasswordButton.setAttribute('aria-label', 'Mostrar contraseña');
+                }
+            };
+
+            const finish = (unlocked) => {
                 if (completed) return;
                 completed = true;
                 form.onsubmit = null;
-                cancelButton.onclick = null;
-                closeButton.onclick = null;
+                if (cancelButton) cancelButton.onclick = null;
+                if (closeButton) closeButton.onclick = null;
+                if (togglePasswordButton) togglePasswordButton.onclick = null;
                 dialog.oncancel = null;
+                setBusy(false);
+                setError('');
+                resetPasswordVisibility();
                 emailInput.value = '';
                 passwordInput.value = '';
                 if (dialog.open) dialog.close();
-                resolve(credentials);
+                resolve(unlocked);
             };
 
-            form.onsubmit = (event) => {
+            if (togglePasswordButton) {
+                togglePasswordButton.onclick = () => {
+                    const reveal = passwordInput.type === 'password';
+                    passwordInput.type = reveal ? 'text' : 'password';
+                    togglePasswordButton.setAttribute('aria-pressed', String(reveal));
+                    togglePasswordButton.setAttribute('aria-label', reveal ? 'Ocultar contraseña' : 'Mostrar contraseña');
+                    passwordInput.focus();
+                };
+            }
+
+            form.onsubmit = async (event) => {
                 event.preventDefault();
+                if (submitting) return;
                 if (!form.reportValidity()) return;
-                finish({
-                    email: emailInput.value.trim().toLowerCase(),
-                    password: passwordInput.value
-                });
+
+                setError('');
+                setBusy(true);
+
+                try {
+                    await loadRealFinal2026QuestionBank({
+                        email: emailInput.value.trim().toLowerCase(),
+                        password: passwordInput.value
+                    });
+                    finish(true);
+                } catch (error) {
+                    setBusy(false);
+                    setError(error?.message || 'No se pudo iniciar sesión. Comprueba tu correo y contraseña.');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
             };
-            cancelButton.onclick = () => finish(null);
-            closeButton.onclick = () => finish(null);
+
+            const handleCancel = () => {
+                if (submitting) return;
+                finish(false);
+            };
+
+            if (cancelButton) cancelButton.onclick = handleCancel;
+            if (closeButton) closeButton.onclick = handleCancel;
             dialog.oncancel = (event) => {
                 event.preventDefault();
-                finish(null);
+                handleCancel();
             };
 
+            setError('');
+            setBusy(false);
+            resetPasswordVisibility();
             emailInput.value = '';
             passwordInput.value = '';
             dialog.showModal();
@@ -5081,22 +5201,25 @@
             if (protectedAuth.currentUser) await signOut(protectedAuth);
             await signInWithEmailAndPassword(protectedAuth, credentials.email, credentials.password);
 
-            const response = await callGetProtectedRealFinal2026Bank({});
-            const rawBank = response?.data?.questions;
+            const snap = await getDoc(doc(protectedDb, 'protectedBanks', 'real-final-2026'));
+            if (!snap.exists()) {
+                throw new Error('El banco privado aún no está cargado en Firestore.');
+            }
+            const data = snap.data() || {};
+            const rawBank = typeof data.questionsJson === 'string'
+                ? JSON.parse(data.questionsJson)
+                : data.questions;
             cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(rawBank);
             const countLabel = document.getElementById('bank-real-final-2026-count');
             if (countLabel) countLabel.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas desbloqueadas';
             return cachedRealFinal2026QuestionBank;
         } catch (error) {
             const code = String(error?.code || '');
-            if (code === 'functions/permission-denied') {
-                throw new Error('Tu cuenta todavía no está autorizada para abrir Preguntados.');
+            if (code === 'permission-denied' || code === 'functions/permission-denied') {
+                throw new Error('Esta cuenta no está autorizada para abrir Preguntados.');
             }
-            if (code === 'functions/resource-exhausted') {
-                throw new Error(error?.message || 'Se alcanzó el límite de intentos. Vuelve a intentarlo más tarde.');
-            }
-            if (code === 'functions/failed-precondition') {
-                throw new Error('El acceso personal aún no está configurado en Firebase. Revisa el correo autorizado y el despliegue.');
+            if (code === 'unavailable') {
+                throw new Error('No se pudo conectar con Firebase. Revisa tu conexión e inténtalo nuevamente.');
             }
             if (code.startsWith('auth/')) {
                 if (code === 'auth/too-many-requests') {
@@ -5672,10 +5795,9 @@
     window.selectSimulationBank = async function(type, button) {
         const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026'];
         const nextType = allowedTypes.includes(type) ? type : 'advanced-ai';
-        let protectedCredentials = null;
-        if (nextType === 'real-final-2026') {
-            protectedCredentials = await requestProtectedExamCredentials();
-            if (protectedCredentials === null) return;
+        if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
+            const unlocked = await unlockProtectedExamWithDialog();
+            if (!unlocked) return;
         }
         const buttons = [
             document.getElementById('btn-bank-ai'),
@@ -5698,8 +5820,6 @@
             setAppLoading(true, 'Cargando preguntas nivel avanzado con IA', 'Preparando las 500 preguntas integradoras y los exámenes finales…', '✧');
         } else if (nextType === 'real' && !cachedRealQuestionBank) {
             setAppLoading(true, 'Cargando preguntas reales', 'Preparando las preguntas recopiladas de tus evaluaciones…', '📚');
-        } else if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
-            setAppLoading(true, 'Validando acceso protegido', 'Solicitando el banco privado al servidor…', '🔒');
         } else if (nextType === 'basic-ai' && !cachedBasicAIQuestionBank) {
             setAppLoading(true, 'Cargando preguntas nivel básico con IA', 'Preparando las 500 preguntas básicas y los exámenes finales…', '✧');
         } else if (nextType === 'intermediate-ai' && !cachedIntermediateAIQuestionBank) {
@@ -5717,8 +5837,9 @@
             } else if (nextType === 'real') {
                 await loadRealQuestionBank();
             } else if (nextType === 'real-final-2026') {
-                await loadRealFinal2026QuestionBank(protectedCredentials);
-                protectedCredentials = null;
+                if (!cachedRealFinal2026QuestionBank) {
+                    throw new Error('Debes iniciar sesión para abrir Preguntados.');
+                }
             } else if (nextType === 'basic-ai') {
                 await loadBasicAIQuestionBank();
             } else if (nextType === 'intermediate-ai') {
@@ -5769,7 +5890,6 @@
             console.error('No se pudo cambiar de banco de preguntas:', error);
             window.showToast(error.message || 'No se pudo cargar el banco seleccionado.', 'error');
         } finally {
-            protectedCredentials = null;
             hideAppLoading();
             buttons.forEach(item => {
                 item.disabled = false;
