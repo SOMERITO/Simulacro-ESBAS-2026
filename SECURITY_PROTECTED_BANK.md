@@ -58,7 +58,7 @@ El archivo debe ser el arreglo JSON completo con los campos `pregunta`, `alterna
 cd functions
 npm install
 cd ..
-firebase deploy --only functions:getProtectedRealFinal2026Bank --project esbas-2026
+firebase deploy --only functions:esbas-protected-bank:getProtectedRealFinal2026Bank --project esbas-2026
 ```
 
 Se despliega únicamente la función nueva `getProtectedRealFinal2026Bank`; no se debe ejecutar un despliegue global de todas las funciones porque el código fuente de las funciones anteriores no está en este repositorio.
