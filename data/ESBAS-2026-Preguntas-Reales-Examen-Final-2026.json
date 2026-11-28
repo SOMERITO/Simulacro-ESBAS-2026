@@ -1,0 +1,212 @@
+[
+  {
+    "pregunta": "Según el Reglamento Nacional de Edificaciones, ¿cada qué distancia máxima deben instalarse los hidrantes de vía pública?",
+    "alternativas": {
+      "A": "50 metros",
+      "B": "100 metros",
+      "C": "150 metros",
+      "D": "75 metros"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "¿Como se accede al sotano durante las operaciones de extincion de incendio?",
+    "alternativas": {
+      "A": "Por ventanas o aberturas de ventilacion si las escaleras estan comprometidas",
+      "B": "Por las escaleras o rampas del sotano",
+      "C": "Exclusivamente con escalas externas por los tragaluces",
+      "D": "Usando el ascensor de servicio con llave especial"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "La espuma de alta expansion tiene un rango de expansion de 1:200 a 1:1000. ¿Cual es una de sus aplicaciones principales?",
+    "alternativas": {
+      "A": "Control de incendios en tanques de almacenamiento de hidrocarburos de gran capacidad",
+      "B": "Inundacion de espacios cerrados para desplazar volumetricamente el vapor, el calor y el humo",
+      "C": "Aplicacion en incendios exteriores al aire libre de grandes derrames de combustible",
+      "D": "Extincion de fuegos de metales combustibles que reaccionan con el agua"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "La zona de presion positiva dentro de un incendio interior se caracteriza por:",
+    "alternativas": {
+      "A": "Aire fresco disponible",
+      "B": "Mayor visibilidad para la dotacion",
+      "C": "Acumulacion de gases calientes en la parte superior",
+      "D": "Gases frios en movimiento"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "¿Por que no se recomienda realizar palanca con la picota del hacha tipo bombero?",
+    "alternativas": {
+      "A": "Porque no genera suficiente fuerza",
+      "B": "Por riesgo de exceder su capacidad y causar lesiones",
+      "C": "Porque reduce la eficiencia",
+      "D": "Porque puede dañar la cerradura"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "La herramienta conocida como cinta webbing o cinta de extraccion es fundamental porque:",
+    "alternativas": {
+      "A": "Sirve para marcar las habitaciones ya inspeccionadas durante la busqueda",
+      "B": "Permite anclar la cuerda guia a estructuras solidas del edificio",
+      "C": "Soporta grandes tensiones y ayuda en la extraccion de victimas",
+      "D": "Actua como guia de orientacion en ambientes con nula visibilidad"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "La energia potencial en un combustible está directamente relacionada con:",
+    "alternativas": {
+      "A": "Su movimiento molecular",
+      "B": "Su capacidad de liberar energia durante la combustion",
+      "C": "La velocidad de propagacion del fuego",
+      "D": "Su temperatura ambiente"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "¿Qué condicion debe cumplirse para que el funcionamiento permanente de la bomba sea correcto durante el abastecimiento con hidrante?",
+    "alternativas": {
+      "A": "Que la presion de ingreso sea superior a 80 psi",
+      "B": "Que la presion de salida sea mayor que la de ingreso",
+      "C": "Que el caudal de salida sea igual al caudal que ingresa a la bomba",
+      "D": "Que la distancia al hidrante sea minima"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "¿En qué ciudad se realizo la Primera Asamblea Nor Peruana de Bomberos?",
+    "alternativas": {
+      "A": "Huacho",
+      "B": "Arequipa",
+      "C": "Chiclayo",
+      "D": "Lima"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "¿Como se define tecnicamente un sotano segun la Leccion 23?",
+    "alternativas": {
+      "A": "Piso por debajo del nivel de la calle en mas de un metro",
+      "B": "Espacio subterraneo completamente bajo nivel del suelo",
+      "C": "Nivel inferior de cualquier edificacion destinado a estacionamiento",
+      "D": "Parte de una edificacion cuya superficie superior del techo se encuentra hasta 0.50 m. por encima del nivel de la vereda respecto al frente del lote"
+    },
+    "respuesta_correcta": "D"
+  },
+  {
+    "pregunta": "¿En qué incendio perdio la vida Giovanni Battista Berninzon?",
+    "alternativas": {
+      "A": "Puerto del Callao",
+      "B": "Calle Plumereros",
+      "C": "Iglesia de la Merced",
+      "D": "Molino Moller"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "¿Qué se entiende por doctrina segun la leccion Doctrina y Mistica del CGBVP?",
+    "alternativas": {
+      "A": "Reglamentos operativos para la atencion de emergencias",
+      "B": "Conjunto de enseñanzas y principios que orientan la conducta individual y colectiva",
+      "C": "Normas disciplinarias internas de la institucion",
+      "D": "Sistema de creencias religiosas institucionales"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "El fenomeno donde las llamas recorren el techo debido a gases inflamados se denomina:",
+    "alternativas": {
+      "A": "Rollover o Flameover",
+      "B": "Descarga disruptiva",
+      "C": "Backdraft",
+      "D": "Flashover"
+    },
+    "respuesta_correcta": "A"
+  },
+  {
+    "pregunta": "Segun la leccion, ¿que actividades NO estan autorizadas a realizar los primeros respondedores en la investigacion de incendios?",
+    "alternativas": {
+      "A": "Levantar pruebas, fijar indicios, detener personas o tomar declaraciones",
+      "B": "Identificar condiciones anomalas y anotar datos sobre personas sospechosas",
+      "C": "Observar el comportamiento del fuego y documentar fotograficamente la escena",
+      "D": "Comunicar al equipo de investigacion la informacion recopilada durante la emergencia"
+    },
+    "respuesta_correcta": "A"
+  },
+  {
+    "pregunta": "La formula quimica del acetileno es:",
+    "alternativas": {
+      "A": "C4H10",
+      "B": "CH4",
+      "C": "C3H8",
+      "D": "C2H2"
+    },
+    "respuesta_correcta": "D"
+  },
+  {
+    "pregunta": "¿Qué debe garantizarse respecto a puertas y ventanas en un sotano como medida preventiva?",
+    "alternativas": {
+      "A": "Que tengan rejas metalicas para mayor seguridad",
+      "B": "Que sean de material incombustible certificado",
+      "C": "Que permanezcan cerradas para impedir la entrada de humo",
+      "D": "Que todas las puertas y ventanas se abran con facilidad y no interfieran con la evacuacion de personas"
+    },
+    "respuesta_correcta": "D"
+  },
+  {
+    "pregunta": "¿Cuál es la norma fundamental al subir una linea armada por una escala?",
+    "alternativas": {
+      "A": "Subirla siempre con agua",
+      "B": "Amarrarla al cinturon del Bombero",
+      "C": "Subirla sin agua y sin cruzarla sobre el cuerpo",
+      "D": "Cruzarla por el cuerpo para equilibrar"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "¿Cuál es una funcion clave del agente quimico humedo?",
+    "alternativas": {
+      "A": "Aumentar la presion del sistema",
+      "B": "Secar rapidamente el combustible",
+      "C": "Prevenir la re-ignicion formando una capa de espuma",
+      "D": "Eliminar completamente el oxigeno del ambiente"
+    },
+    "respuesta_correcta": "C"
+  },
+  {
+    "pregunta": "¿Cuál NO es uno de los objetivos de la conservacion de la propiedad?",
+    "alternativas": {
+      "A": "Verificar la extincion total",
+      "B": "Restablecer el servicio eléctrico",
+      "C": "Detener perdidas adicionales",
+      "D": "Determinar la causa y origen del fuego"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "Al activar el pulsador de bomberos mientras el ascensor esta subiendo, la cabina:",
+    "alternativas": {
+      "A": "Sube rapidamente al ultimo piso y queda en espera con puertas abiertas",
+      "B": "Se detiene en el piso siguiente, no abre las puertas y deja de reconocer llamadas exteriores e interiores",
+      "C": "Desciende inmediatamente a la planta principal con las puertas abiertas",
+      "D": "Se detiene en el piso mas cercano y abre las puertas para evacuar pasajeros"
+    },
+    "respuesta_correcta": "B"
+  },
+  {
+    "pregunta": "El metodo de dosificacion por inyeccion se diferencia del metodo de induccion en que:",
+    "alternativas": {
+      "A": "La induccion requiere una bomba externa mientras que la inyeccion utiliza el efecto Venturi",
+      "B": "La inyeccion utiliza una bomba externa o la presion de descarga para empujar el concentrado hacia el chorro, mientras que la induccion usa la velocidad del flujo para succionarlo",
+      "C": "La inyeccion solo puede utilizarse con extintores portatiles y unidades de doble agente",
+      "D": "La induccion permite aplicar espuma por la base de un tanque ardiendo mientras que la inyeccion no."
+    },
+    "respuesta_correcta": "B"
+  }
+]
