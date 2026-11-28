@@ -18,7 +18,7 @@ La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegad
 1. Tener Node.js 22 y Firebase CLI instalados.
 2. Tener acceso de propietario o editor al proyecto Firebase `esbas-2026`. Cloud Functions for Firebase requiere que el proyecto use el plan Blaze (pago por uso); configura una alerta de presupuesto en Google Cloud antes del despliegue. La función limita sus instancias a tres, pero eso no sustituye una alerta de facturación.
 3. Habilitar **Authentication > Sign-in method > Anonymous** en Firebase Console. El acceso anónimo se usa para identificar y limitar los intentos de visitantes públicos; no sustituye a la contraseña.
-4. Añadir esta regla dentro de `match /databases/{database}/documents` de las Firestore Rules actuales, antes de cualquier regla general. No reemplaces las reglas existentes del simulador:
+4. Proteger la colección de control de intentos en las Firestore Rules actuales. Dentro de `match /databases/{database}/documents`, incluye:
 
 ```text
 match /_protectedExamAttemptLimits/{attemptId} {
@@ -26,7 +26,7 @@ match /_protectedExamAttemptLimits/{attemptId} {
 }
 ```
 
-La función accede a esta colección con Firebase Admin, por lo que esta regla bloquea el acceso directo desde navegadores sin impedir el control de intentos del servidor.
+Importante: Firestore combina permisos de bloques `match` coincidentes; una regla general que permita acceso también puede abrir esta colección aunque agregues la regla anterior. Revisa las reglas actuales y asegúrate de que no exista un permiso general que conceda lectura o escritura a `_protectedExamAttemptLimits`. No reemplaces las reglas existentes del simulador sin revisarlas. La función usa Firebase Admin y puede acceder a la colección del servidor.
 
 5. Recuperar el archivo JSON original de las 21 preguntas, por ejemplo `preguntas_esbas_21(1).json`. No volver a subirlo a GitHub.
 
