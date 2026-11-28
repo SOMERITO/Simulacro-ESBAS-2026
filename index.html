@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V73 (Nombre Preguntados y botón de falladas naranja) -->
+    <!-- VERSIÓN: V74 (Centrado del acceso al banco Preguntados) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -3700,8 +3700,16 @@
     
     /* Banco privado: acceso independiente sin modificar el diseño de los demás bancos. */
     .protected-exam-dialog {
+        /* El reset global (* { margin: 0 }) anulaba el centrado nativo del dialog. */
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
         width: min(92vw, 440px);
         max-width: 440px;
+        height: fit-content;
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
         border: 1px solid rgba(148, 163, 184, .26);
         border-radius: 22px;
         padding: 0;
@@ -4352,7 +4360,7 @@
         <div class="protected-exam-dialog-heading">
             <div>
                 <span class="protected-exam-dialog-kicker">Banco privado</span>
-                <h2 class="protected-exam-dialog-title" id="protected-exam-access-title">Desbloquear examen final 2026</h2>
+                <h2 class="protected-exam-dialog-title" id="protected-exam-access-title">Desbloquear Preguntados</h2>
             </div>
             <button class="protected-exam-dialog-close" id="protected-exam-access-close" type="button" aria-label="Cerrar">×</button>
         </div>
