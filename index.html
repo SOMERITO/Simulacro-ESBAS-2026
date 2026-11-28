@@ -3725,6 +3725,15 @@
                         </span>
                         <span class="bank-mode-check" aria-hidden="true">✓</span>
                     </button>
+                    <button class="bank-mode-card bank-mode-real" type="button" id="btn-bank-real-final-2026" aria-pressed="false" onclick="selectSimulationBank('real-final-2026', this)">
+                        <span class="bank-mode-symbol" aria-hidden="true">▤</span>
+                        <span class="bank-mode-card-copy">
+                            <span class="bank-mode-title">Preguntas reales examen final 2026</span>
+                            <span class="bank-mode-description">Banco independiente con las preguntas del examen final real de 2026.</span>
+                            <span class="bank-mode-meta"><span class="bank-mode-count" id="bank-real-final-2026-count">21 preguntas</span></span>
+                        </span>
+                        <span class="bank-mode-check" aria-hidden="true">✓</span>
+                    </button>
                     <button class="bank-mode-card bank-mode-basic-ai" type="button" id="btn-bank-basic-ai" aria-pressed="false" onclick="selectSimulationBank('basic-ai', this)">
                         <span class="bank-mode-symbol" aria-hidden="true">✧</span>
                         <span class="bank-mode-card-copy">
@@ -4463,6 +4472,7 @@
 
     let cachedPublicQuestionBank = null;
     let cachedRealQuestionBank = null;
+    let cachedRealFinal2026QuestionBank = null;
     let cachedBasicAIQuestionBank = null;
     let cachedIntermediateAIQuestionBank = null;
     let cachedAdvancedAIQuestionBank = null;
@@ -4477,6 +4487,9 @@
         }
         if (currentSimulationBankType === 'real') {
             return Array.isArray(cachedRealQuestionBank) ? cachedRealQuestionBank : [];
+        }
+        if (currentSimulationBankType === 'real-final-2026') {
+            return Array.isArray(cachedRealFinal2026QuestionBank) ? cachedRealFinal2026QuestionBank : [];
         }
         if (currentSimulationBankType === 'basic-ai') {
             return Array.isArray(cachedBasicAIQuestionBank) ? cachedBasicAIQuestionBank : [];
@@ -4590,6 +4603,65 @@
         const rawBank = await response.json();
         cachedRealQuestionBank = normalizeRealQuestionBank(rawBank);
         return cachedRealQuestionBank;
+    }
+
+    function normalizeRealFinal2026QuestionBank(rawBank) {
+        if (!Array.isArray(rawBank) || rawBank.length !== 21) {
+            throw new Error('El banco Preguntas reales examen final 2026 debe contener exactamente las 21 preguntas recibidas.');
+        }
+        const ids = new Set();
+        return rawBank.map((question, index) => {
+            const statement = String(question?.pregunta ?? '');
+            const alternatives = question?.alternativas;
+            const answer = String(question?.respuesta_correcta ?? '').trim().toLowerCase();
+            const id = 'real-final-2026-q' + String(index + 1).padStart(2, '0');
+
+            if (!statement.trim() || !alternatives ||
+                !['A', 'B', 'C', 'D'].every(key =>
+                    typeof alternatives[key] === 'string' && alternatives[key].trim().length
+                )) {
+                throw new Error('El banco de examen final contiene una pregunta sin enunciado o sin cuatro alternativas.');
+            }
+            if (!['a', 'b', 'c', 'd'].includes(answer)) {
+                throw new Error('El banco de examen final contiene una clave de respuesta no válida.');
+            }
+            if (ids.has(id)) throw new Error('El banco de examen final contiene identificadores duplicados.');
+            ids.add(id);
+
+            return {
+                id,
+                modulo: 'Mixto',
+                tipo: 'examen_final_general',
+                leccion_num: 0,
+                leccion_nombre: 'Preguntas reales examen final 2026',
+                pregunta_num: index + 1,
+                pregunta_global: index + 1,
+                pregunta: statement,
+                opciones: {
+                    a: alternatives.A,
+                    b: alternatives.B,
+                    c: alternatives.C,
+                    d: alternatives.D
+                },
+                respuesta: answer,
+                sustento: '',
+                _source: 'real-final-2026-bank'
+            };
+        });
+    }
+
+    async function loadRealFinal2026QuestionBank() {
+        if (cachedRealFinal2026QuestionBank) return cachedRealFinal2026QuestionBank;
+        const response = await fetch('./data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json', {
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) {
+            throw new Error('No se pudo cargar el banco Preguntas reales examen final 2026 (' + response.status + ').');
+        }
+        const rawBank = await response.json();
+        cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(rawBank);
+        return cachedRealFinal2026QuestionBank;
     }
 
     function normalizeBasicAIQuestionBank(rawBank) {
@@ -5147,12 +5219,13 @@
     }
 
     window.selectSimulationBank = async function(type, button) {
-        const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real'];
+        const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026'];
         const nextType = allowedTypes.includes(type) ? type : 'advanced-ai';
         const buttons = [
             document.getElementById('btn-bank-ai'),
             document.getElementById('btn-bank-advanced-ai'),
             document.getElementById('btn-bank-real'),
+            document.getElementById('btn-bank-real-final-2026'),
             document.getElementById('btn-bank-basic-ai'),
             document.getElementById('btn-bank-intermediate-ai'),
             document.getElementById('btn-bank-dates-ai'),
@@ -5169,6 +5242,8 @@
             setAppLoading(true, 'Cargando preguntas nivel avanzado con IA', 'Preparando las 500 preguntas integradoras y los exámenes finales…', '✧');
         } else if (nextType === 'real' && !cachedRealQuestionBank) {
             setAppLoading(true, 'Cargando preguntas reales', 'Preparando las preguntas recopiladas de tus evaluaciones…', '📚');
+        } else if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
+            setAppLoading(true, 'Cargando examen final real 2026', 'Preparando las 21 preguntas del examen final…', '📋');
         } else if (nextType === 'basic-ai' && !cachedBasicAIQuestionBank) {
             setAppLoading(true, 'Cargando preguntas nivel básico con IA', 'Preparando las 500 preguntas básicas y los exámenes finales…', '✧');
         } else if (nextType === 'intermediate-ai' && !cachedIntermediateAIQuestionBank) {
@@ -5185,6 +5260,8 @@
                 await loadAdvancedAIQuestionBank();
             } else if (nextType === 'real') {
                 await loadRealQuestionBank();
+            } else if (nextType === 'real-final-2026') {
+                await loadRealFinal2026QuestionBank();
             } else if (nextType === 'basic-ai') {
                 await loadBasicAIQuestionBank();
             } else if (nextType === 'intermediate-ai') {
@@ -5203,6 +5280,7 @@
                 'ai': 'btn-bank-ai',
                 'advanced-ai': 'btn-bank-advanced-ai',
                 'real': 'btn-bank-real',
+                'real-final-2026': 'btn-bank-real-final-2026',
                 'basic-ai': 'btn-bank-basic-ai',
                 'intermediate-ai': 'btn-bank-intermediate-ai',
                 'dates-ai': 'btn-bank-dates-ai',
@@ -5217,6 +5295,8 @@
             if (aiCount && cachedPublicQuestionBank) aiCount.textContent = cachedPublicQuestionBank.length + ' preguntas';
             const realCount = document.getElementById('bank-real-count');
             if (realCount && cachedRealQuestionBank) realCount.textContent = cachedRealQuestionBank.length + ' preguntas registradas';
+            const realFinal2026Count = document.getElementById('bank-real-final-2026-count');
+            if (realFinal2026Count && cachedRealFinal2026QuestionBank) realFinal2026Count.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas';
             const advancedCount = document.getElementById('bank-advanced-ai-count');
             if (advancedCount && cachedAdvancedAIQuestionBank) advancedCount.textContent = cachedAdvancedAIQuestionBank.length + ' preguntas';
             const basicCount = document.getElementById('bank-basic-ai-count');
@@ -5529,6 +5609,7 @@
         'btn-bank-ai',
         'btn-bank-advanced-ai',
         'btn-bank-real',
+        'btn-bank-real-final-2026',
         'btn-bank-basic-ai',
         'btn-bank-intermediate-ai',
         'btn-bank-dates-ai',
@@ -6424,6 +6505,19 @@
         const moduleSelect = document.getElementById('sim-module');
         if (!moduleSelect) return;
         const bank = getActiveSimulationQuestionBank();
+        if (currentSimulationBankType === 'real-final-2026') {
+            const moduleLabel = document.getElementById('sim-module-label');
+            if (moduleLabel) moduleLabel.textContent = 'Modalidad';
+            moduleSelect.innerHTML = '<option value="all">Examen final 2026 (' + bank.length + ' preguntas)</option>';
+            moduleSelect.value = 'all';
+            moduleSelect.disabled = true;
+            window.refreshCustomSelect('sim-module');
+            window.updateSimLessonDropdown('all');
+            return;
+        }
+        moduleSelect.disabled = false;
+        const moduleLabel = document.getElementById('sim-module-label');
+        if (moduleLabel) moduleLabel.textContent = 'Módulo a Evaluar';
         const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai'].includes(currentSimulationBankType);
         const availableModules = Object.keys(moduleLessonsMap).filter(moduleName =>
             bank.some(question => question.modulo === moduleName)
@@ -6449,6 +6543,17 @@
     window.updateSimLessonDropdown = function(moduleName) {
         const lessonSelect = document.getElementById('sim-lesson');
         const bank = getActiveSimulationQuestionBank();
+        if (currentSimulationBankType === 'real-final-2026') {
+            const lessonLabel = document.getElementById('sim-lesson-label');
+            if (lessonLabel) lessonLabel.textContent = 'Banco';
+            lessonSelect.innerHTML = '<option value="final-general">Preguntas reales examen final 2026 (' + bank.length + ' preguntas)</option>';
+            lessonSelect.value = 'final-general';
+            lessonSelect.disabled = false;
+            window.refreshCustomSelect('sim-lesson');
+            return;
+        }
+        const lessonLabel = document.getElementById('sim-lesson-label');
+        if (lessonLabel) lessonLabel.textContent = 'Lección Específica';
         const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai'].includes(currentSimulationBankType);
 
         if (isStructuredAI && moduleName === 'all') {
@@ -6540,7 +6645,7 @@
             }
             return sameModule && sameLesson;
         });
-        return shuffleQuestionList(selected);
+        return currentSimulationBankType === 'real-final-2026' ? selected : shuffleQuestionList(selected);
     }
 
 const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
@@ -6594,7 +6699,11 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     function formatSimulationLessonLabel(question) {
         if (!question || typeof question !== 'object') return 'Lección no identificada';
         const moduleName = String(question.modulo || '').trim();
-        if (question.tipo === 'examen_final_general') return 'Examen final general ESBAS';
+        if (question.tipo === 'examen_final_general') {
+            return currentSimulationBankType === 'real-final-2026'
+                ? 'Preguntas reales examen final 2026'
+                : 'Examen final general ESBAS';
+        }
         if (question.tipo === 'examen_final_modulo' || Number(question.leccion_num) === 0) {
             return 'Examen final' + (moduleName ? ' · ' + moduleName : '');
         }
@@ -6610,7 +6719,11 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const selectedModule = String(currentSimulationContext?.module || 'all');
         const selectedLesson = String(currentSimulationContext?.lesson ?? 'all');
 
-        if (selectedLesson === 'final-general') return 'Examen final general ESBAS';
+        if (selectedLesson === 'final-general') {
+            return currentSimulationBankType === 'real-final-2026'
+                ? 'Preguntas reales examen final 2026'
+                : 'Examen final general ESBAS';
+        }
         const moduleFinalMatch = /^final-(I|II|III)$/.exec(selectedLesson);
         if (moduleFinalMatch) return 'Examen final · Módulo ' + moduleFinalMatch[1];
         if (selectedLesson === 'final') {
@@ -7131,6 +7244,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     await loadAdvancedAIQuestionBank();
                 } else if (currentSimulationBankType === 'real') {
                     await loadRealQuestionBank();
+                } else if (currentSimulationBankType === 'real-final-2026') {
+                    await loadRealFinal2026QuestionBank();
                 } else if (currentSimulationBankType === 'basic-ai') {
                     await loadBasicAIQuestionBank();
                 } else if (currentSimulationBankType === 'intermediate-ai') {
@@ -7198,6 +7313,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     modeNote.textContent = 'Preguntas nivel avanzado con IA: se utilizaron únicamente preguntas de tu banco avanzado. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'real') {
                     modeNote.textContent = 'Preguntas reales: se utilizaron únicamente preguntas de tu banco real. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
+                } else if (currentSimulationBankType === 'real-final-2026') {
+                    modeNote.textContent = 'Preguntas reales examen final 2026: se utilizaron las 21 preguntas del archivo original, conservando el orden, los enunciados y las alternativas. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'basic-ai') {
                     modeNote.textContent = 'Preguntas nivel básico con IA: se utilizaron únicamente preguntas de tu banco básico. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'intermediate-ai') {
@@ -7244,6 +7361,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         if (currentSimulationBankType === 'real') {
             const realBank = Array.isArray(cachedRealQuestionBank) ? cachedRealQuestionBank : [];
             const source = realBank.find(question =>
+                String(question.id) === String(simQuestion.id) && hasAnswerKey(question)
+            ) || simQuestion;
+            return applyAttemptOrder(source);
+        }
+        if (currentSimulationBankType === 'real-final-2026') {
+            const finalBank = Array.isArray(cachedRealFinal2026QuestionBank) ? cachedRealFinal2026QuestionBank : [];
+            const source = finalBank.find(question =>
                 String(question.id) === String(simQuestion.id) && hasAnswerKey(question)
             ) || simQuestion;
             return applyAttemptOrder(source);
@@ -7658,7 +7782,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         }
 
         // Se conserva el mismo conjunto de preguntas y se mezclan las alternativas para este nuevo intento.
-        currentSimulationQuestions = currentSimulationQuestions.map(shuffleSimulationQuestionAlternatives);
+        if (currentSimulationBankType !== 'real-final-2026') {
+            currentSimulationQuestions = currentSimulationQuestions.map(shuffleSimulationQuestionAlternatives);
+        }
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
