@@ -4354,7 +4354,7 @@
         </div>
         <p class="protected-exam-dialog-copy">Este banco tiene acceso restringido. Ingresa la contraseña para solicitar las preguntas al servidor seguro.</p>
         <label class="protected-exam-dialog-label" for="protected-exam-access-password">Contraseña de acceso</label>
-        <input class="protected-exam-dialog-input" id="protected-exam-access-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="256" required>
+        <input class="protected-exam-dialog-input" id="protected-exam-access-password" name="password" type="password" autocomplete="current-password" minlength="16" maxlength="256" required>
         <span class="protected-exam-dialog-hint">La contraseña no se guarda en este dispositivo. Se recomienda utilizar una frase de al menos 16 caracteres.</span>
         <div class="protected-exam-dialog-actions">
             <button class="protected-exam-dialog-cancel" id="protected-exam-access-cancel" type="button">Cancelar</button>
@@ -5048,7 +5048,7 @@
 
     async function loadRealFinal2026QuestionBank(password) {
         if (cachedRealFinal2026QuestionBank) return cachedRealFinal2026QuestionBank;
-        if (typeof password !== 'string' || password.length < 12) {
+        if (typeof password !== 'string' || password.length < 16) {
             throw new Error('Se necesita una contraseña de al menos 12 caracteres para abrir este banco.');
         }
 
