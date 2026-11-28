@@ -4,13 +4,13 @@
 
 La tarjeta de este banco se protege de forma independiente. Los demás bancos del simulador conservan su funcionamiento público actual.
 
-La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegador: la contraseña y las 21 preguntas viven en Firebase Secret Manager. Una Cloud Function valida la contraseña y recién entonces entrega las preguntas a la sesión que las solicita.
+La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegador. El código del backend ya está preparado para validar la contraseña en una Cloud Function y entregar las preguntas solo tras verificarla. Al completar la configuración descrita abajo, la contraseña y las 21 preguntas quedarán almacenadas en Firebase Secret Manager. Hasta entonces, la protección todavía no estará activa en producción.
 
 ## Qué queda protegido
 
 - La contraseña no está escrita en `index.html`, en los archivos JavaScript ni en GitHub.
-- El archivo del banco no debe estar publicado en `data/` ni incluido en el repositorio.
-- La función exige una sesión Firebase autenticada, valida la contraseña en el servidor y aplica un límite de cinco intentos fallidos por IP, con bloqueo de 15 minutos.
+- El JSON fue retirado de la rama actual `main` y su ruta quedó excluida mediante `.gitignore`; el historial anterior todavía necesita purgarse.
+- La función está preparada para exigir una sesión Firebase autenticada, validar la contraseña en el servidor y aplicar un límite de cinco intentos fallidos por IP, con bloqueo de 15 minutos. Estos controles entrarán en vigor después de desplegarla.
 - La tarjeta mantiene su rótulo y los otros bancos no solicitan contraseña.
 
 ## Requisitos previos para desplegar
