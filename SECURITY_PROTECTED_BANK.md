@@ -10,7 +10,7 @@ La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegad
 
 - La contraseña no está escrita en `index.html`, en los archivos JavaScript ni en GitHub.
 - El archivo del banco no debe estar publicado en `data/` ni incluido en el repositorio.
-- La función exige una sesión Firebase autenticada, valida la contraseña en el servidor y aplica un límite de cinco intentos fallidos por combinación de sesión/IP, con bloqueo de 15 minutos.
+- La función exige una sesión Firebase autenticada, valida la contraseña en el servidor y aplica un límite de cinco intentos fallidos por IP, con bloqueo de 15 minutos.
 - La tarjeta mantiene su rótulo y los otros bancos no solicitan contraseña.
 
 ## Requisitos previos para desplegar
@@ -18,7 +18,17 @@ La protección no depende de ocultar la tarjeta ni de cifrar datos en el navegad
 1. Tener Node.js 22 y Firebase CLI instalados.
 2. Tener acceso de propietario o editor al proyecto Firebase `esbas-2026`.
 3. Habilitar **Authentication > Sign-in method > Anonymous** en Firebase Console. El acceso anónimo se usa para identificar y limitar los intentos de visitantes públicos; no sustituye a la contraseña.
-4. Recuperar el archivo JSON original de las 21 preguntas, por ejemplo `preguntas_esbas_21(1).json`. No volver a subirlo a GitHub.
+4. Añadir esta regla dentro de `match /databases/{database}/documents` de las Firestore Rules actuales, antes de cualquier regla general. No reemplaces las reglas existentes del simulador:
+
+```text
+match /_protectedExamAttemptLimits/{attemptId} {
+  allow read, write: if false;
+}
+```
+
+La función accede a esta colección con Firebase Admin, por lo que esta regla bloquea el acceso directo desde navegadores sin impedir el control de intentos del servidor.
+
+5. Recuperar el archivo JSON original de las 21 preguntas, por ejemplo `preguntas_esbas_21(1).json`. No volver a subirlo a GitHub.
 
 ## Configurar los secretos
 
