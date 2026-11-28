@@ -76,19 +76,34 @@ Se despliega únicamente la función nueva `getProtectedRealFinal2026Bank`; no s
 
 Borrar el archivo de la rama actual no elimina las versiones anteriores. Para retirar ese archivo de los commits históricos se necesita reescribir el historial local y hacer un force-push. GitHub advierte que también pueden quedar copias en clones, forks y cachés; los compañeros que hayan clonado el repositorio deben limpiar sus copias. Consulta la guía oficial: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 
-Después de confirmar que los secretos ya están guardados en Firebase, ejecutar desde una copia local del repositorio (con `git-filter-repo` 2.47 o posterior):
+Después de confirmar que los secretos ya están guardados en Firebase, coordina una ventana en la que nadie haga commits ni pushes al repositorio. La reescritura cambia los hashes de commits y puede afectar ramas protegidas, tags y solicitudes de cambios abiertas. Sigue el procedimiento oficial de GitHub y revisa el resultado antes de forzar los cambios:
+
+1. Instala `git-filter-repo` versión 2.47 o posterior.
+2. Clona el repositorio y entra a la carpeta:
 
 ```powershell
 git clone https://github.com/SOMERITO/Simulacro-ESBAS-2026.git
 cd Simulacro-ESBAS-2026
-git filter-repo --sensitive-data-removal --invert-paths --path data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json
-git remote add origin https://github.com/SOMERITO/Simulacro-ESBAS-2026.git
-git push --force --all origin
-git push --force --tags origin
 ```
 
-Este paso cambia los identificadores de los commits y exige que cualquier clon existente se sincronice con la nueva historia. No debe ejecutarse hasta confirmar que las preguntas ya están guardadas en Firebase Secret Manager.
+3. Elimina el archivo de todas las referencias históricas:
 
+```powershell
+git filter-repo --sensitive-data-removal --invert-paths --path data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json
+```
+
+4. Comprueba que el archivo ya no aparece en el historial. Revisa también el informe de `git-filter-repo` y cuántas solicitudes de cambios se verán afectadas. Si el resultado no coincide con lo esperado, detente y no continúes.
+
+5. `git-filter-repo` puede eliminar el remoto por seguridad. Vuelve a registrarlo y, solo después de revisar los cambios, actualiza todas las ramas y etiquetas:
+
+```powershell
+git remote add origin https://github.com/SOMERITO/Simulacro-ESBAS-2026.git
+git push --force --mirror origin
+```
+
+Puede ser necesario desactivar temporalmente la protección contra force-push de las ramas. No permitas que compañeros vuelvan a subir clones antiguos: deben volver a clonar o limpiar sus ramas antes de colaborar. GitHub explica que clones, forks, hashes de commits y vistas en caché pueden conservar copias; revisa su guía oficial antes y después del procedimiento: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+
+No ejecutes esta purga hasta confirmar que el banco y la nueva contraseña ya están guardados de forma segura en Firebase.
 ## Límites reales
 
 Una persona que obtenga la contraseña puede compartirla. Después de un desbloqueo correcto, las preguntas necesariamente se descargan a la memoria del navegador autorizado y podrían copiarse desde las herramientas de desarrollo. La medida impide que alguien obtenga el banco directamente desde los archivos públicos o sin conocer la contraseña; no impide la redistribución por parte de una persona autorizada.
