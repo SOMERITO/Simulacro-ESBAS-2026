@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V70 (Plan de estudio personalizado a partir de errores) -->
+    <!-- VERSIÓN: V71 (Repetición exclusiva de preguntas falladas) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -3174,6 +3174,46 @@
             display:inline-grid; place-items:center; width:22px; height:22px;
             border-radius:7px; background:rgba(255,255,255,.16); font-size:1rem; line-height:1;
         }
+        .sim-results-actions .btn-repeat-failed {
+            display:inline-flex;
+            align-items:center;
+            gap:.55rem;
+            color:#176b47;
+            border:1px solid #b9ddc7;
+            background:linear-gradient(180deg,#f5fcf7 0%,#eaf6ee 100%);
+            box-shadow:0 4px 12px rgba(23,107,71,.09);
+            font-weight:820;
+        }
+        .sim-results-actions .btn-repeat-failed:hover {
+            border-color:#8fc5a4;
+            background:linear-gradient(180deg,#eef9f1 0%,#e1f1e7 100%);
+            box-shadow:0 7px 17px rgba(23,107,71,.15);
+            transform:translateY(-2px);
+        }
+        .sim-results-actions .btn-repeat-failed .repeat-icon {
+            display:inline-grid;
+            place-items:center;
+            width:22px;
+            height:22px;
+            border-radius:7px;
+            background:#d6eddf;
+            color:#176b47;
+            font-size:1rem;
+            line-height:1;
+        }
+        .failed-repeat-count {
+            display:inline-grid;
+            place-items:center;
+            min-width:23px;
+            height:23px;
+            padding:0 .35rem;
+            border-radius:7px;
+            background:#d6eddf;
+            color:#176b47;
+            font-size:.7rem;
+            font-weight:900;
+            font-variant-numeric:tabular-nums;
+        }
         .sim-results-actions .btn-configure {
             color:#405066; border:1px solid #dce3ec; background:#fff; font-weight:750;
         }
@@ -4019,6 +4059,11 @@
                     <button class="btn btn-repeat" id="btn-repeat-simulation" type="button" onclick="repeatLastSimulation()" aria-label="Volver a hacer el mismo examen con las mismas preguntas">
                         <span class="repeat-icon" aria-hidden="true">↻</span>
                         Volver a hacer este examen
+                    </button>
+                    <button class="btn btn-repeat-failed" id="btn-repeat-failed-simulation" type="button" onclick="repeatOnlyFailedQuestions()" aria-label="Volver a hacer únicamente las preguntas que respondiste incorrectamente" style="display:none;">
+                        <span class="repeat-icon" aria-hidden="true">↻</span>
+                        <span>Repetir solo las falladas</span>
+                        <span class="failed-repeat-count" id="failed-repeat-count">0</span>
                     </button>
                     <button class="btn btn-configure" id="btn-configure-simulation" type="button" onclick="document.getElementById('sim-results').style.display='none'; document.getElementById('sim-setup').style.display='block'; currentSimulationSessionId = null; currentSimulationMode = 'firebase'; currentSimulationQuestions = []; userAnswers = {}; updateSimLessonDropdown(document.getElementById('sim-module').value);">Simular otro examen</button>
                 </div>
@@ -6966,6 +7011,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     }
 
     function getSimulationSessionLessonLabel() {
+        if (currentSimulationContext?.studyMode === 'missed-only') return 'Repaso de preguntas falladas';
         const selectedModule = String(currentSimulationContext?.module || 'all');
         const selectedLesson = String(currentSimulationContext?.lesson ?? 'all');
 
@@ -7621,9 +7667,11 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         });
         const lessonLabels = Array.from(new Set(data.review.map(item => item.lessonLabel).filter(Boolean)));
         data.hasMultipleLessons = lessonLabels.length > 1;
-        data.exportLessonLabel = lessonLabels.length === 1
-            ? lessonLabels[0]
-            : (lessonLabels.length > 1 ? 'Varias lecciones · ' + (currentSimulationContext.module === 'all' ? 'ESBAS 2026' : currentSimulationContext.module) : 'Lección no identificada');
+        data.exportLessonLabel = currentSimulationContext?.studyMode === 'missed-only'
+            ? 'Repaso de preguntas falladas'
+            : (lessonLabels.length === 1
+                ? lessonLabels[0]
+                : (lessonLabels.length > 1 ? 'Varias lecciones · ' + (currentSimulationContext.module === 'all' ? 'ESBAS 2026' : currentSimulationContext.module) : 'Lección no identificada'));
 
         const resultsHeading = document.getElementById('sim-results-title');
         if (resultsHeading) {
@@ -7646,6 +7694,14 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             else stats.blank++;
             return stats;
         }, {correct: 0, incorrect: 0, blank: 0});
+        const failedRepeatButton = document.getElementById('btn-repeat-failed-simulation');
+        const failedRepeatCount = document.getElementById('failed-repeat-count');
+        if (failedRepeatButton) {
+            failedRepeatButton.style.display = exportStats.incorrect > 0 ? 'inline-flex' : 'none';
+            failedRepeatButton.setAttribute('aria-label',
+                'Volver a hacer únicamente las ' + exportStats.incorrect + ' preguntas que respondiste incorrectamente');
+        }
+        if (failedRepeatCount) failedRepeatCount.textContent = String(exportStats.incorrect);
         [
             ['review-export-correct-count', exportStats.correct],
             ['review-export-incorrect-count', exportStats.incorrect],
@@ -8247,6 +8303,91 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             _optionsShuffledForAttempt: true
         };
     }
+
+    window.repeatOnlyFailedQuestions = function() {
+        const resultData = window.__lastSimulationResultData;
+        if (!resultData || !Array.isArray(resultData.review) ||
+            !Array.isArray(currentSimulationQuestions) || !currentSimulationQuestions.length) {
+            window.showToast('No se encontró el resultado del examen anterior.', 'error');
+            return;
+        }
+
+        // Solo se repiten las respuestas incorrectas. Las preguntas en blanco
+        // permanecen en el plan de repaso, pero no entran en este intento.
+        const failedIds = new Set(resultData.review
+            .filter(item => getSimulationReviewStatus(item) === 'is-incorrect')
+            .map(item => String(item.id || ''))
+            .filter(Boolean));
+        const failedQuestions = currentSimulationQuestions.filter(question =>
+            failedIds.has(String(question.id))
+        );
+
+        if (!failedQuestions.length) {
+            window.showToast('No hay respuestas incorrectas para repetir. Las preguntas sin responder no se incluyen.', 'info');
+            return;
+        }
+
+        // Recupera la pregunta con su clave original antes de preparar el nuevo intento.
+        currentSimulationQuestions = failedQuestions.map(question => {
+            const source = getSimulationQuestionSource(question);
+            const cleanQuestion = { ...source };
+            delete cleanQuestion._optionsShuffledForAttempt;
+
+            // El examen final real conserva exactamente las alternativas originales.
+            return currentSimulationBankType === 'real-final-2026'
+                ? cleanQuestion
+                : shuffleSimulationQuestionAlternatives(cleanQuestion);
+        });
+
+        currentSimulationContext = {
+            ...currentSimulationContext,
+            studyMode: 'missed-only'
+        };
+        currentSimulationSessionId = null;
+        currentSimulationMode = 'local';
+        userAnswers = {};
+        currentSimIndex = 0;
+        simulationFinishing = false;
+        simulationTimeExpired = false;
+
+        stopSimulationTimer();
+        const timeLimitMinutes = getSimulationTimeLimitMinutes(currentSimulationContext.lesson);
+        startSimulationTimer(timeLimitMinutes);
+
+        const setup = document.getElementById('sim-setup');
+        const active = document.getElementById('sim-active');
+        const results = document.getElementById('sim-results');
+        const modeNote = document.getElementById('sim-mode-note');
+        if (setup) setup.style.display = 'none';
+        if (results) results.style.display = 'none';
+        if (active) active.style.display = 'block';
+
+        if (typeof window.resetSimulationNavigationPosition === 'function') {
+            window.resetSimulationNavigationPosition();
+        }
+
+        if (modeNote) {
+            modeNote.style.display = 'block';
+            const timeText = timeLimitMinutes
+                ? ' Tiempo límite: ' + timeLimitMinutes + ' minutos.'
+                : ' Este repaso no tiene límite de tiempo.';
+            modeNote.textContent = 'Repaso de errores: este intento contiene únicamente las ' +
+                currentSimulationQuestions.length + ' preguntas que respondiste incorrectamente. ' +
+                'Las preguntas sin responder no están incluidas. El resultado se corregirá en este dispositivo y no se guardará en Firebase.' +
+                timeText;
+        }
+
+        window.updateSimulationSessionHeading();
+        window.updateSimulationProgress();
+        window.renderSimulationQuestions();
+        window.showSimQuestion(0);
+        window.scrollTo(0, 0);
+        window.showToast(
+            'Repaso iniciado: ' + currentSimulationQuestions.length + ' ' +
+            (currentSimulationQuestions.length === 1 ? 'pregunta fallada.' : 'preguntas falladas.'),
+            'success'
+        );
+    };
 
     window.repeatLastSimulation = function() {
         if (!Array.isArray(currentSimulationQuestions) || !currentSimulationQuestions.length) {
