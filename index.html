@@ -5191,6 +5191,9 @@
     }
 
     async function loadRealFinal2026QuestionBank(credentials) {
+        if (!credentials && Array.isArray(cachedRealFinal2026QuestionBank) && cachedRealFinal2026QuestionBank.length > 0) {
+            return cachedRealFinal2026QuestionBank;
+        }
         if (!credentials || typeof credentials.email !== 'string' ||
             typeof credentials.password !== 'string' || !credentials.email.includes('@')) {
             throw new Error('Ingresa el correo y la contraseña de tu cuenta del simulador.');
