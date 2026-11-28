@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V71 (Repetición exclusiva de preguntas falladas) -->
+    <!-- VERSIÓN: V72 (Protección real del banco del examen final 2026) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -3693,7 +3693,44 @@
         }
         .bank-mode-heading #bank-order-sync-label { text-align:right; }
 
-    </style>
+    
+    /* Banco privado: acceso independiente sin modificar el diseño de los demás bancos. */
+    .protected-exam-dialog {
+        width: min(92vw, 440px);
+        max-width: 440px;
+        border: 1px solid rgba(148, 163, 184, .26);
+        border-radius: 22px;
+        padding: 0;
+        color: #e5edf8;
+        background: #172235;
+        box-shadow: 0 28px 90px rgba(0, 0, 0, .42);
+    }
+    .protected-exam-dialog::backdrop {
+        background: rgba(4, 10, 20, .76);
+        backdrop-filter: blur(5px);
+    }
+    .protected-exam-dialog-form { padding: 26px; }
+    .protected-exam-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .protected-exam-dialog-kicker { display: block; margin-bottom: 7px; color: #93c5fd; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .protected-exam-dialog-title { margin: 0; color: #fff; font-size: 21px; line-height: 1.25; }
+    .protected-exam-dialog-copy { margin: 12px 0 20px; color: #b8c5d8; font-size: 13px; line-height: 1.6; }
+    .protected-exam-dialog-label { display: block; margin-bottom: 8px; color: #dbeafe; font-size: 12px; font-weight: 700; }
+    .protected-exam-dialog-input {
+        width: 100%; box-sizing: border-box; border: 1px solid #52627a; border-radius: 12px;
+        padding: 13px 14px; outline: none; background: #0f1a2b; color: #fff; font: inherit;
+    }
+    .protected-exam-dialog-input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96, 165, 250, .18); }
+    .protected-exam-dialog-hint { display: block; margin-top: 8px; color: #94a3b8; font-size: 11px; line-height: 1.5; }
+    .protected-exam-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .protected-exam-dialog-actions button {
+        border: 0; border-radius: 11px; padding: 11px 15px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 750;
+    }
+    .protected-exam-dialog-cancel { background: #334155; color: #e2e8f0; }
+    .protected-exam-dialog-submit { background: #2563eb; color: #fff; }
+    .protected-exam-dialog-submit:disabled { cursor: wait; opacity: .65; }
+    .protected-exam-dialog-close { border: 0; padding: 4px; background: transparent; color: #94a3b8; cursor: pointer; font-size: 22px; line-height: 1; }
+
+</style>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -3911,8 +3948,8 @@
                         <span class="bank-mode-symbol" aria-hidden="true">▤</span>
                         <span class="bank-mode-card-copy">
                             <span class="bank-mode-title">Preguntas reales examen final 2026</span>
-                            <span class="bank-mode-description">Banco independiente con las preguntas del examen final real de 2026.</span>
-                            <span class="bank-mode-meta"><span class="bank-mode-count" id="bank-real-final-2026-count">21 preguntas</span></span>
+                            <span class="bank-mode-description">Banco privado del examen final real de 2026. Requiere contraseña para desbloquearlo.</span>
+                            <span class="bank-mode-meta"><span class="bank-mode-count" id="bank-real-final-2026-count">🔒 Acceso protegido</span></span>
                         </span>
                         <span class="bank-mode-check" aria-hidden="true">✓</span>
                     </button>
@@ -4305,6 +4342,27 @@
     </div>
 </div>
 
+
+<dialog id="protected-exam-access-dialog" class="protected-exam-dialog" aria-labelledby="protected-exam-access-title">
+    <form id="protected-exam-access-form" class="protected-exam-dialog-form">
+        <div class="protected-exam-dialog-heading">
+            <div>
+                <span class="protected-exam-dialog-kicker">Banco privado</span>
+                <h2 class="protected-exam-dialog-title" id="protected-exam-access-title">Desbloquear examen final 2026</h2>
+            </div>
+            <button class="protected-exam-dialog-close" id="protected-exam-access-close" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <p class="protected-exam-dialog-copy">Este banco tiene acceso restringido. Ingresa la contraseña para solicitar las preguntas al servidor seguro.</p>
+        <label class="protected-exam-dialog-label" for="protected-exam-access-password">Contraseña de acceso</label>
+        <input class="protected-exam-dialog-input" id="protected-exam-access-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="256" required>
+        <span class="protected-exam-dialog-hint">La contraseña no se guarda en este dispositivo. Se recomienda utilizar una frase de al menos 16 caracteres.</span>
+        <div class="protected-exam-dialog-actions">
+            <button class="protected-exam-dialog-cancel" id="protected-exam-access-cancel" type="button">Cancelar</button>
+            <button class="protected-exam-dialog-submit" id="protected-exam-access-submit" type="submit">Desbloquear banco</button>
+        </div>
+    </form>
+</dialog>
+
 <script type="module">
     // FIX DE RED Y MULTI-AUTH APP PARA CREACIÓN SEGURA DE USUARIOS
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
@@ -4329,6 +4387,7 @@
     const callAdminUpdateUserAccess = httpsCallable(functions, 'adminUpdateUserAccess');
     const callStartSimulation = httpsCallable(functions, 'startSimulation');
     const callGradeSimulation = httpsCallable(functions, 'gradeSimulation');
+    const callGetProtectedRealFinal2026Bank = httpsCallable(functions, 'getProtectedRealFinal2026Bank');
     window.__ESBASBootProgress?.update(32, 'SERVICIOS PREPARADOS', 'Conectando con la cuenta y los datos del simulador…');
     // SANITIZACIÓN CONTRA XSS
     function escapeHTML(str) {
@@ -4945,18 +5004,81 @@
         });
     }
 
-    async function loadRealFinal2026QuestionBank() {
-        if (cachedRealFinal2026QuestionBank) return cachedRealFinal2026QuestionBank;
-        const response = await fetch('./data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json', {
-            cache: 'no-store',
-            headers: { 'Accept': 'application/json' }
-        });
-        if (!response.ok) {
-            throw new Error('No se pudo cargar el banco Preguntas reales examen final 2026 (' + response.status + ').');
+    function requestProtectedExamPassword() {
+        const dialog = document.getElementById('protected-exam-access-dialog');
+        const form = document.getElementById('protected-exam-access-form');
+        const input = document.getElementById('protected-exam-access-password');
+        const cancelButton = document.getElementById('protected-exam-access-cancel');
+        const closeButton = document.getElementById('protected-exam-access-close');
+        if (!dialog || !form || !input || typeof dialog.showModal !== 'function') {
+            throw new Error('No se pudo abrir el cuadro de acceso protegido en este navegador.');
         }
-        const rawBank = await response.json();
-        cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(rawBank);
-        return cachedRealFinal2026QuestionBank;
+
+        return new Promise((resolve) => {
+            let completed = false;
+            const finish = (password) => {
+                if (completed) return;
+                completed = true;
+                form.onsubmit = null;
+                cancelButton.onclick = null;
+                closeButton.onclick = null;
+                dialog.oncancel = null;
+                input.value = '';
+                if (dialog.open) dialog.close();
+                resolve(password);
+            };
+
+            form.onsubmit = (event) => {
+                event.preventDefault();
+                if (!form.reportValidity()) return;
+                finish(input.value);
+            };
+            cancelButton.onclick = () => finish(null);
+            closeButton.onclick = () => finish(null);
+            dialog.oncancel = (event) => {
+                event.preventDefault();
+                finish(null);
+            };
+
+            input.value = '';
+            dialog.showModal();
+            input.focus();
+        });
+    }
+
+    async function loadRealFinal2026QuestionBank(password) {
+        if (cachedRealFinal2026QuestionBank) return cachedRealFinal2026QuestionBank;
+        if (typeof password !== 'string' || password.length < 12) {
+            throw new Error('Se necesita una contraseña de al menos 12 caracteres para abrir este banco.');
+        }
+
+        try {
+            if (!auth.currentUser) {
+                await signInAnonymously(auth);
+            }
+            if (!auth.currentUser) {
+                throw new Error('Firebase no pudo crear una sesión segura para esta solicitud.');
+            }
+
+            const response = await callGetProtectedRealFinal2026Bank({ password });
+            const rawBank = response?.data?.questions;
+            cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(rawBank);
+            const countLabel = document.getElementById('bank-real-final-2026-count');
+            if (countLabel) countLabel.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas desbloqueadas';
+            return cachedRealFinal2026QuestionBank;
+        } catch (error) {
+            const code = String(error?.code || '');
+            if (code === 'functions/permission-denied') {
+                throw new Error('La contraseña ingresada no es correcta.');
+            }
+            if (code === 'functions/resource-exhausted') {
+                throw new Error(error?.message || 'Se alcanzó el límite de intentos. Vuelve a intentarlo más tarde.');
+            }
+            if (code === 'functions/failed-precondition') {
+                throw new Error('El acceso protegido aún no está configurado en Firebase. Revisa el despliegue y los secretos.');
+            }
+            throw error;
+        }
     }
 
     function normalizeBasicAIQuestionBank(rawBank) {
@@ -5516,6 +5638,11 @@
     window.selectSimulationBank = async function(type, button) {
         const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026'];
         const nextType = allowedTypes.includes(type) ? type : 'advanced-ai';
+        let protectedPassword = null;
+        if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
+            protectedPassword = await requestProtectedExamPassword();
+            if (protectedPassword === null) return;
+        }
         const buttons = [
             document.getElementById('btn-bank-ai'),
             document.getElementById('btn-bank-advanced-ai'),
@@ -5538,7 +5665,7 @@
         } else if (nextType === 'real' && !cachedRealQuestionBank) {
             setAppLoading(true, 'Cargando preguntas reales', 'Preparando las preguntas recopiladas de tus evaluaciones…', '📚');
         } else if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
-            setAppLoading(true, 'Cargando examen final real 2026', 'Preparando las 21 preguntas del examen final…', '📋');
+            setAppLoading(true, 'Validando acceso protegido', 'Solicitando el banco privado al servidor…', '🔒');
         } else if (nextType === 'basic-ai' && !cachedBasicAIQuestionBank) {
             setAppLoading(true, 'Cargando preguntas nivel básico con IA', 'Preparando las 500 preguntas básicas y los exámenes finales…', '✧');
         } else if (nextType === 'intermediate-ai' && !cachedIntermediateAIQuestionBank) {
@@ -5556,7 +5683,8 @@
             } else if (nextType === 'real') {
                 await loadRealQuestionBank();
             } else if (nextType === 'real-final-2026') {
-                await loadRealFinal2026QuestionBank();
+                await loadRealFinal2026QuestionBank(protectedPassword);
+                protectedPassword = '';
             } else if (nextType === 'basic-ai') {
                 await loadBasicAIQuestionBank();
             } else if (nextType === 'intermediate-ai') {
@@ -5606,6 +5734,8 @@
         } catch (error) {
             console.error('No se pudo cambiar de banco de preguntas:', error);
             window.showToast(error.message || 'No se pudo cargar el banco seleccionado.', 'error');
+        } finally {
+            protectedPassword = '';
         } finally {
             hideAppLoading();
             buttons.forEach(item => {
@@ -8713,5 +8843,6 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     }
 })();
 </script>
+<!-- V72: banco del examen final 2026 protegido por Firebase Cloud Functions -->
 </body>
 </html>
