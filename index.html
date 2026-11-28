@@ -5071,7 +5071,6 @@
     }
 
     async function loadRealFinal2026QuestionBank(credentials) {
-        if (cachedRealFinal2026QuestionBank) return cachedRealFinal2026QuestionBank;
         if (!credentials || typeof credentials.email !== 'string' ||
             typeof credentials.password !== 'string' || !credentials.email.includes('@')) {
             throw new Error('Ingresa el correo y la contraseña de tu cuenta del simulador.');
@@ -5674,7 +5673,7 @@
         const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026'];
         const nextType = allowedTypes.includes(type) ? type : 'advanced-ai';
         let protectedCredentials = null;
-        if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
+        if (nextType === 'real-final-2026') {
             protectedCredentials = await requestProtectedExamCredentials();
             if (protectedCredentials === null) return;
         }
