@@ -17,7 +17,7 @@ const REGION = "us-central1";
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_MINUTES = 15;
 const ATTEMPT_WINDOW_MINUTES = 15;
-const MIN_PASSWORD_BYTES = 16;
+const MIN_PASSWORD_LENGTH = 16;
 const MAX_PASSWORD_BYTES = 512;
 const MAX_BANK_BYTES = 50000;
 
@@ -132,12 +132,12 @@ exports.getProtectedRealFinal2026Bank = onCall(
       ? request.data.password
       : "";
 
-    if (Buffer.byteLength(candidate, "utf8") < MIN_PASSWORD_BYTES || Buffer.byteLength(candidate, "utf8") > MAX_PASSWORD_BYTES) {
+    if (Array.from(candidate).length < MIN_PASSWORD_LENGTH || Buffer.byteLength(candidate, "utf8") > MAX_PASSWORD_BYTES) {
       throw new HttpsError("invalid-argument", "La contraseña no es válida.");
     }
 
     const expectedPassword = EXAM_PASSWORD.value();
-    if (!expectedPassword || Buffer.byteLength(expectedPassword, "utf8") < MIN_PASSWORD_BYTES) {
+    if (!expectedPassword || Array.from(expectedPassword).length < MIN_PASSWORD_LENGTH) {
       throw new HttpsError(
         "failed-precondition",
         "La contraseña del banco protegido aún no está configurada correctamente."
