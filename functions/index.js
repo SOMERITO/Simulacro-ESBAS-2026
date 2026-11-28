@@ -99,7 +99,7 @@ function parseAndValidateBank(rawValue) {
         item.alternativas[key].trim().length > 0
     ) &&
     typeof item.respuesta_correcta === "string" &&
-    item.respuesta_correcta.trim().length > 0;
+    ["A", "B", "C", "D"].includes(item.respuesta_correcta.trim().toUpperCase());
 
   if (!Array.isArray(bank) || bank.length === 0 || !bank.every(validQuestion)) {
     throw new HttpsError(
