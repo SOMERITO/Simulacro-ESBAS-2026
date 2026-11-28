@@ -4785,7 +4785,7 @@
                 lesson: 'Lección 27 · Concentrados y espumas contra incendio'
             },
             {
-                match: /zona de presion positiva|rollover|flameover|energia potencial en un combustible/,
+                match: /zona de presion positiva|rollover|flameover|llamas recorren el techo|gases inflamados|energia potencial en un combustible/,
                 topic: 'Comportamiento del fuego, gases y combustión',
                 lesson: 'Lecciones 10–11 · Comportamiento del fuego I y II'
             },
@@ -4853,8 +4853,8 @@
     }
 
     function normalizeRealFinal2026QuestionBank(rawBank) {
-        if (!Array.isArray(rawBank) || rawBank.length !== 21) {
-            throw new Error('El banco Preguntas reales examen final 2026 debe contener exactamente las 21 preguntas recibidas.');
+        if (!Array.isArray(rawBank) || rawBank.length === 0) {
+            throw new Error('El banco Preguntas reales examen final 2026 debe contener al menos una pregunta.');
         }
         const ids = new Set();
         return rawBank.map((question, index) => {
@@ -7468,7 +7468,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             lines.push(
                 (index + 1) + '. ' + topic.topic +
                 (topic.lesson ? ' — ' + topic.lesson : '') +
-                ' (' + topic.incorrect + ' errores, ' + topic.blank + ' sin responder)'
+                ' (' + topic.incorrect + (topic.incorrect === 1 ? ' error' : ' errores') +
+                ', ' + topic.blank + (topic.blank === 1 ? ' pregunta sin responder' : ' preguntas sin responder') + ')'
             );
             lines.push('   Acción: repasar este tema y volver a resolver las preguntas ' +
                 topic.questionNumbers.map(number => '#' + number).join(', ') + '.');
