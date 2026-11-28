@@ -10,29 +10,22 @@ if (!admin.apps.length) {
 }
 
 const db = admin.firestore();
-const EXAM_PASSWORD = defineSecret("ESBAS_EXAM_PASSWORD");
+const PROTECTED_OWNER_EMAIL = defineSecret("ESBAS_PROTECTED_OWNER_EMAIL");
 const EXAM_BANK_JSON = defineSecret("ESBAS_EXAM_BANK_JSON");
 
 const REGION = "us-central1";
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_MINUTES = 15;
 const ATTEMPT_WINDOW_MINUTES = 15;
-const MIN_PASSWORD_LENGTH = 16;
-const MAX_PASSWORD_BYTES = 512;
 const MAX_BANK_BYTES = 50000;
 
 function sha256(value) {
   return crypto.createHash("sha256").update(value, "utf8").digest();
 }
 
-function passwordsMatch(candidate, expected) {
-  // Compara hashes de longitud fija para evitar filtrar la longitud del secreto.
-  return crypto.timingSafeEqual(sha256(candidate), sha256(expected));
-}
-
 function getAttemptDocumentId(uid, ip) {
   // No guardamos la IP en claro en Firestore.
-  return sha256(ip || uid).toString("hex");
+  return sha256(uid + "|" + (ip || "ip-no-disponible")).toString("hex");
 }
 
 async function assertNotRateLimited(attemptRef) {
@@ -118,7 +111,7 @@ exports.getProtectedRealFinal2026Bank = onCall(
     timeoutSeconds: 20,
     memory: "256MiB",
     maxInstances: 3,
-    secrets: [EXAM_PASSWORD, EXAM_BANK_JSON]
+    secrets: [PROTECTED_OWNER_EMAIL, EXAM_BANK_JSON]
   },
   async (request) => {
     if (!request.auth || !request.auth.uid) {
@@ -128,21 +121,15 @@ exports.getProtectedRealFinal2026Bank = onCall(
       );
     }
 
-    const candidate = typeof request.data?.password === "string"
-      ? request.data.password
-      : "";
-
-    if (Array.from(candidate).length < MIN_PASSWORD_LENGTH || Buffer.byteLength(candidate, "utf8") > MAX_PASSWORD_BYTES) {
-      throw new HttpsError("invalid-argument", "La contraseña no es válida.");
-    }
-
-    const expectedPassword = EXAM_PASSWORD.value();
-    if (!expectedPassword || Array.from(expectedPassword).length < MIN_PASSWORD_LENGTH) {
+    const configuredOwnerEmail = String(PROTECTED_OWNER_EMAIL.value() || "").trim().toLowerCase();
+    if (!configuredOwnerEmail || !configuredOwnerEmail.includes("@")) {
       throw new HttpsError(
         "failed-precondition",
-        "La contraseña del banco protegido aún no está configurada correctamente."
+        "La cuenta autorizada para Preguntados aún no está configurada."
       );
     }
+
+    const authenticatedEmail = String(request.auth.token?.email || "").trim().toLowerCase();
 
     const ip = request.rawRequest?.ip || "";
     const attemptId = getAttemptDocumentId(request.auth.uid, ip);
@@ -150,18 +137,18 @@ exports.getProtectedRealFinal2026Bank = onCall(
 
     await assertNotRateLimited(attemptRef);
 
-    if (!passwordsMatch(candidate, expectedPassword)) {
+    if (authenticatedEmail !== configuredOwnerEmail) {
       const attempts = await registerFailedAttempt(attemptRef);
       if (attempts >= MAX_FAILED_ATTEMPTS) {
         throw new HttpsError(
           "resource-exhausted",
-          "Se alcanzó el límite de intentos. Vuelve a intentarlo dentro de 15 minutos."
+          "Se alcanzó el límite de solicitudes no autorizadas. Vuelve a intentarlo dentro de 15 minutos."
         );
       }
-      throw new HttpsError("permission-denied", "La contraseña ingresada no es correcta.");
+      throw new HttpsError("permission-denied", "Esta cuenta no está autorizada para Preguntados.");
     }
 
-    // Un acceso correcto limpia el contador de intentos fallidos de esa sesión/IP.
+    // La cuenta autorizada limpia el contador de intentos no autorizados.
     await attemptRef.delete();
 
     const questions = parseAndValidateBank(EXAM_BANK_JSON.value());
