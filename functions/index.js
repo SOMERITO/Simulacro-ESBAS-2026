@@ -31,7 +31,7 @@ function passwordsMatch(candidate, expected) {
 
 function getAttemptDocumentId(uid, ip) {
   // No guardamos la IP en claro en Firestore.
-  return sha256(uid + "|" + (ip || "ip-no-disponible")).toString("hex");
+  return sha256(ip || uid).toString("hex");
 }
 
 async function assertNotRateLimited(attemptRef) {
