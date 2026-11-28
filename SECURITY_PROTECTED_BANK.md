@@ -1,4 +1,4 @@
-# Protección de «Preguntas reales examen final 2026»
+# Protección del banco «Preguntados»
 
 ## Objetivo
 
