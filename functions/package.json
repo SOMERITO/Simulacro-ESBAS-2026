@@ -10,7 +10,7 @@
     "deploy": "firebase deploy --only functions:getProtectedRealFinal2026Bank --project esbas-2026"
   },
   "dependencies": {
-    "firebase-admin": "^13.0.0",
-    "firebase-functions": "^6.5.0"
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
   }
 }
