@@ -3778,6 +3778,371 @@
     .protected-exam-dialog-close { border: 0; padding: 4px; background: transparent; color: #94a3b8; cursor: pointer; font-size: 22px; line-height: 1; }
     .protected-exam-dialog-close:disabled { opacity: .5; cursor: not-allowed; }
 
+    /* === Reporte detallado de estudio ESBAS (34 lecciones) === */
+    .btn-study-report {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+        color: #ffffff;
+        border: 1px solid #1e40af;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+        transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-study-report:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.28);
+        filter: brightness(1.04);
+    }
+    .btn-study-report:active {
+        transform: translateY(0);
+    }
+    dialog.study-report-dialog {
+        width: min(940px, calc(100vw - 24px));
+        max-height: 90vh;
+        padding: 0;
+        border: 1px solid #cbd5e1;
+        border-radius: 18px;
+        background: #f8fafc;
+        color: #0f172a;
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.35);
+        overflow: hidden;
+    }
+    dialog.study-report-dialog::backdrop {
+        background: rgba(15, 23, 42, 0.68);
+        backdrop-filter: blur(4px);
+    }
+    dialog.study-report-dialog[open] {
+        display: flex;
+        flex-direction: column;
+    }
+    .sr-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 22px 14px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #f8fafc;
+        border-bottom: 1px solid #334155;
+    }
+    .sr-header h3 {
+        margin: 0;
+        font-size: 1.18rem;
+        font-weight: 800;
+        line-height: 1.25;
+        color: #ffffff;
+    }
+    .sr-subtitle {
+        margin: 5px 0 0;
+        font-size: 0.86rem;
+        color: #cbd5e1;
+        line-height: 1.4;
+    }
+    .sr-close-btn {
+        border: 0;
+        background: rgba(255, 255, 255, 0.12);
+        color: #f8fafc;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        flex-shrink: 0;
+        transition: background 0.15s ease;
+    }
+    .sr-close-btn:hover {
+        background: rgba(255, 255, 255, 0.22);
+    }
+    .sr-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 22px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .sr-filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .sr-filter-btn {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .sr-filter-btn.is-active {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+        color: #ffffff;
+    }
+    .sr-action-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .sr-action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        border-radius: 10px;
+        padding: 7px 13px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .sr-action-btn:hover {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+    }
+    .sr-action-btn.is-primary {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: #ffffff;
+    }
+    .sr-action-btn.is-primary:hover {
+        background: #115e59;
+    }
+    .sr-body {
+        padding: 18px 22px 22px;
+        overflow-y: auto;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .sr-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .sr-kpi {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
+    .sr-kpi-label {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+    }
+    .sr-kpi-value {
+        display: block;
+        margin-top: 4px;
+        font-size: 1.32rem;
+        font-weight: 800;
+        color: #0f172a;
+    }
+    .sr-kpi.is-alert .sr-kpi-value {
+        color: #b91c1c;
+    }
+    .sr-kpi.is-good .sr-kpi-value {
+        color: #15803d;
+    }
+    .sr-recommendation {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-left: 4px solid #2563eb;
+        border-radius: 12px;
+        padding: 12px 15px;
+        font-size: 0.9rem;
+        color: #1e3a8a;
+        line-height: 1.5;
+    }
+    .sr-recommendation.is-all-good {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+        border-left-color: #16a34a;
+        color: #166534;
+    }
+    .sr-lesson-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .sr-lesson-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .sr-lesson-card.has-priority {
+        border-left: 4px solid #dc2626;
+    }
+    .sr-lesson-card.is-mastered {
+        border-left: 4px solid #16a34a;
+    }
+    .sr-lesson-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px 16px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .sr-lesson-title-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .sr-lesson-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #1e293b;
+        color: #ffffff;
+        font-size: 0.76rem;
+        font-weight: 800;
+    }
+    .sr-lesson-name {
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: #0f172a;
+    }
+    .sr-manual-code {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #475569;
+        background: #e2e8f0;
+        padding: 2px 8px;
+        border-radius: 999px;
+    }
+    .sr-lesson-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+    .sr-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #334155;
+    }
+    .sr-pill.is-ok {
+        background: #dcfce7;
+        color: #166534;
+    }
+    .sr-pill.is-err {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+    .sr-pill.is-blank {
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .sr-subtopics {
+        list-style: none;
+        margin: 0;
+        padding: 10px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+    .sr-subtopic-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+    .sr-subtopic-item.needs-study {
+        background: #fff7ed;
+        border-color: #fed7aa;
+    }
+    .sr-subtopic-text {
+        font-size: 0.9rem;
+        color: #1e293b;
+        line-height: 1.45;
+        flex: 1 1 340px;
+    }
+    .sr-subtopic-qnums {
+        color: #64748b;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+    .sr-subtopic-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.76rem;
+        font-weight: 700;
+    }
+    .sr-page-ref {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 8px;
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+    .sr-empty {
+        text-align: center;
+        padding: 28px 16px;
+        background: #ffffff;
+        border: 1px dashed #cbd5e1;
+        border-radius: 14px;
+        color: #475569;
+        font-size: 0.94rem;
+    }
+    .sr-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 22px;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+    @media (max-width: 680px) {
+        .sr-summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sr-header, .sr-toolbar, .sr-body, .sr-footer {
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+    }
 </style>
 </head>
 <body>
@@ -4141,6 +4506,10 @@
                     </div>
                 </section>
                 <div class="sim-results-actions">
+                    <button class="btn btn-study-report" id="btn-open-study-report" type="button" onclick="openSimulationStudyReport()" aria-label="Abrir reporte detallado de lecciones y temas para estudiar">
+                        <span aria-hidden="true">📊</span>
+                        <span>Ver reporte de estudio</span>
+                    </button>
                     <button class="btn btn-repeat" id="btn-repeat-simulation" type="button" onclick="repeatLastSimulation()" aria-label="Volver a hacer el mismo examen con las mismas preguntas">
                         <span class="repeat-icon" aria-hidden="true">↻</span>
                         Volver a hacer este examen
@@ -4202,6 +4571,36 @@
             <div id="sim-review-filter-empty" class="review-filter-empty" hidden></div>
             
         </div>
+        <dialog id="study-report-dialog" class="study-report-dialog" aria-labelledby="study-report-title" aria-modal="true">
+            <div class="sr-header">
+                <div>
+                    <h3 id="study-report-title">Reporte de estudio ESBAS 2026</h3>
+                    <p id="study-report-subtitle" class="sr-subtitle">Desglose por lección y subtemas del Manual ESBAS (CFBB-Ver-2025) evaluados en este examen.</p>
+                </div>
+                <button type="button" class="sr-close-btn" aria-label="Cerrar reporte de estudio" onclick="closeSimulationStudyReport()">&times;</button>
+            </div>
+            <div class="sr-toolbar">
+                <div class="sr-filter-group" role="group" aria-label="Filtrar lecciones del reporte">
+                    <button type="button" class="sr-filter-btn is-active" id="sr-filter-all" onclick="setStudyReportFilter('all')">Todas las lecciones</button>
+                    <button type="button" class="sr-filter-btn" id="sr-filter-priority" onclick="setStudyReportFilter('priority')">Solo por reforzar</button>
+                </div>
+                <div class="sr-action-group">
+                    <button type="button" class="sr-action-btn is-primary" id="sr-copy-btn" onclick="copyComprehensiveStudyReport(this)">
+                        <span aria-hidden="true">📋</span>
+                        <span class="sr-copy-label">Copiar reporte</span>
+                    </button>
+                    <button type="button" class="sr-action-btn" onclick="printSimulationStudyReport()">
+                        <span aria-hidden="true">🖨️</span>
+                        <span>Imprimir / PDF</span>
+                    </button>
+                </div>
+            </div>
+            <div id="study-report-body" class="sr-body"></div>
+            <div class="sr-footer">
+                <span>Referencia: Manual Completo ESBAS CFBB-Ver-2025 (Lecciones 1 a 34). Solo análisis de estudio.</span>
+                <button type="button" class="sr-action-btn" onclick="closeSimulationStudyReport()">Cerrar</button>
+            </div>
+        </dialog>
     </div>
     <div id="view-config" class="view-section admin-only">
         <div class="card">
@@ -7881,6 +8280,823 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         }
     };
 
+    // === Reporte detallado de estudio ESBAS (Manual CFBB-Ver-2025, 34 lecciones) ===
+    const ESBAS_MANUAL_SYLLABUS = {
+        1: {
+            module: 'Módulo I', code: 'MP 01', title: 'Introducción al CFBB',
+            subtopics: [
+                { label: 'Base legal y lineamientos del CFBB', pages: 'MP 01-3', pattern: /lineamiento|base legal|cfbb|esbas|dige|escuela b[aá]sica|resoluci[oó]n/i },
+                { label: 'Estructura de módulos y prácticas', pages: 'MP 01-4', pattern: /m[oó]dulo|pr[aá]ctica|carga horaria|fase|te[oó]ric/i },
+                { label: 'Asistencia, faltas, tardanzas y MIE', pages: 'MP 01-5', pattern: /asistencia|falta|tardanza|inasistencia|mie|justificaci[oó]n|porcentaje/i },
+                { label: 'Evaluaciones, notas mínimas (14) y estaciones', pages: 'MP 01-6', pattern: /evaluaci[oó]n|nota m[ií]nima|catorce|14|estaci[oó]n|examen|desaprob|aprobaci[oó]n|sustitutorio/i },
+                { label: 'Cuadro de mérito y uso del uniforme', pages: 'MP 01-7 a 01-8', pattern: /cuadro de m[eé]rito|uniforme|presentaci[oó]n personal|cabello|barba/i },
+                { label: 'Disciplina, derechos, redes sociales, celulares y TAC', pages: 'MP 01-8 a 01-11', pattern: /disciplina|derecho|red(es)? social|celular|hostigamiento|acoso|tac|conducta|sanci[oó]n/i }
+            ]
+        },
+        2: {
+            module: 'Módulo I', code: 'MP 02', title: 'Doctrina y Mística del CGBVP',
+            subtopics: [
+                { label: 'Doctrina, mística y ética bomberil', pages: 'MP 02-3 a 02-4', pattern: /doctrina|m[ií]stica|[eé]tica|vocaci[oó]n/i },
+                { label: 'Lema institucional (Dios - Patria - Humanidad)', pages: 'MP 02-5', pattern: /lema|dios.*patria.*humanidad|patria.*humanidad/i },
+                { label: 'Objetivos, características y definición del Bombero Voluntario', pages: 'MP 02-6 a 02-7', pattern: /bombero voluntario|caracter[ií]stica|objetivo|abnegaci[oó]n|altruismo/i },
+                { label: 'Símbolos institucionales (Escudo, Bandera, Estandarte e Himno)', pages: 'MP 02-7 a 02-10', pattern: /s[ií]mbolo|escudo|bandera|estandarte|himno|emblema|color(es)?/i },
+                { label: 'Código de Ética, valores, cortesía, tradición, protocolo y mando', pages: 'MP 02-11 a 02-16', pattern: /c[oó]digo de [eé]tica|valor(es)?|honestidad|veracidad|laboriosidad|lealtad|integridad|compromiso|respeto|cortes[ií]a|tradici[oó]n|protocolo|mando/i }
+            ]
+        },
+        3: {
+            module: 'Módulo I', code: 'MP 03', title: 'Historia del CGBVP',
+            subtopics: [
+                { label: 'Antecedentes mundiales (Grecia, Roma, Vigiles, Siphona)', pages: 'MP 03-3 a 03-5', pattern: /grecia|roma antigua|vigiles|siphona|ctesibio|her[oó]n|ner[oó]n|londres|siglo xv|antecedente/i },
+                { label: 'Historia en el Perú (Virreinato, Amat, Castilla, Paita)', pages: 'MP 03-5 a 03-8', pattern: /virreinato|amat|castilla|ferrusolas|reyna|paita|colonia|republica/i },
+                { label: 'Primeras compañías y Combate del 2 de Mayo', pages: 'MP 03-8 a 03-14', pattern: /chalaca|uni[oó]n chalaca|roma\s*n?°?\s*2|france|municipal lima|2 de mayo|dos de mayo|1860|1866|primera compa[ñn][ií]a/i },
+                { label: 'Juan Antonio Alarco Espinosa', pages: 'MP 03-14 a 03-17', pattern: /alarco|juan antonio alarco/i },
+                { label: 'Héroes y mártires del CGBVP', pages: 'MP 03-17 a 03-26', pattern: /h[eé]roe|m[aá]rtir|perfumo|berninzon|king|garibaldino|guerra con chile|m[aá]laga|plumereros|upiachihua|le[oó]n delgado|su[aá]rez pinzas|rom[aá]n guti[eé]rrez|agustino/i },
+                { label: 'Día del Bombero (5 de diciembre) y Lema histórico', pages: 'MP 03-26 a 03-27', pattern: /d[ií]a del bombero|5 de diciembre|cinco de diciembre/i },
+                { label: 'Creación y unificación del CGBVP (1953, Puccio, Del Sante)', pages: 'MP 03-27 a 03-30', pattern: /unificaci[oó]n|puccio|chiclayo|huacho|1953|2 de diciembre|oreste del sante|creaci[oó]n del cgbvp/i },
+                { label: 'Participación de la mujer en el CGBVP', pages: 'MP 03-31 a 03-32', pattern: /mujer|femenin|bombera/i }
+            ]
+        },
+        4: {
+            module: 'Módulo I', code: 'MP 04', title: 'Organización, Normas y Reglamento',
+            subtopics: [
+                { label: 'Base legal (DL 1260 y RIF)', pages: 'MP 04-2', pattern: /dl\s*1260|decreto legislativo\s*1260|rif|reglamento interno|base legal/i },
+                { label: 'Objetivos y funciones del CGBVP', pages: 'MP 04-2', pattern: /funci[oó]n(es)? del cgbvp|objetivo(s)? del cgbvp|naturaleza jur[ií]dica/i },
+                { label: 'Estructura orgánica (Comando Nacional, CND, Inspectoría)', pages: 'MP 04-2', pattern: /comando nacional|consejo nacional de disciplina|cnd|inspector[ií]a|[oó]rgano aut[oó]nomo|direcci[oó]n de l[ií]nea|asesoramiento/i },
+                { label: 'Órganos desconcentrados (Comandancias, Brigadas y UBO)', pages: 'MP 04-2', pattern: /desconcentrad|comandante territorial|departamental|brigada|ubo|unidad b[aá]sica operativa/i },
+                { label: 'Régimen de personal y jornada voluntaria', pages: 'MP 04-2', pattern: /activo|aspirante|asimilado|retiro|jornada voluntaria|r[eé]gimen de personal/i },
+                { label: 'Condecoraciones, orden jerárquico y 9 grados', pages: 'MP 04-2', pattern: /condecoraci[oó]n|jer[aá]rquic|grado|brigadier|capit[aá]n|teniente|subteniente|seccionario|alumno/i },
+                { label: 'Régimen disciplinario (infracciones y sanciones)', pages: 'MP 04-2', pattern: /infracci[oó]n|sanci[oó]n|leve|grave|muy grave|disciplinario|expulsi[oó]n|suspensi[oó]n|amonestaci[oó]n/i },
+                { label: 'INBP (base legal, funciones y estructura)', pages: 'MP 04-2', pattern: /\binbp\b|intendencia nacional/i }
+            ]
+        },
+        5: {
+            module: 'Módulo I', code: 'MP 05', title: 'Comunicaciones',
+            subtopics: [
+                { label: 'NFPA 1061, Central de Emergencias (CEEM) y líneas 116', pages: 'MP 05-3 a 05-4', pattern: /1061|ceem|central de emergencias|116|399-?1111|operador/i },
+                { label: 'Elementos del proceso de comunicación', pages: 'MP 05-4', pattern: /emisor|receptor|canal|mensaje|c[oó]digo|ruido|retroalimentaci[oó]n|elemento(s)? de la comunicaci[oó]n/i },
+                { label: 'Radiocomunicaciones (sistemas fijos, móviles, portátiles y VHF/MHz)', pages: 'MP 05-5 a 05-8', pattern: /radio|vhf|uhf|mhz|frecuencia|port[aá]til|m[oó]vil|base|repetidor|propagaci[oó]n|antena|simplex|duplex/i },
+                { label: 'Códigos, claves y procedimientos de reporte por radio y teléfono', pages: 'MP 05-8 a 05-9', pattern: /clave|c[oó]digo|10-|qsl|reporte|despacho|alfabeto fon[eé]tico|procedimiento/i },
+                { label: 'Parte virtual de emergencia', pages: 'MP 05-9 a 05-13', pattern: /parte virtual|parte de emergencia|registro de emergencia/i }
+            ]
+        },
+        6: {
+            module: 'Módulo I', code: 'MP 06', title: 'Seguridad y Trabajo en Equipo',
+            subtopics: [
+                { label: 'Conceptos de peligro, riesgo, accidente, seguridad y POE', pages: 'MP 06-3', pattern: /peligro|riesgo|accidente|incidente|\bpoe\b|procedimiento operativo/i },
+                { label: 'Peligros y riesgos según tipo de emergencia', pages: 'MP 06-4', pattern: /consecuencia|riesgo en incendio|riesgo en rescate|riesgo m[eé]dic/i },
+                { label: 'Jerarquía de controles de seguridad', pages: 'MP 06-5', pattern: /jerarqu[ií]a de control|eliminaci[oó]n|sustituci[oó]n|ingenier[ií]a|administrativ/i },
+                { label: 'Seguridad en operaciones y en compañía', pages: 'MP 06-5 a 06-8', pattern: /seguridad en compa[ñn][ií]a|zona caliente|zona tibia|zona fr[ií]a|per[ií]metro|8 pasos|tr[aá]nsito/i },
+                { label: 'Trabajo en equipo (definición, características y beneficios)', pages: 'MP 06-9 a 06-13', pattern: /trabajo en equipo|grupo|sinergia|cohesi[oó]n|liderazgo|beneficio/i }
+            ]
+        },
+        7: {
+            module: 'Módulo I', code: 'MP 07', title: 'Manejo Psicológico - Estrés en Bomberos',
+            subtopics: [
+                { label: 'Perfil singular del bombero y carga emocional', pages: 'MP 07-3 a 07-4', pattern: /perfil|carga emocional|identidad|resiliencia/i },
+                { label: 'Incidentes críticos y eventos estresantes', pages: 'MP 07-5 a 07-6', pattern: /incidente cr[ií]tico|evento estresante|trauma|estresores/i },
+                { label: 'Modelo continuo de estrés (verde, amarillo, naranja y rojo)', pages: 'MP 07-6 a 07-7', pattern: /modelo continuo|verde|amarillo|naranja|rojo|zona de estr[eé]s|reacci[oó]n|lesi[oó]n|enfermedad/i },
+                { label: 'EPRA emocional, indicadores de lesión por estrés y TEPT', pages: 'MP 07-7 a 07-8', pattern: /epra emocional|tept|estr[eé]s postraum[aá]tico|indicador|insomnio|irritabilidad/i },
+                { label: 'Supresión de emociones y prevención del estrés / suicidio', pages: 'MP 07-8 a 07-9', pattern: /suprimir|cuerpo lleva la cuenta|suicidio|prevenci[oó]n|autocuidado|apoyo psicol[oó]gico/i }
+            ]
+        },
+        8: {
+            module: 'Módulo I', code: 'MP 08', title: 'Sistema de Comando de Incidentes y Contabilidad de Personal',
+            subtopics: [
+                { label: 'Definición, características (6) y principios (14) del SCI', pages: 'MP 08-3 a 08-5', pattern: /caracter[ií]stica|principio|alcance de control|terminolog[ií]a com[uú]n|beneficio del sci/i },
+                { label: 'Mando Único, Comando Unificado y estructura funcional', pages: 'MP 08-5 a 08-6', pattern: /mando [uú]nico|comando unificado|estructura funcional|staff|planificaci[oó]n|log[ií]stica|operaciones|finanzas|seguridad|enlace|informaci[oó]n/i },
+                { label: '8 pasos del primer respondedor en el SCI', pages: 'MP 08-6', pattern: /8 pasos|ocho pasos|primer respondedor|asumir el mando|establecer.*puesto/i },
+                { label: 'Sistema de Contabilidad de Personal (SCP), NFPA 1561 y formularios FSCI', pages: 'MP 08-7 a 08-9', pattern: /\bscp\b|contabilidad de personal|1561|fsci|201|202|207|211|formulario/i },
+                { label: 'Cadena de supervivencia (SCP, MAYDAY, RIT)', pages: 'MP 08-10', pattern: /cadena de supervivencia|mayday|\brit\b/i },
+                { label: 'Elementos del SCP: TAC (colores), Tableros TC, Sectorización y Hombre en puerta', pages: 'MP 08-11 a 08-17', pattern: /\btac\b|tarjeta de|celeste|anaranjado|tablero|sectorizaci[oó]n|hombre en puerta|alfa|bravo|charlie|delta/i },
+                { label: 'Llamada de evacuación y PAR', pages: 'MP 08-17 a 08-18', pattern: /evacuaci[oó]n|corneta|toque|\bpar\b|reporte de contabilidad/i }
+            ]
+        },
+        9: {
+            module: 'Módulo I', code: 'MP 09', title: 'Seguridad y Gestión del Aire del EPRA',
+            subtopics: [
+                { label: 'Composición del aire y efectos de la deficiencia de O2', pages: 'MP 09-3', pattern: /composici[oó]n del aire|ox[ií]geno|21%|19\.5|nitr[oó]geno|hipoxia|deficiencia/i },
+                { label: 'Atmósferas peligrosas (OSHA) e IDLH', pages: 'MP 09-4 a 09-6', pattern: /atm[oó]sfera peligrosa|osha|idlh|t[oó]xic|inflamable|mon[oó]xido|cianuro/i },
+                { label: 'Factores de gestión del aire y peligros en remoción (CO / aire caliente)', pages: 'MP 09-7', pattern: /remoci[oó]n|aire caliente|mon[oó]xido de carbono|factor(es)? de gesti[oó]n/i },
+                { label: 'Modelos de gestión, regla del 50% y NFPA 1404', pages: 'MP 09-8 a 09-9', pattern: /1404|regla del 50|regla de tercios|punto de no retorno|alarma|33%|35%|gesti[oó]n del aire/i },
+                { label: 'Tasas de consumo NIOSH y cálculo de duración del cilindro', pages: 'MP 09-10 a 09-11', pattern: /niosh|tasa de consumo|litros por minuto|lpm|cilindro|psi|bar|c[aá]lculo|duraci[oó]n/i },
+                { label: 'Falla del sistema a demanda y válvula by-pass', pages: 'MP 09-11', pattern: /by-?pass|demanda|falla|regulador|v[aá]lvula/i }
+            ]
+        },
+        10: {
+            module: 'Módulo II', code: 'MP 10', title: 'Comportamiento del Fuego I',
+            subtopics: [
+                { label: 'Química/física del fuego y tipos de energía (potencial y cinética)', pages: 'MP 10-3 a 10-6', pattern: /energ[ií]a potencial|cin[eé]tica|exot[eé]rmic|endot[eé]rmic|qu[ií]mica|mec[aá]nica|el[eé]ctrica|nuclear/i },
+                { label: 'Ignición, pirólisis, vaporización y deflagración', pages: 'MP 10-6 a 10-9', pattern: /pir[oó]lisis|vaporizaci[oó]n|deflagraci[oó]n|detonaci[oó]n|ignici[oó]n|autoignici[oó]n/i },
+                { label: 'Combustión (con/sin llamas), Flashpoint, Punto de ignición y Rango de inflamabilidad', pages: 'MP 10-7 a 10-9', pattern: /flashpoint|punto de inflamaci[oó]n|punto de ignici[oó]n|rango de inflamabilidad|\blii\b|\blsi\b|\blel\b|\buel\b|combusti[oó]n/i },
+                { label: 'Triángulo y Tetraedro del fuego', pages: 'MP 10-10 a 10-12', pattern: /tri[aá]ngulo|tetraedro|reacci[oó]n en cadena|agente oxidante|combustible|calor/i },
+                { label: 'Transmisión de calor (conducción, convección y radiación)', pages: 'MP 10-12 a 10-13', pattern: /conducci[oó]n|convecci[oó]n|radiaci[oó]n|transmisi[oó]n|transferencia de calor/i },
+                { label: 'Productos de la combustión y lectura del humo', pages: 'MP 10-13 a 10-14', pattern: /producto(s)? de la combusti[oó]n|humo|gases|llama|holl[ií]n/i }
+            ]
+        },
+        11: {
+            module: 'Módulo II', code: 'MP 11', title: 'Comportamiento del Fuego II',
+            subtopics: [
+                { label: 'Teoría de extinción (enfriamiento, separación, sofocación e inhibición)', pages: 'MP 11-3 a 11-4', pattern: /enfriamiento|separaci[oó]n|sofocaci[oó]n|inhibici[oó]n|teor[ií]a de extinci[oó]n/i },
+                { label: 'Clases de incendios (A, B, C, D, K) y simbología', pages: 'MP 11-4 a 11-6', pattern: /clase\s*[abcdk]|clases de (fuego|incendio)|tri[aá]ngulo verde|cuadrado rojo|c[ií]rculo azul|estrella amarilla|hex[aá]gono/i },
+                { label: 'Fases del incendio y plano neutral', pages: 'MP 11-6 a 11-8', pattern: /fase|etapa|inicial|incipiente|crecimiento|desarrollo generalizado|decaimiento|plano neutral/i },
+                { label: 'Fenómenos en interiores: Rollover, Flashover y Backdraft', pages: 'MP 11-9 a 11-13', pattern: /rollover|flashover|backdraft|combusti[oó]n s[uú]bita|explosi[oó]n de flujo reverso|signo(s)?|presi[oó]n positiva|presi[oó]n negativa/i },
+                { label: 'Escalas térmicas (°C y °F)', pages: 'MP 11-14', pattern: /escala t[eé]rmica|celsius|fahrenheit|°c|°f|kelvin/i }
+            ]
+        },
+        12: {
+            module: 'Módulo II', code: 'MP 12', title: 'Extintores Portátiles',
+            subtopics: [
+                { label: 'Normativa (NTP 350.043-1, NFPA 10), selección y extintores no permitidos', pages: 'MP 12-3 a 12-4', pattern: /350\.043|nfpa\s*10|no permitido|selecci[oó]n|m[eé]todo de extinci[oó]n/i },
+                { label: 'Tipos por desplazamiento y diseño (presurizados vs cartucho)', pages: 'MP 12-4 a 12-6', pattern: /presurizado|cartucho|rodante|port[aá]til|sobre ruedas|presi[oó]n permanente|dise[ñn]o/i },
+                { label: 'Clasificación por agente extintor (Agua, CO2, PQS, Polvo seco D, Espuma, Químico húmedo K)', pages: 'MP 12-6 a 12-8', pattern: /co2|di[oó]xido de carbono|\bpqs\b|polvo qu[ií]mico|polvo seco|acetato de potasio|qu[ií]mico h[uú]medo|agua presurizada|agente extintor/i },
+                { label: 'Rango de desempeño (NTP 350.062) y pictogramas', pages: 'MP 12-8 a 12-10', pattern: /350\.062|rango|desempe[ñn]o|rating|pictograma|2a|10b|clasificaci[oó]n num[eé]rica/i },
+                { label: 'Inspección (NTP 833.030), manejo y técnicas de uso', pages: 'MP 12-10 a 12-12', pattern: /833\.030|inspecci[oó]n|mantenimiento|prueba hidrost[aá]tica|manejo|t[eé]cnica|pas|barrer|base del fuego|viento a favor/i },
+                { label: 'Señalización y ubicación (NTP 399.010-1)', pages: 'MP 12-13 a 12-14', pattern: /399\.010|se[ñn]alizaci[oó]n|ubicaci[oó]n|altura|1\.50|1\.10|distancia m[aá]xima/i }
+            ]
+        },
+        13: {
+            module: 'Módulo II', code: 'MP 13', title: 'Métodos de Abastecimiento de Agua',
+            subtopics: [
+                { label: 'Fuentes de agua, hidrantes, presión (20-80 psi) y cavitación', pages: 'MP 13-3 a 13-5', pattern: /fuente(s)? de agua|20.*80|presi[oó]n residual|presi[oó]n est[aá]tica|cavitaci[oó]n/i },
+                { label: 'Tipos de hidrantes y RNE Norma A.130 (Art. 131-133, 100 m)', pages: 'MP 13-5 a 13-6', pattern: /cilindro seco|cilindro h[uú]medo|subterr[aá]neo|a\.130|131|133|100\s*m|rne|tipo de hidrante/i },
+                { label: 'Operación de hidrantes', pages: 'MP 13-6 a 13-9', pattern: /operaci[oó]n de hidrante|llave de hidrante|purga|v[aá]stago|abrir.*hidrante/i },
+                { label: 'Aspiración (napa, cisterna, piscina) y HGA (10.33 m teórica / 7.5 m real)', pages: 'MP 13-9 a 13-15', pattern: /aspiraci[oó]n|succi[oó]n|\bhga\b|10\.33|7\.5|altura geom[eé]trica|cebad|colador|canastilla|napa/i },
+                { label: 'Procedimiento con manguera absorbente (3" y 6")', pages: 'MP 13-15 a 13-17', pattern: /absorbente|manguera r[ií]gida|3"|6"|acopl/i },
+                { label: 'Maniobras de tendido (hacia incendio, hidrante, relevo y piscinas)', pages: 'MP 13-18 a 13-22', pattern: /tendido|relevo|piscina|serie|paralelo|entre unidades|abastecimiento/i }
+            ]
+        },
+        14: {
+            module: 'Módulo II', code: 'MP 14', title: 'Hidráulica Aplicada a la Lucha Contra Incendios',
+            subtopics: [
+                { label: 'Conceptos de hidráulica, caudal (Q = S × V) y presión (P = F / S)', pages: 'MP 14-3 a 14-4', pattern: /caudal|q\s*=\s*s|p\s*=\s*f|equivalencia|gpm|lpm|psi|bar|atm[oó]sfera/i },
+                { label: 'Medidores y 6 principios de la presión / vasos comunicantes', pages: 'MP 14-5 a 14-7', pattern: /bar[oó]metro|man[oó]metro|pascal|6 principios|seis principios|vasos comunicantes|perpendicular/i },
+                { label: 'Tipos de presión y Presión Total de Bomba (PB = PP + PF ± PH + PS)', pages: 'MP 14-7 a 14-9', pattern: /presi[oó]n total|pb\s*=|est[aá]tica|residual|de flujo|de pit[oó]n|de bomba/i },
+                { label: 'Flujo laminar/turbulento (Reynolds), Continuidad, Bernoulli y Venturi', pages: 'MP 14-9 a 14-12', pattern: /laminar|turbulento|reynolds|continuidad|bernoulli|venturi/i },
+                { label: 'Golpe de ariete y cavitación', pages: 'MP 14-12 a 14-14', pattern: /golpe de ariete|cavitaci[oó]n|cierre brusco|vapor/i },
+                { label: 'Pérdidas por fricción (PF = C·Q²·L), elevación (±5 psi/piso) y accesorios', pages: 'MP 14-15 a 14-26', pattern: /fricci[oó]n|p[eé]rdida|constante\s*c|elevaci[oó]n|5\s*psi|accesorio|di[aá]metro|longitud|bifurcaci[oó]n/i },
+                { label: 'Reducción de pérdidas y Reacción del pitón (NR = 1.57·d²·NP)', pages: 'MP 14-27', pattern: /reacci[oó]n del pit[oó]n|1\.57|reducir p[eé]rdida|retroceso/i }
+            ]
+        },
+        15: {
+            module: 'Módulo II', code: 'MP 15', title: 'Chorros de Extinción',
+            subtopics: [
+                { label: 'Propiedades extintoras del agua (calor específico, latente, expansión 1:1700)', pages: 'MP 15-3 a 15-9', pattern: /calor espec[ií]fico|calor latente|1:?1700|1700|expansi[oó]n|gravedad espec[ií]fica|tensi[oó]n superficial|[aá]rea superficial|btu|calor[ií]a/i },
+                { label: 'Ventajas y desventajas del agua como agente extintor', pages: 'MP 15-9 a 15-10', pattern: /ventaja.*agua|desventaja.*agua|conductividad|congelamiento/i },
+                { label: 'Tamaños de chorros (bajo volumen, línea de mano y chorro maestro)', pages: 'MP 15-11', pattern: /bajo volumen|l[ií]nea de mano|chorro maestro|monitor|gpm/i },
+                { label: 'Patrones de chorro (sólido, directo, ataque, ventilación, protección y 3DWF)', pages: 'MP 15-11 a 15-18', pattern: /chorro s[oó]lido|chorro directo|neblina|30°|60°|120°|pulsante|3dwf|pulso corto|pulso largo|pintado|cortina/i },
+                { label: 'Pitones de combinación, selección y aplicación', pages: 'MP 15-18 a 15-20', pattern: /pit[oó]n|combinaci[oó]n|boquilla|liso|autom[aá]tico|galonaje|selecci[oó]n/i }
+            ]
+        },
+        16: {
+            module: 'Módulo II', code: 'PL 15 / L16', title: 'Técnicas de Extinción Contra Incendios',
+            subtopics: [
+                { label: 'Ataque indirecto (patrones T y O)', pages: 'PL 15-3 a 15-5', pattern: /ataque indirecto|patr[oó]n\s*[to]|vaporizaci[oó]n|techo|balance t[eé]rmico/i },
+                { label: 'Ataque directo', pages: 'PL 15-6 a 15-7', pattern: /ataque directo|base del fuego|combustible ardiendo/i },
+                { label: 'Enfriamiento de gases de incendio', pages: 'PL 15-7 a 15-10', pattern: /enfriamiento de gases|capa de gases|pulsos|capa t[eé]rmica/i },
+                { label: 'Ataque defensivo contra propagación', pages: 'PL 15-10 a 15-12', pattern: /defensivo|propagaci[oó]n|exposici[oó]n|protecci[oó]n de exposiciones/i },
+                { label: 'Ataque exterior ofensivo / ablandamiento (transición)', pages: 'PL 15-12 a 15-15', pattern: /exterior ofensivo|ablandamiento|transici[oó]n|ventana/i },
+                { label: 'Acceso al compartimiento y control de puerta', pages: 'PL 15-16 a 15-17', pattern: /acceso al compartimiento|puerta|control de puerta|prueba de puerta/i },
+                { label: 'Acciones de control (1ra y 2da autobomba) y seguridad', pages: 'PL 15-17 a 15-21', pattern: /autobomba|primera unidad|segunda unidad|condici[oó]n peligrosa|precauci[oó]n/i }
+            ]
+        },
+        17: {
+            module: 'Módulo II', code: 'MP 17', title: 'Entrada Forzada',
+            subtopics: [
+                { label: 'Principios y condiciones de seguridad en entrada forzada', pages: 'MP 17-3 a 17-5', pattern: /principio|condici[oó]n de seguridad|intentar antes de forzar|da[ñn]o m[ií]nimo/i },
+                { label: 'Clasificación de herramientas (cortar, palanca, separar, empujar/tirar, golpear)', pages: 'MP 17-6 a 17-12', pattern: /halligan|hacha|sierra|cizalla|tronzadora|motosierra|oxicorte|barreta|pata de cabra|mand[ií]bula|bichero|gancho|mazo|comba|palanca|cortar|golpear/i },
+                { label: 'Técnicas en puertas, ventanas, cortinas metálicas (corte en A) y muros', pages: 'MP 17-12 a 17-18', pattern: /puerta|ventana|cortina met[aá]lica|corte en a|muro|pared|cerradura|bisagra|vidrio|candado/i },
+                { label: 'Transporte seguro y mantenimiento de herramientas', pages: 'MP 17-18 a 17-20', pattern: /transporte|filo|punta|mantenimiento|cargar.*herramienta/i }
+            ]
+        },
+        18: {
+            module: 'Módulo II', code: 'MP 18', title: 'Ventilación',
+            subtopics: [
+                { label: 'Ventilación natural (vertical, sótanos y horizontal barlovento/sotavento)', pages: 'MP 18-3 a 18-6', pattern: /ventilaci[oó]n natural|vertical|horizontal|barlovento|sotavento|s[oó]tano|techo/i },
+                { label: 'Ventilación forzada mecánica (presión negativa y VPP)', pages: 'MP 18-6 a 18-9', pattern: /mec[aá]nica|presi[oó]n negativa|extractor|presi[oó]n positiva|\bvpp\b|ventilador|cono de aire/i },
+                { label: 'Ventilación hidráulica (85-90%, distancia 0.6 m)', pages: 'MP 18-9 a 18-10', pattern: /hidr[aá]ulica|85|90%|0\.6|neblina.*abertura/i },
+                { label: 'Equipos, herramientas y razones para ventilar', pages: 'MP 18-11 a 18-13', pattern: /raz[oó]n|beneficio|ventaja|visibilidad|rescate|equipo/i },
+                { label: 'Consideraciones, indicadores críticos (humo, calor, llama, flujo) y selección del lugar', pages: 'MP 18-13 a 18-16', pattern: /indicador|flujo de aire|viento|selecci[oó]n del lugar|coordinaci[oó]n|ruta de flujo/i }
+            ]
+        },
+        19: {
+            module: 'Módulo II', code: 'MP 19', title: 'Escaleras Contra Incendios, Tipos y Usos',
+            subtopics: [
+                { label: 'Tipos de escaleras (simples, gancho/techo, plegables, extensión, bisagra y aéreas)', pages: 'MP 19-3 a 19-5', pattern: /escalera simple|gancho|techo|plegable|extensi[oó]n|bisagra|a[eé]rea|pantal[oó]n|tramo|cama|vuelo|trinquetes|driza/i },
+                { label: 'Uso y medidas de seguridad (ángulo 75°, 3 peldaños, cables eléctricos)', pages: 'MP 19-6 a 19-7', pattern: /75°|75 grados|3 pelda[ñn]os|tres pelda[ñn]os|cable el[eé]ctrico|3 metros|seguridad|inclinaci[oó]n|1\/4/i },
+                { label: 'Transporte de escaleras por 1, 2, 3 y 4 bomberos', pages: 'MP 19-8 a 19-10', pattern: /transporte|un bombero|dos bomberos|tres bomberos|cuatro bomberos|hombro|brazo/i },
+                { label: 'Levantamiento y bajada de escaleras', pages: 'MP 19-10 a 19-12', pattern: /levantamiento|bajada|zapata|tal[oó]n|apoyar|izado/i },
+                { label: 'Subida/bajada, trabajo asegurado y uso con mangueras/herramientas', pages: 'MP 19-12 a 19-15', pattern: /subida|asegurado|traba de pierna|cintur[oó]n|manguera|l[ií]nea armada|herramienta/i },
+                { label: 'Rescate de víctimas por escaleras', pages: 'MP 19-15 a 19-16', pattern: /rescate.*escalera|v[ií]ctima|inconsciente|consciente/i }
+            ]
+        },
+        20: {
+            module: 'Módulo II', code: 'MP 20', title: 'Conservación de la Propiedad',
+            subtopics: [
+                { label: 'Salvamento y daños primarios vs secundarios', pages: 'MP 20-3', pattern: /salvamento|da[ñn]o primario|da[ñn]o secundario|lona|cubierta/i },
+                { label: 'Reacondicionamiento y 4 objetivos de conservación', pages: 'MP 20-4', pattern: /reacondicionamiento|overhaul|cuatro objetivos|4 objetivos|objetivo/i },
+                { label: 'Detener pérdidas adicionales y mente conservadora', pages: 'MP 20-5', pattern: /p[eé]rdida adicional|mente conservadora|drenaje|evacuar agua/i },
+                { label: 'Remoción de escombros y preservación de causa y origen', pages: 'MP 20-6', pattern: /escombro|causa|origen|evidencia|foco oculto|brasa/i },
+                { label: 'Patrimonio histórico y acción del agua sobre materiales', pages: 'MP 20-6 a 20-8', pattern: /patrimonio|hist[oó]rico|museo|biblioteca|archivo|acci[oó]n del agua|hinchamiento|peso/i }
+            ]
+        },
+        21: {
+            module: 'Módulo II', code: 'MP 21', title: 'Evaluación de Estructuras',
+            subtopics: [
+                { label: 'Elementos estructurales según RNE E.060', pages: 'MP 21-3', pattern: /e\.060|cimentaci[oó]n|columna|muro|viga|losa|placa|elemento estructural/i },
+                { label: 'Sistemas estructurales (concreto armado, albañilería, acero, madera, adobe E.080)', pages: 'MP 21-3 a 21-5', pattern: /concreto armado|alba[ñn]iler[ií]a|acero|madera|adobe|e\.080|quincha|sistema estructural/i },
+                { label: 'Comportamiento frente al incendio (Spalling, carbonización, compartimentación)', pages: 'MP 21-5 a 21-8', pattern: /spalling|descascaramiento|carbonizaci[oó]n|compartimentaci[oó]n|curva temperatura|dilataci[oó]n|colapso/i },
+                { label: 'Niveles de daño en concreto, albañilería y adobe', pages: 'MP 21-9 a 21-12', pattern: /nivel(es)? de da[ñn]o|grieta|fisura|leve|moderado|severo|colapso/i }
+            ]
+        },
+        22: {
+            module: 'Módulo III', code: 'MP 22', title: 'Incendios en Edificios',
+            subtopics: [
+                { label: 'Definición de edificio (>4 pisos) y tipos de edificación', pages: 'MP 22-3 a 22-4', pattern: /4 pisos|cuatro pisos|gran altura|tipo de edificaci[oó]n|definici[oó]n/i },
+                { label: 'Problemas y factores en estructuras elevadas', pages: 'MP 22-5 a 22-6', pattern: /efecto chimenea|estructura elevada|problema|evacuaci[oó]n|comunicaci[oó]n/i },
+                { label: 'Pasos para el control (siamesa, 5 psi/piso, tendido por escaleras, PC y ventilación)', pages: 'MP 22-6 a 22-10', pattern: /siamesa|presurizaci[oó]n|5\s*psi|columna seca|gabinete|tendido por escalera|puesto de comando|estacionamiento/i },
+                { label: 'Ataque externo/interno y riesgos en ascensores', pages: 'MP 22-11 a 22-12', pattern: /ataque externo|ataque interno|ascensor|piso inferior|dos pisos debajo/i }
+            ]
+        },
+        23: {
+            module: 'Módulo III', code: 'MP 23', title: 'Incendios en Sótanos',
+            subtopics: [
+                { label: 'Definición técnica (techo hasta 0.50 m sobre vereda) y tipos de sótanos', pages: 'MP 23-3 a 23-5', pattern: /0\.50|50\s*cm|vereda|semis[oó]tano|tipo(s)? de s[oó]tano|definici[oó]n/i },
+                { label: 'Características y comportamiento del incendio en sótanos', pages: 'MP 23-5 a 23-7', pattern: /caracter[ií]stica|acumulaci[oó]n de calor|humo|visibilidad|acceso limitado/i },
+                { label: 'Pasos para extinción (escaleras/rampas, no ascensores, ventilación)', pages: 'MP 23-7 a 23-10', pattern: /extinci[oó]n|rampa|escalera|ascensor|ventilaci[oó]n|espuma de alta expansi[oó]n/i },
+                { label: 'Prevención de incendios en sótanos', pages: 'MP 23-10', pattern: /prevenci[oó]n|rociador|detector|almacenamiento/i }
+            ]
+        },
+        24: {
+            module: 'Módulo III', code: 'MP 24', title: 'Incendios en Vehículos',
+            subtopics: [
+                { label: 'Causas, peligros y gases tóxicos en vehículos', pages: 'MP 24-3 a 24-6', pattern: /causa|amortiguador|airbag|bolsa de aire|neum[aá]tico|gas(es)? t[oó]xico|peligro/i },
+                { label: 'Seguridad de escena, segregación vial y bloqueo (30 m, conos)', pages: 'MP 24-6 a 24-9', pattern: /segregaci[oó]n|bloqueo|30\s*m|cono|tr[aá]fico|v[ií]a|estacionamiento|pendiente/i },
+                { label: 'Combustibles líquidos, GLP (UN 1975), GNV (UN 1971) y BLEVE', pages: 'MP 24-10 a 24-16', pattern: /gasolina|di[eé]sel|\bglp\b|1975|\bgnv\b|1971|fuga|tanque|cilindro|bleve/i },
+                { label: 'Vehículos eléctricos e híbridos (12V, alto voltaje, litio, metales combustibles)', pages: 'MP 24-17 a 24-22, 24-26', pattern: /el[eé]ctrico|h[ií]brido|bater[ií]a|12\s*v|alto voltaje|naranja|litio|embalamento|thermal runaway|magnesio|metal/i },
+                { label: 'Tácticas de ataque (45°, defensivo, relámpago, transición, ofensivo) e ingreso forzado', pages: 'MP 24-22 a 24-27', pattern: /45°|45 grados|rel[aá]mpago|transici[oó]n|ofensivo|defensivo|cap[oó]|maletera|reignici[oó]n|espuma/i }
+            ]
+        },
+        25: {
+            module: 'Módulo III', code: 'MP 25', title: 'Incendios en Líquidos Inflamables y Combustibles',
+            subtopics: [
+                { label: 'Hidrocarburos, clasificación NFPA 30 (<37.8 °C) y solventes polares', pages: 'MP 25-3 a 25-5', pattern: /nfpa\s*30|37\.8|100\s*°f|clase\s*i[abc]?|clase\s*ii|clase\s*iii|hidrocarburo|alif[aá]tico|arom[aá]tico|solvente polar|miscible/i },
+                { label: 'Cisternas (DS 021-2009-MTC): mamparos, rompeolas y válvulas', pages: 'MP 25-5 a 25-8', pattern: /cisterna|021-2009|mamparo|rompeolas|v[aá]lvula de fondo|v[aá]lvula de vac[ií]o|compartimiento/i },
+                { label: 'Tanques atmosféricos (techo fijo/flotante) y dique de contención (110%)', pages: 'MP 25-8 a 25-10', pattern: /tanque atmosf[eé]rico|techo flotante|techo fijo|dique|contenci[oó]n|110%/i },
+                { label: 'Fenómenos: Boilover, Slopover y Frothover', pages: 'MP 25-10 a 25-13', pattern: /boilover|slopover|frothover|rebosamiento|onda de calor/i },
+                { label: 'Control y extinción de líquidos inflamables', pages: 'MP 25-14 a 25-16', pattern: /control|extinci[oó]n|derrame|fuga|enfriamiento|espuma/i }
+            ]
+        },
+        26: {
+            module: 'Módulo III', code: 'MP 26', title: 'Fugas e Incendios en Gases Inflamables',
+            subtopics: [
+                { label: 'GLP (1:270, etil mercaptano), Gas Natural (metano) y Acetileno (C2H2)', pages: 'MP 26-3 a 26-8', pattern: /\bglp\b|propano|butano|1:?270|mercaptano|metano|gas natural|acetileno|c2h2|acetona|masa porosa|54\s*°c|antiretorno/i },
+                { label: 'Operaciones ante fugas e incendios de GLP', pages: 'MP 26-8 a 26-9', pattern: /fuga.*glp|no apagar la llama|cerrar v[aá]lvula|dispersi[oó]n/i },
+                { label: 'Fenómenos físicos: Fireball, Jet Fire, CVCE, UVCE y BLEVE', pages: 'MP 26-9 a 26-13', pattern: /fireball|bola de fuego|jet fire|dardo|cvce|uvce|bleve|explosi[oó]n/i },
+                { label: 'Almacenamiento y válvulas de recipientes', pages: 'MP 26-14 a 26-17', pattern: /almacenamiento|v[aá]lvula de alivio|esfera|salchicha|cilindro|estacionario/i },
+                { label: 'Refrigeración de recipientes (cámara de vapores), criogénicos y acetileno', pages: 'MP 26-18 a 26-24', pattern: /refrigeraci[oó]n|c[aá]mara de vapor|criog[eé]nico|monitor|24 horas|enfriar.*cilindro/i }
+            ]
+        },
+        27: {
+            module: 'Módulo III', code: 'MP 27', title: 'Concentrados y Espumas Contra Incendios',
+            subtopics: [
+                { label: 'Acción extintora, Tetraedro de la espuma y expansión NFPA 11 (baja/media/alta)', pages: 'MP 27-3 a 27-5', pattern: /nfpa\s*11|tetraedro de la espuma|baja expansi[oó]n|media expansi[oó]n|alta expansi[oó]n|1:20|1:200|1:1000|acci[oó]n extintora/i },
+                { label: 'Dosificación (inducción/Venturi, inyección subsuperficial y premezcla)', pages: 'MP 27-6 a 27-7', pattern: /dosificaci[oó]n|eductor|inducci[oó]n|venturi|subsuperficial|premezcla|proporcionador/i },
+                { label: 'Espumas Clase A vs Clase B (hidrocarburos y solventes polares)', pages: 'MP 27-7 a 27-9', pattern: /clase\s*a|clase\s*b|solvente polar|incompatibilidad|concentraci[oó]n|1%|3%|6%/i },
+                { label: 'Tipos y propiedades (Proteicas, FP, FFFP, AFFF, AR-AFFF)', pages: 'MP 27-9 a 27-11, 27-14 a 27-19', pattern: /proteica|fluoroproteica|\bfp\b|\bfffp\b|\bafff\b|ar-?afff|sint[eé]tica|drenaje|estabilidad/i },
+                { label: 'Técnicas de aplicación (Rodaje, Caída y Lluvia) y restricciones', pages: 'MP 27-11 a 27-13', pattern: /rodaje|ca[ií]da|rebote|lluvia|aplicaci[oó]n|chorro directo|restricci[oó]n/i }
+            ]
+        },
+        28: {
+            module: 'Módulo III', code: 'MP 28', title: 'Investigación de Incendios',
+            subtopics: [
+                { label: 'Base legal (DL 1260, RIF, PNP, Art. 273) y cuidado de la escena', pages: 'MP 28-3 a 28-4', pattern: /art\.?\s*273|pnp|polic[ií]a|fiscal|base legal|escena/i },
+                { label: 'Objetivos, NFPA 921 y alcance de los primeros respondedores', pages: 'MP 28-4 a 28-6', pattern: /nfpa\s*921|primer(os)? respondedor|no levantar|detener|declaraci[oó]n|m[eé]todo cient[ií]fico|finalidad/i },
+                { label: 'Criterios de observación (fuego, personas, tácticas y condiciones anómalas)', pages: 'MP 28-6 a 28-8', pattern: /observaci[oó]n|condici[oó]n an[oó]mala|acelerante|m[uú]ltiples focos|patr[oó]n en v|personas/i },
+                { label: 'Acciones de preservación y control de la escena', pages: 'MP 28-8 a 28-11', pattern: /preservaci[oó]n|cadena de custodia|acordonamiento|control de escena|escombro/i }
+            ]
+        },
+        29: {
+            module: 'Módulo III', code: 'MP 29', title: 'Rescate en Incendios',
+            subtopics: [
+                { label: 'Secuencia operativa, prioridades tácticas y ubicación de víctimas', pages: 'MP 29-3 a 29-6', pattern: /prioridad(es)? t[aá]ctica|secuencia operativa|ubicaci[oó]n de v[ií]ctima|supervivencia/i },
+                { label: 'Búsqueda primaria y búsqueda secundaria', pages: 'MP 29-7 a 29-8', pattern: /b[uú]squeda primaria|b[uú]squeda secundaria|orientada|sistem[aá]tica/i },
+                { label: 'Regla 2-IN/2-OUT (NFPA 1500/OSHA), cuerda guía (30 m), línea de vida y webbing', pages: 'MP 29-9 a 29-12', pattern: /2-?in|2-?out|1500|cuerda gu[ií]a|30\s*m|l[ií]nea de vida|webbing|cinta/i },
+                { label: 'Gestión del aire y posiciones de búsqueda (3 puntos, de pie, gateando)', pages: 'MP 29-12 a 29-14', pattern: /posici[oó]n de b[uú]squeda|3 puntos|gateando|t[eé]cnica de rastreo|contacto con la pared/i },
+                { label: 'MAYDAY, protocolo LUNAR, autorescate y respiración Reilly', pages: 'MP 29-15 a 29-22', pattern: /mayday|lunar|autorescate|reilly|respiraci[oó]n|atrapado|desorientado/i }
+            ]
+        },
+        30: {
+            module: 'Módulo III', code: 'MP 30', title: 'Rescate en Ascensores',
+            subtopics: [
+                { label: 'Tipos de ascensores (eléctricos con/sin engranajes e hidráulicos 1:1 y 2:1)', pages: 'MP 30-3 a 30-7', pattern: /el[eé]ctrico|engranaje|hidr[aá]ulico|1:1|2:1|montacargas|tracci[oó]n/i },
+                { label: 'Partes del ascensor (cuarto de máquinas, ducto, guías, contrapeso +45%, foso)', pages: 'MP 30-8 a 30-13', pattern: /cuarto de m[aá]quina|ducto|gu[ií]a|contrapeso|45%|foso|cabina|polea|paraca[ií]das|limitador/i },
+                { label: 'Pulsador de bomberos y mecanismos de seguridad', pages: 'MP 30-14', pattern: /pulsador de bomberos|llave de bomberos|mecanismo de seguridad|enclavamiento/i },
+                { label: 'Maniobras de rescate (80 cm / 30 cm, hidráulicos sin corriente y desenclave)', pages: 'MP 30-14 a 30-17', pattern: /80\s*cm|30\s*cm|desenclave|llave triangular|maniobra|sin corriente|freno|volante|escotilla/i }
+            ]
+        },
+        31: {
+            module: 'Módulo III', code: 'MP 31', title: 'Sistemas de Rescate con Cuerdas',
+            subtopics: [
+                { label: 'Física: poleas, factor de caída (FC 0/1/2), fuerza de choque (<6 kN) y distancia', pages: 'MP 31-3 a 31-5', pattern: /factor de ca[ií]da|fuerza de choque|6\s*kn|polea|distancia de seguridad|f[ií]sica/i },
+                { label: 'Anclajes (humano, estructural ≥15 kN, móvil, natural) y ángulos', pages: 'MP 31-5 a 31-10', pattern: /anclaje|15\s*kn|estructural|natural|m[oó]vil|[aá]ngulo|ecualizado/i },
+                { label: 'Vientos (dirección, estabilización y tracción)', pages: 'MP 31-10 a 31-13', pattern: /viento(s)?|estabilizaci[oó]n|direcci[oó]n|tracci[oó]n/i },
+                { label: 'Sistemas de ventaja mecánica (1:1 a 5:1) y frenos (Prusik / Jumar)', pages: 'MP 31-13 a 31-17', pattern: /ventaja mec[aá]nica|2:1|3:1|4:1|5:1|polipasto|prusik|jumar|bloqueador|freno/i },
+                { label: 'Cuerdas (estáticas/dinámicas, kernmantle, NFPA 1983 ≥22 kN) e inspección', pages: 'MP 31-17 a 31-20', pattern: /est[aá]tica|din[aá]mica|kernmantle|1983|22\s*kn|alma|funda|vida [uú]til|utilitaria|inspecci[oó]n/i },
+                { label: 'Síndrome del arnés y tratamiento (no acostar, 30-40 min)', pages: 'MP 31-20 a 31-22', pattern: /s[ií]ndrome del arn[eé]s|trauma por suspensi[oó]n|30.*40|no acostar|posici[oó]n semisentada/i },
+                { label: 'Maletín de rescate e inspección en parejas', pages: 'MP 31-23 a 31-29', pattern: /malet[ií]n|mosquet[oó]n|ocho|descendedor|arn[eé]s|pareja/i }
+            ]
+        },
+        32: {
+            module: 'Módulo III', code: 'MP 32', title: 'Atención Pre Hospitalaria I',
+            subtopics: [
+                { label: 'Seguridad/EPP en APH y manejo de vía aérea (EXCELM vs EM)', pages: 'MP 32-3', pattern: /excelm|\bem\b|empuje mandibular|extensi[oó]n de cabeza|v[ií]a a[eé]rea|bioseguridad/i },
+                { label: 'Evaluación inicial: GEPONLAS, AVDI, pulso carotídeo, VOS y shock', pages: 'MP 32-3 a 32-4', pattern: /geponlas|avdi|carot[ií]deo|\bvos\b|hemorragia|shock|evaluaci[oó]n inicial|xabcde|abcde/i },
+                { label: 'Guía de trauma (kit FEL, cánula, collarín, O2 15 L/min, paso en bloque)', pages: 'MP 32-4 a 32-7', pattern: /trauma|\bfel\b|f[eé]rula|c[aá]nula|collar[ií]n|15\s*l|oxigenoterapia|paso en bloque|inmovilizaci[oó]n/i },
+                { label: 'Triage START (Rojo, Amarillo, Verde, Negro y criterios RPM)', pages: 'MP 32-8 a 32-10', pattern: /triage|start|rpm|rojo|amarillo|verde|negro|perfusi[oó]n|llenado capilar|30\s*rpm|m[uú]ltiples v[ií]ctimas/i }
+            ]
+        },
+        33: {
+            module: 'Módulo III', code: 'MP 33', title: 'Atención Pre Hospitalaria II',
+            subtopics: [
+                { label: 'Sistema respiratorio, VOS y manejo de OVACE (leve/grave, embarazadas)', pages: 'MP 33-3 a 33-4', pattern: /ovace|atragantamiento|heimlich|obstrucci[oó]n|embarazada|obesa|respiratorio/i },
+                { label: 'Sistema cardiovascular y emergencias cardiacas (ataque vs paro)', pages: 'MP 33-4 a 33-5', pattern: /cardiovascular|ataque cardiaco|infarto|paro cardiaco|cardiorrespiratorio/i },
+                { label: 'Cadena de supervivencia extrahospitalaria (6 eslabones)', pages: 'MP 33-5 a 33-6', pattern: /cadena de supervivencia|eslab[oó]n|6 eslabones|dea|desfibrilaci[oó]n/i },
+                { label: 'RCP de alta calidad (30:2, 100-120/min, 5-6 cm), muerte clínica/biológica', pages: 'MP 33-6 a 33-8', pattern: /\brcp\b|30:2|100.*120|5.*6\s*cm|compresi[oó]n|muerte cl[ií]nica|muerte biol[oó]gica|rigor mortis|decapitaci[oó]n/i },
+                { label: 'Ventilaciones de rescate (16% O2, cada 5-6 s) y complicaciones', pages: 'MP 33-8', pattern: /ventilaci[oó]n de rescate|16%|5.*6\s*seg|distensi[oó]n g[aá]strica|complicaci[oó]n/i }
+            ]
+        },
+        34: {
+            module: 'Módulo III', code: 'PL 34', title: 'Respuesta a Incidentes con MATPEL',
+            subtopics: [
+                { label: 'Base legal (Ley 28256, DS 021-2008-MTC) y NFPA 470', pages: 'PL 34-3', pattern: /28256|021-2008|nfpa\s*470|nfpa\s*472|base legal|normativa.*matpel/i },
+                { label: 'Definición de MATPEL, ADM y diferencias con otras emergencias', pages: 'PL 34-4 a 34-5', pattern: /\badm\b|arma.*destrucci[oó]n|material peligroso|diferencia.*emergencia|nfpa\s*1500/i },
+                { label: '4 niveles de competencia (Advertencia, Operaciones, Técnico y Comandante)', pages: 'PL 34-6 a 34-7', pattern: /nivel(es)? de competencia|advertencia|operaciones|t[eé]cnico|comandante de incidente|especialista/i },
+                { label: 'Reconocimiento: contexto, contenedor, Diamante NFPA 704 y 9 Clases DOT', pages: 'PL 34-7 a 34-9', pattern: /reconocimiento|nfpa\s*704|diamante|rombo|clase(s)?\s*dot|9 clases|placa|contenedor|explosivo|corrosivo|radiactivo/i },
+                { label: 'Identificación: Número UN, nombre, documentos de transporte y MSDS/HDS', pages: 'PL 34-9 a 34-11', pattern: /identificaci[oó]n|n[uú]mero\s*un|\bonu\b|4 d[ií]gitos|gre|gu[ií]a de respuesta|msds|hds|hoja de seguridad|documento de transporte/i },
+                { label: 'Niveles de EPP EPA/NIOSH (Niveles A, B, C y D)', pages: 'PL 34-11', pattern: /nivel\s*[abcd]\b|epa|niosh|encapsulado|traje.*matpel|epp.*matpel/i }
+            ]
+        }
+    };
+
+    let currentStudyReportFilter = 'all';
+
+    function escapeStudyReportHtml(text) {
+        return String(text || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function extractLessonNumberFromText(value) {
+        const match = String(value || '').match(/Lecci[oó]n\s*(\d{1,2})/i);
+        if (!match) return null;
+        const parsed = Number(match[1]);
+        return parsed >= 1 && parsed <= 34 ? parsed : null;
+    }
+
+    function classifyQuestionForStudyReport(item, sourceQuestion) {
+        const src = sourceQuestion || {};
+        const optionsObj = src.opciones && typeof src.opciones === 'object' ? src.opciones : {};
+        const optionsText = Object.values(optionsObj).join(' ');
+        const coreText = [item.pregunta, item.correctText, item.studyTopic, src.norma, src.categoria].filter(Boolean).join(' ');
+        const fullText = [coreText, optionsText, src.sustento, src.leccion_referencia, src.leccion_nombre, item.lessonLabel].filter(Boolean).join(' ');
+
+        // 1) Intentar resolver el número de lección (1 a 34) desde metadatos explícitos
+        let lessonNum = Number(item.leccion_num || src.leccion_num || 0);
+        if (!(lessonNum >= 1 && lessonNum <= 34)) {
+            lessonNum = extractLessonNumberFromText(src.leccion_referencia)
+                || extractLessonNumberFromText(item.studyLessonLabel)
+                || extractLessonNumberFromText(item.lessonLabel)
+                || 0;
+        }
+
+        // 2) Si aún no tiene número de lección, probar clasificador existente y luego el temario completo de 34 lecciones
+        if (!(lessonNum >= 1 && lessonNum <= 34) && typeof classifyRealFinal2026StudyFocus === 'function') {
+            const rfFocus = classifyRealFinal2026StudyFocus(item.pregunta, item.correctText);
+            if (rfFocus && rfFocus.studyLessonLabel) {
+                lessonNum = extractLessonNumberFromText(rfFocus.studyLessonLabel) || 0;
+            }
+        }
+
+        let bestSubtopic = null;
+        if (!(lessonNum >= 1 && lessonNum <= 34)) {
+            let bestScore = 0;
+            Object.entries(ESBAS_MANUAL_SYLLABUS).forEach(([numStr, lesson]) => {
+                const titleRegex = new RegExp(lesson.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split(/\s+/).filter(w => w.length > 4).join('|') || '^$', 'i');
+                const titleBonus = titleRegex.test(coreText) ? 2 : 0;
+                lesson.subtopics.forEach(sub => {
+                    let score = titleBonus;
+                    if (sub.pattern.test(coreText)) score += 5;
+                    else if (sub.pattern.test(fullText)) score += 2;
+                    if (score > bestScore) {
+                        bestScore = score;
+                        lessonNum = Number(numStr);
+                        bestSubtopic = sub;
+                    }
+                });
+            });
+        }
+
+        // 3) Con la lección identificada, ubicar el subtema exacto del manual
+        const syllabusLesson = ESBAS_MANUAL_SYLLABUS[lessonNum] || null;
+        if (syllabusLesson && !bestSubtopic) {
+            bestSubtopic = syllabusLesson.subtopics.find(sub => sub.pattern.test(coreText))
+                || syllabusLesson.subtopics.find(sub => sub.pattern.test(fullText))
+                || null;
+        }
+
+        if (syllabusLesson) {
+            const fallbackTopic = (item.studyTopic && item.studyTopic !== 'Concepto específico de la pregunta')
+                ? item.studyTopic
+                : (src.norma ? ('Norma ' + src.norma) : 'Conceptos generales de la lección');
+            return {
+                lessonKey: 'L' + String(lessonNum).padStart(2, '0'),
+                lessonNum: lessonNum,
+                moduleName: syllabusLesson.module,
+                manualCode: syllabusLesson.code,
+                lessonTitle: syllabusLesson.title,
+                subtopicLabel: bestSubtopic ? bestSubtopic.label : fallbackTopic,
+                manualPages: bestSubtopic ? bestSubtopic.pages : syllabusLesson.code
+            };
+        }
+
+        return {
+            lessonKey: 'L99',
+            lessonNum: 99,
+            moduleName: item.modulo || 'ESBAS 2026',
+            manualCode: 'Manual ESBAS',
+            lessonTitle: item.lessonLabel || 'Temas generales del simulacro',
+            subtopicLabel: (item.studyTopic && item.studyTopic !== 'Concepto específico de la pregunta')
+                ? item.studyTopic
+                : 'Conceptos generales evaluados',
+            manualPages: 'Manual ESBAS CFBB-Ver-2025'
+        };
+    }
+
+    function buildComprehensiveStudyReport(data) {
+        const review = Array.isArray(data && data.review) ? data.review : [];
+        const bank = typeof getActiveSimulationQuestionBank === 'function' ? getActiveSimulationQuestionBank() : [];
+        const bankById = new Map(bank.map(q => [String(q.id), q]));
+        const simById = new Map((Array.isArray(currentSimulationQuestions) ? currentSimulationQuestions : []).map(q => [String(q.id), q]));
+
+        const lessonMap = new Map();
+        let totalCorrect = 0;
+        let totalIncorrect = 0;
+        let totalBlank = 0;
+
+        review.forEach((item, index) => {
+            const qNum = index + 1;
+            const id = item.id != null ? String(item.id) : '';
+            const sourceQuestion = bankById.get(id) || simById.get(id) || {};
+            const info = classifyQuestionForStudyReport(item, sourceQuestion);
+
+            const status = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
+                ? item.statusClass
+                : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
+
+            if (status === 'is-correct') totalCorrect++;
+            else if (status === 'is-incorrect') totalIncorrect++;
+            else totalBlank++;
+
+            if (!lessonMap.has(info.lessonKey)) {
+                lessonMap.set(info.lessonKey, {
+                    lessonKey: info.lessonKey,
+                    lessonNum: info.lessonNum,
+                    moduleName: info.moduleName,
+                    manualCode: info.manualCode,
+                    lessonTitle: info.lessonTitle,
+                    total: 0,
+                    correct: 0,
+                    incorrect: 0,
+                    blank: 0,
+                    subtopicsMap: new Map()
+                });
+            }
+
+            const lessonEntry = lessonMap.get(info.lessonKey);
+            lessonEntry.total++;
+            if (status === 'is-correct') lessonEntry.correct++;
+            else if (status === 'is-incorrect') lessonEntry.incorrect++;
+            else lessonEntry.blank++;
+
+            if (!lessonEntry.subtopicsMap.has(info.subtopicLabel)) {
+                lessonEntry.subtopicsMap.set(info.subtopicLabel, {
+                    label: info.subtopicLabel,
+                    manualPages: info.manualPages,
+                    total: 0,
+                    correct: 0,
+                    incorrect: 0,
+                    blank: 0,
+                    questionNumbers: []
+                });
+            }
+
+            const subEntry = lessonEntry.subtopicsMap.get(info.subtopicLabel);
+            subEntry.total++;
+            if (status === 'is-correct') subEntry.correct++;
+            else if (status === 'is-incorrect') subEntry.incorrect++;
+            else subEntry.blank++;
+            subEntry.questionNumbers.push(qNum);
+        });
+
+        const lessons = Array.from(lessonMap.values()).map(lesson => {
+            const subtopics = Array.from(lesson.subtopicsMap.values()).map(sub => ({
+                ...sub,
+                priorityCount: sub.incorrect + sub.blank
+            })).sort((a, b) => (b.priorityCount - a.priorityCount) || (b.total - a.total) || a.label.localeCompare(b.label, 'es'));
+
+            return {
+                lessonKey: lesson.lessonKey,
+                lessonNum: lesson.lessonNum,
+                moduleName: lesson.moduleName,
+                manualCode: lesson.manualCode,
+                lessonTitle: lesson.lessonTitle,
+                total: lesson.total,
+                correct: lesson.correct,
+                incorrect: lesson.incorrect,
+                blank: lesson.blank,
+                priorityCount: lesson.incorrect + lesson.blank,
+                subtopics
+            };
+        }).sort((a, b) => (b.priorityCount - a.priorityCount) || (a.lessonNum - b.lessonNum));
+
+        const totalQuestions = review.length;
+        const totalSubtopics = lessons.reduce((acc, l) => acc + l.subtopics.length, 0);
+        const priorityLessonsCount = lessons.filter(l => l.priorityCount > 0).length;
+        const prioritySubtopicsCount = lessons.reduce((acc, l) => acc + l.subtopics.filter(s => s.priorityCount > 0).length, 0);
+
+        const bankLabel = (typeof getSimulationBankLabel === 'function' && currentSimulationContext && currentSimulationContext.bank)
+            ? getSimulationBankLabel(currentSimulationContext.bank)
+            : 'Simulacro ESBAS 2026';
+
+        return {
+            bankLabel,
+            examLabel: (data && data.exportLessonLabel) || 'Evaluación ESBAS',
+            precision: (data && typeof data.precision === 'number') ? data.precision : (totalQuestions ? Math.round((totalCorrect / totalQuestions) * 100) : 0),
+            totalQuestions,
+            totalCorrect,
+            totalIncorrect,
+            totalBlank,
+            totalLessons: lessons.length,
+            totalSubtopics,
+            priorityLessonsCount,
+            prioritySubtopicsCount,
+            lessons
+        };
+    }
+
+    function renderSimulationStudyReport(filterMode = currentStudyReportFilter) {
+        currentStudyReportFilter = filterMode === 'priority' ? 'priority' : 'all';
+        const data = window.__lastSimulationResultData;
+        const body = document.getElementById('study-report-body');
+        const subtitle = document.getElementById('study-report-subtitle');
+        const btnAll = document.getElementById('sr-filter-all');
+        const btnPriority = document.getElementById('sr-filter-priority');
+
+        if (!body || !data) return;
+
+        const report = buildComprehensiveStudyReport(data);
+        window.__lastComprehensiveStudyReport = report;
+
+        if (subtitle) {
+            subtitle.textContent = `${report.bankLabel} · ${report.examLabel} · Precisión: ${report.precision}% (${report.totalCorrect}/${report.totalQuestions})`;
+        }
+        if (btnAll) {
+            btnAll.classList.toggle('is-active', currentStudyReportFilter === 'all');
+            btnAll.textContent = `Todas las lecciones (${report.totalLessons})`;
+        }
+        if (btnPriority) {
+            btnPriority.classList.toggle('is-active', currentStudyReportFilter === 'priority');
+            btnPriority.textContent = `Solo por reforzar (${report.priorityLessonsCount})`;
+        }
+
+        const visibleLessons = currentStudyReportFilter === 'priority'
+            ? report.lessons.filter(l => l.priorityCount > 0).map(l => ({
+                ...l,
+                subtopics: l.subtopics.filter(s => s.priorityCount > 0)
+            }))
+            : report.lessons;
+
+        const topPriorityLessons = report.lessons.filter(l => l.priorityCount > 0).slice(0, 3);
+        const recommendationHtml = topPriorityLessons.length > 0
+            ? `<div class="sr-recommendation">
+                <strong>Ruta recomendada para tu próximo intento:</strong> Prioriza repasar
+                ${topPriorityLessons.map(l => `<strong>${l.lessonNum <= 34 ? 'Lección ' + l.lessonNum : l.lessonTitle}</strong> (${l.priorityCount} ${l.priorityCount === 1 ? 'pregunta' : 'preguntas'} por reforzar · ${escapeStudyReportHtml(l.manualCode)})`).join(', ')}.
+               </div>`
+            : `<div class="sr-recommendation is-all-good">
+                <strong>¡Excelente resultado!</strong> Respondiste correctamente todas las preguntas evaluadas. Puedes revisar abajo el detalle completo de las lecciones y subtemas cubiertos en este examen.
+               </div>`;
+
+        const lessonsHtml = visibleLessons.length === 0
+            ? `<div class="sr-empty">No tienes errores ni preguntas en blanco en esta evaluación. Cambia al filtro <strong>Todas las lecciones</strong> para ver todos los temas evaluados.</div>`
+            : `<div class="sr-lesson-list">${visibleLessons.map(lesson => {
+                const badgeText = lesson.lessonNum <= 34 ? `Lección ${lesson.lessonNum}` : 'General';
+                const cardClass = lesson.priorityCount > 0 ? 'has-priority' : 'is-mastered';
+                const subtopicsHtml = lesson.subtopics.map(sub => {
+                    const qWord = sub.total === 1 ? 'pregunta' : 'preguntas';
+                    const qNums = sub.questionNumbers.map(n => '#' + n).join(', ');
+                    const rowClass = sub.priorityCount > 0 ? 'needs-study' : '';
+                    const pills = [];
+                    if (sub.correct > 0) pills.push(`<span class="sr-pill is-ok">✓ ${sub.correct}</span>`);
+                    if (sub.incorrect > 0) pills.push(`<span class="sr-pill is-err">✕ ${sub.incorrect}</span>`);
+                    if (sub.blank > 0) pills.push(`<span class="sr-pill is-blank">○ ${sub.blank}</span>`);
+                    return `<li class="sr-subtopic-item ${rowClass}">
+                        <div class="sr-subtopic-text">
+                            De esta lección vimos <strong>${escapeStudyReportHtml(sub.label)}</strong> en <strong>${sub.total} ${qWord}</strong>
+                            <span class="sr-subtopic-qnums">(${escapeStudyReportHtml(qNums)})</span>
+                        </div>
+                        <div class="sr-subtopic-meta">
+                            <span class="sr-page-ref">📖 ${escapeStudyReportHtml(sub.manualPages)}</span>
+                            ${pills.join('')}
+                        </div>
+                    </li>`;
+                }).join('');
+
+                return `<article class="sr-lesson-card ${cardClass}">
+                    <header class="sr-lesson-head">
+                        <div class="sr-lesson-title-wrap">
+                            <span class="sr-lesson-badge">${escapeStudyReportHtml(badgeText)}</span>
+                            <span class="sr-lesson-name">${escapeStudyReportHtml(lesson.lessonTitle)}</span>
+                            <span class="sr-manual-code">${escapeStudyReportHtml(lesson.manualCode)}</span>
+                        </div>
+                        <div class="sr-lesson-metrics">
+                            <span class="sr-pill">${lesson.total} ${lesson.total === 1 ? 'pregunta' : 'preguntas'}</span>
+                            <span class="sr-pill is-ok">✓ ${lesson.correct}</span>
+                            ${lesson.incorrect > 0 ? `<span class="sr-pill is-err">✕ ${lesson.incorrect}</span>` : ''}
+                            ${lesson.blank > 0 ? `<span class="sr-pill is-blank">○ ${lesson.blank}</span>` : ''}
+                        </div>
+                    </header>
+                    <ul class="sr-subtopics">${subtopicsHtml}</ul>
+                </article>`;
+            }).join('')}</div>`;
+
+        body.innerHTML = `
+            <div class="sr-summary-grid">
+                <div class="sr-kpi">
+                    <span class="sr-kpi-label">Preguntas evaluadas</span>
+                    <span class="sr-kpi-value">${report.totalQuestions}</span>
+                </div>
+                <div class="sr-kpi">
+                    <span class="sr-kpi-label">Lecciones vistas</span>
+                    <span class="sr-kpi-value">${report.totalLessons}</span>
+                </div>
+                <div class="sr-kpi">
+                    <span class="sr-kpi-label">Subtemas cubiertos</span>
+                    <span class="sr-kpi-value">${report.totalSubtopics}</span>
+                </div>
+                <div class="sr-kpi ${report.prioritySubtopicsCount > 0 ? 'is-alert' : 'is-good'}">
+                    <span class="sr-kpi-label">Subtemas por reforzar</span>
+                    <span class="sr-kpi-value">${report.prioritySubtopicsCount}</span>
+                </div>
+            </div>
+            ${recommendationHtml}
+            ${lessonsHtml}
+        `;
+    }
+
+    function buildComprehensiveStudyReportText(report) {
+        const lines = [
+            'REPORTE DE ESTUDIO — SIMULACRO ESBAS 2026',
+            `Banco: ${report.bankLabel}`,
+            `Evaluación: ${report.examLabel}`,
+            `Resultado: ${report.precision}% (${report.totalCorrect} aciertos · ${report.totalIncorrect} errores · ${report.totalBlank} en blanco · ${report.totalQuestions} preguntas)`,
+            `Cobertura: ${report.totalLessons} lecciones y ${report.totalSubtopics} subtemas del Manual ESBAS CFBB-Ver-2025`,
+            ''
+        ];
+
+        report.lessons.forEach(lesson => {
+            const prefix = lesson.lessonNum <= 34 ? `LECCIÓN ${lesson.lessonNum} — ${lesson.lessonTitle}` : lesson.lessonTitle;
+            lines.push(`${prefix} (${lesson.manualCode}) [${lesson.total} ${lesson.total === 1 ? 'pregunta' : 'preguntas'}: ${lesson.correct} aciertos, ${lesson.incorrect} errores, ${lesson.blank} en blanco]`);
+            lesson.subtopics.forEach(sub => {
+                const qWord = sub.total === 1 ? 'pregunta' : 'preguntas';
+                const qNums = sub.questionNumbers.map(n => '#' + n).join(', ');
+                const statusTag = sub.priorityCount > 0 ? `REFORZAR (${sub.incorrect} err / ${sub.blank} blq)` : 'DOMINADO';
+                lines.push(`  • De esta lección vimos ${sub.label} en ${sub.total} ${qWord} (${qNums}) — ${statusTag} — Revisar: ${sub.manualPages}`);
+            });
+            lines.push('');
+        });
+
+        return lines.join('\n').trim();
+    }
+
+    window.openSimulationStudyReport = function() {
+        const data = window.__lastSimulationResultData;
+        if (!data || !Array.isArray(data.review) || data.review.length === 0) {
+            if (typeof window.showToast === 'function') {
+                window.showToast('Primero finaliza una evaluación para generar tu reporte de estudio.', 'info');
+            }
+            return;
+        }
+        const dialog = document.getElementById('study-report-dialog');
+        if (!dialog) return;
+
+        if (!dialog.dataset.backdropBound) {
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) closeSimulationStudyReport();
+            });
+            dialog.dataset.backdropBound = '1';
+        }
+
+        renderSimulationStudyReport('all');
+        if (typeof dialog.showModal === 'function') {
+            if (!dialog.open) dialog.showModal();
+        } else {
+            dialog.setAttribute('open', 'open');
+        }
+    };
+
+    window.closeSimulationStudyReport = function() {
+        const dialog = document.getElementById('study-report-dialog');
+        if (!dialog) return;
+        if (typeof dialog.close === 'function' && dialog.open) {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+    };
+
+    window.setStudyReportFilter = function(mode) {
+        renderSimulationStudyReport(mode);
+    };
+
+    window.copyComprehensiveStudyReport = async function(button) {
+        const report = window.__lastComprehensiveStudyReport || (window.__lastSimulationResultData ? buildComprehensiveStudyReport(window.__lastSimulationResultData) : null);
+        if (!report) return;
+        const text = buildComprehensiveStudyReportText(report);
+        const label = button ? button.querySelector('.sr-copy-label') : null;
+        const originalText = label ? label.textContent : 'Copiar reporte';
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                const ok = document.execCommand('copy');
+                ta.remove();
+                if (!ok) throw new Error('No se pudo copiar el reporte.');
+            }
+            if (label) label.textContent = '¡Reporte copiado!';
+            if (typeof window.showToast === 'function') {
+                window.showToast('Reporte completo de estudio copiado al portapapeles.', 'success');
+            }
+            setTimeout(() => {
+                if (label) label.textContent = originalText;
+            }, 2200);
+        } catch (err) {
+            console.error('Error al copiar reporte de estudio:', err);
+            if (typeof window.showToast === 'function') {
+                window.showToast('No se pudo copiar automáticamente el reporte.', 'error');
+            }
+        }
+    };
+
+    window.printSimulationStudyReport = function() {
+        const report = window.__lastComprehensiveStudyReport || (window.__lastSimulationResultData ? buildComprehensiveStudyReport(window.__lastSimulationResultData) : null);
+        if (!report) return;
+        const printWin = window.open('', '_blank', 'width=900,height=720');
+        if (!printWin) {
+            if (typeof window.showToast === 'function') {
+                window.showToast('Permite ventanas emergentes para imprimir o guardar el reporte en PDF.', 'warning');
+            }
+            return;
+        }
+        const lessonsHtml = report.lessons.map(lesson => {
+            const title = lesson.lessonNum <= 34 ? `Lección ${lesson.lessonNum}: ${lesson.lessonTitle}` : lesson.lessonTitle;
+            const rows = lesson.subtopics.map(sub => {
+                const qWord = sub.total === 1 ? 'pregunta' : 'preguntas';
+                const qNums = sub.questionNumbers.map(n => '#' + n).join(', ');
+                return `<li>De esta lección vimos <strong>${escapeStudyReportHtml(sub.label)}</strong> en <strong>${sub.total} ${qWord}</strong> (${escapeStudyReportHtml(qNums)}) — Aciertos: ${sub.correct}, Errores: ${sub.incorrect}, En blanco: ${sub.blank} — <em>Revisar: ${escapeStudyReportHtml(sub.manualPages)}</em></li>`;
+            }).join('');
+            return `<section class="lesson"><h2>${escapeStudyReportHtml(title)} <span>(${escapeStudyReportHtml(lesson.manualCode)} · ${lesson.total} preg.)</span></h2><ul>${rows}</ul></section>`;
+        }).join('');
+
+        printWin.document.open();
+        printWin.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte de Estudio ESBAS 2026</title><style>
+            body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;margin:28px;line-height:1.45;}
+            h1{margin:0 0 6px;font-size:20px;}
+            .meta{color:#475569;font-size:13px;margin-bottom:18px;border-bottom:2px solid #e2e8f0;padding-bottom:10px;}
+            .lesson{margin-bottom:16px;page-break-inside:avoid;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;}
+            h2{margin:0 0 8px;font-size:15px;color:#0f172a;}
+            h2 span{font-weight:500;color:#475569;font-size:13px;}
+            ul{margin:0;padding-left:18px;}
+            li{margin:5px 0;font-size:13px;}
+        </style></head><body>
+            <h1>Reporte de Estudio — Simulacro ESBAS 2026</h1>
+            <div class="meta"><strong>${escapeStudyReportHtml(report.bankLabel)}</strong> · ${escapeStudyReportHtml(report.examLabel)} · Precisión: <strong>${report.precision}%</strong> (${report.totalCorrect} aciertos, ${report.totalIncorrect} errores, ${report.totalBlank} en blanco de ${report.totalQuestions} preguntas)</div>
+            ${lessonsHtml}
+        </body></html>`);
+        printWin.document.close();
+        printWin.focus();
+        setTimeout(() => { printWin.print(); }, 250);
+    };
     window.filterSimulationReview = function(filterType = 'all') {
         const allowedFilters = ['correct', 'incorrect', 'all'];
         const activeFilter = allowedFilters.includes(filterType) ? filterType : 'all';
