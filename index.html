@@ -5736,7 +5736,6 @@
             window.showToast(error.message || 'No se pudo cargar el banco seleccionado.', 'error');
         } finally {
             protectedPassword = '';
-        } finally {
             hideAppLoading();
             buttons.forEach(item => {
                 item.disabled = false;
