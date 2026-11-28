@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V72 (Protección real del banco del examen final 2026) -->
+    <!-- VERSIÓN: V73 (Nombre Preguntados y botón de falladas naranja) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -3178,17 +3178,21 @@
             display:inline-flex;
             align-items:center;
             gap:.55rem;
-            color:#176b47;
-            border:1px solid #b9ddc7;
-            background:linear-gradient(180deg,#f5fcf7 0%,#eaf6ee 100%);
-            box-shadow:0 4px 12px rgba(23,107,71,.09);
+            color:#fff;
+            border:1px solid #ea580c;
+            background:linear-gradient(135deg,#f97316 0%,#ea580c 100%);
+            box-shadow:0 6px 16px rgba(234,88,12,.22);
             font-weight:820;
         }
         .sim-results-actions .btn-repeat-failed:hover {
-            border-color:#8fc5a4;
-            background:linear-gradient(180deg,#eef9f1 0%,#e1f1e7 100%);
-            box-shadow:0 7px 17px rgba(23,107,71,.15);
+            border-color:#c2410c;
+            background:linear-gradient(135deg,#fb923c 0%,#f97316 100%);
+            box-shadow:0 9px 22px rgba(234,88,12,.30);
             transform:translateY(-2px);
+        }
+        .sim-results-actions .btn-repeat-failed:focus-visible {
+            outline:3px solid rgba(249,115,22,.38);
+            outline-offset:3px;
         }
         .sim-results-actions .btn-repeat-failed .repeat-icon {
             display:inline-grid;
@@ -3196,8 +3200,8 @@
             width:22px;
             height:22px;
             border-radius:7px;
-            background:#d6eddf;
-            color:#176b47;
+            background:rgba(255,255,255,.18);
+            color:#fff;
             font-size:1rem;
             line-height:1;
         }
@@ -3208,8 +3212,8 @@
             height:23px;
             padding:0 .35rem;
             border-radius:7px;
-            background:#d6eddf;
-            color:#176b47;
+            background:#ffedd5;
+            color:#9a3412;
             font-size:.7rem;
             font-weight:900;
             font-variant-numeric:tabular-nums;
@@ -3947,7 +3951,7 @@
                     <button class="bank-mode-card bank-mode-real" type="button" id="btn-bank-real-final-2026" aria-pressed="false" onclick="selectSimulationBank('real-final-2026', this)">
                         <span class="bank-mode-symbol" aria-hidden="true">▤</span>
                         <span class="bank-mode-card-copy">
-                            <span class="bank-mode-title">Preguntas reales examen final 2026</span>
+                            <span class="bank-mode-title">Preguntados</span>
                             <span class="bank-mode-description">Banco privado del examen final real de 2026. Requiere contraseña para desbloquearlo.</span>
                             <span class="bank-mode-meta"><span class="bank-mode-count" id="bank-real-final-2026-count">🔒 Acceso protegido</span></span>
                         </span>
@@ -4958,7 +4962,7 @@
 
     function normalizeRealFinal2026QuestionBank(rawBank) {
         if (!Array.isArray(rawBank) || rawBank.length === 0) {
-            throw new Error('El banco Preguntas reales examen final 2026 debe contener al menos una pregunta.');
+            throw new Error('El banco Preguntados debe contener al menos una pregunta.');
         }
         const ids = new Set();
         return rawBank.map((question, index) => {
@@ -4985,7 +4989,7 @@
                 modulo: 'Mixto',
                 tipo: 'examen_final_general',
                 leccion_num: 0,
-                leccion_nombre: 'Preguntas reales examen final 2026',
+                leccion_nombre: 'Preguntados',
                 pregunta_num: index + 1,
                 pregunta_global: index + 1,
                 pregunta: statement,
@@ -6970,7 +6974,7 @@
         if (currentSimulationBankType === 'real-final-2026') {
             const lessonLabel = document.getElementById('sim-lesson-label');
             if (lessonLabel) lessonLabel.textContent = 'Banco';
-            lessonSelect.innerHTML = '<option value="final-general">Preguntas reales examen final 2026 (' + bank.length + ' preguntas)</option>';
+            lessonSelect.innerHTML = '<option value="final-general">Preguntados (' + bank.length + ' preguntas)</option>';
             lessonSelect.value = 'final-general';
             lessonSelect.disabled = false;
             window.refreshCustomSelect('sim-lesson');
@@ -7125,7 +7129,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const moduleName = String(question.modulo || '').trim();
         if (question.tipo === 'examen_final_general') {
             return currentSimulationBankType === 'real-final-2026'
-                ? 'Preguntas reales examen final 2026'
+                ? 'Preguntados'
                 : 'Examen final general ESBAS';
         }
         if (question.tipo === 'examen_final_modulo' || Number(question.leccion_num) === 0) {
@@ -7146,7 +7150,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
 
         if (selectedLesson === 'final-general') {
             return currentSimulationBankType === 'real-final-2026'
-                ? 'Preguntas reales examen final 2026'
+                ? 'Preguntados'
                 : 'Examen final general ESBAS';
         }
         const moduleFinalMatch = /^final-(I|II|III)$/.exec(selectedLesson);
@@ -7967,7 +7971,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 } else if (currentSimulationBankType === 'real') {
                     modeNote.textContent = 'Preguntas reales: se utilizaron únicamente preguntas de tu banco real. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'real-final-2026') {
-                    modeNote.textContent = 'Preguntas reales examen final 2026: se utilizaron las 21 preguntas del archivo original, conservando el orden, los enunciados y las alternativas. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
+                    modeNote.textContent = 'Preguntados: se utilizaron las 21 preguntas del archivo original, conservando el orden, los enunciados y las alternativas. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'basic-ai') {
                     modeNote.textContent = 'Preguntas nivel básico con IA: se utilizaron únicamente preguntas de tu banco básico. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'intermediate-ai') {
