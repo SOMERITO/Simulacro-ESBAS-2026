@@ -4842,7 +4842,6 @@
     // Segunda instancia aislada: el inicio de sesión de Preguntados no altera la sesión pública del simulador.
     const protectedAuthApp = initializeApp(firebaseConfig, 'esbasProtectedBankAuth');
     const protectedAuth = getAuth(protectedAuthApp);
-    const protectedDb = initializeFirestore(protectedAuthApp, { experimentalForceLongPolling: true });
     const protectedFunctions = getFunctions(protectedAuthApp, 'us-central1');
     const db = initializeFirestore(app, { experimentalForceLongPolling: true });
     const functions = getFunctions(app, 'us-central1');
