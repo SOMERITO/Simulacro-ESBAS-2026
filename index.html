@@ -4144,6 +4144,57 @@
             padding-right: 14px;
         }
     }
+    /* === Botón "No sé / Marcar para repasar" en preguntas del simulacro === */
+    .sim-unsure-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        margin-top: 12px;
+    }
+    .btn-sim-unsure {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px dashed #d97706;
+        background: #fffbeb;
+        color: #92400e;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-sim-unsure:hover {
+        background: #fef3c7;
+        border-color: #b45309;
+    }
+    .btn-sim-unsure.is-active {
+        border-style: solid;
+        border-color: #d97706;
+        background: #f59e0b;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+    .sim-card.is-unsure {
+        border-color: #f59e0b;
+    }
+    .sr-pill.is-unsure {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+    }
+    .sr-unsure-note {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-left: 4px solid #d97706;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        color: #92400e;
+        line-height: 1.45;
+    }
 </style>
 </head>
 <body>
@@ -5107,6 +5158,7 @@
     let simulationTimeExpired = false;
     let simulationFinishing = false;
     let userAnswers = {};
+    let unsureQuestionIds = new Set();
     let currentSimIndex = 0;
     let activeModuleFilter = 'all';
     let activeLessonFilter = 'all';
@@ -7818,7 +7870,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 tipo: source.tipo || question.tipo || '',
                 lessonLabel: formatSimulationLessonLabel(source),
                 studyTopic: source.studyTopic || '',
-                studyLessonLabel: source.studyLessonLabel || ''
+                studyLessonLabel: source.studyLessonLabel || '',
+                isUnsure: unsureQuestionIds.has(String(question.id))
             };
         });
         return {
@@ -8772,6 +8825,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         let totalCorrect = 0;
         let totalIncorrect = 0;
         let totalBlank = 0;
+        let totalUnsure = 0;
 
         review.forEach((item, index) => {
             const qNum = index + 1;
@@ -8782,10 +8836,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             const status = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
                 ? item.statusClass
                 : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
+            const isUnsure = Boolean(item.isUnsure || (typeof unsureQuestionIds !== 'undefined' && unsureQuestionIds.has(id)));
+            const needsStudy = (status !== 'is-correct') || isUnsure;
 
             if (status === 'is-correct') totalCorrect++;
             else if (status === 'is-incorrect') totalIncorrect++;
             else totalBlank++;
+            if (isUnsure) totalUnsure++;
 
             if (!lessonMap.has(info.lessonKey)) {
                 lessonMap.set(info.lessonKey, {
@@ -8798,6 +8855,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     correct: 0,
                     incorrect: 0,
                     blank: 0,
+                    unsure: 0,
+                    priorityCount: 0,
                     subtopicsMap: new Map()
                 });
             }
@@ -8807,6 +8866,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             if (status === 'is-correct') lessonEntry.correct++;
             else if (status === 'is-incorrect') lessonEntry.incorrect++;
             else lessonEntry.blank++;
+            if (isUnsure) lessonEntry.unsure++;
+            if (needsStudy) lessonEntry.priorityCount++;
 
             if (!lessonEntry.subtopicsMap.has(info.subtopicLabel)) {
                 lessonEntry.subtopicsMap.set(info.subtopicLabel, {
@@ -8816,6 +8877,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     correct: 0,
                     incorrect: 0,
                     blank: 0,
+                    unsure: 0,
+                    priorityCount: 0,
                     questionNumbers: []
                 });
             }
@@ -8825,14 +8888,14 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             if (status === 'is-correct') subEntry.correct++;
             else if (status === 'is-incorrect') subEntry.incorrect++;
             else subEntry.blank++;
+            if (isUnsure) subEntry.unsure++;
+            if (needsStudy) subEntry.priorityCount++;
             subEntry.questionNumbers.push(qNum);
         });
 
         const lessons = Array.from(lessonMap.values()).map(lesson => {
-            const subtopics = Array.from(lesson.subtopicsMap.values()).map(sub => ({
-                ...sub,
-                priorityCount: sub.incorrect + sub.blank
-            })).sort((a, b) => (b.priorityCount - a.priorityCount) || (b.total - a.total) || a.label.localeCompare(b.label, 'es'));
+            const subtopics = Array.from(lesson.subtopicsMap.values())
+                .sort((a, b) => (b.priorityCount - a.priorityCount) || (b.total - a.total) || a.label.localeCompare(b.label, 'es'));
 
             return {
                 lessonKey: lesson.lessonKey,
@@ -8844,7 +8907,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 correct: lesson.correct,
                 incorrect: lesson.incorrect,
                 blank: lesson.blank,
-                priorityCount: lesson.incorrect + lesson.blank,
+                unsure: lesson.unsure,
+                priorityCount: lesson.priorityCount,
                 subtopics
             };
         }).sort((a, b) => (b.priorityCount - a.priorityCount) || (a.lessonNum - b.lessonNum));
@@ -8866,6 +8930,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             totalCorrect,
             totalIncorrect,
             totalBlank,
+            totalUnsure,
             totalLessons: lessons.length,
             totalSubtopics,
             priorityLessonsCount,
@@ -8888,7 +8953,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         window.__lastComprehensiveStudyReport = report;
 
         if (subtitle) {
-            subtitle.textContent = `${report.bankLabel} · ${report.examLabel} · Precisión: ${report.precision}% (${report.totalCorrect}/${report.totalQuestions})`;
+            const unsureSummary = report.totalUnsure > 0 ? ` · ${report.totalUnsure} marcadas como "No sé"` : '';
+            subtitle.textContent = `${report.bankLabel} · ${report.examLabel} · Precisión: ${report.precision}% (${report.totalCorrect}/${report.totalQuestions})${unsureSummary}`;
         }
         if (btnAll) {
             btnAll.classList.toggle('is-active', currentStudyReportFilter === 'all');
@@ -8913,11 +8979,17 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 ${topPriorityLessons.map(l => `<strong>${l.lessonNum <= 34 ? 'Lección ' + l.lessonNum : l.lessonTitle}</strong> (${l.priorityCount} ${l.priorityCount === 1 ? 'pregunta' : 'preguntas'} por reforzar · ${escapeStudyReportHtml(l.manualCode)})`).join(', ')}.
                </div>`
             : `<div class="sr-recommendation is-all-good">
-                <strong>¡Excelente resultado!</strong> Respondiste correctamente todas las preguntas evaluadas. Puedes revisar abajo el detalle completo de las lecciones y subtemas cubiertos en este examen.
+                <strong>¡Excelente resultado!</strong> Respondiste con seguridad todas las preguntas evaluadas. Puedes revisar abajo el detalle completo de las lecciones y subtemas cubiertos en este examen.
                </div>`;
 
+        const unsureCalloutHtml = report.totalUnsure > 0
+            ? `<div class="sr-unsure-note">
+                <strong>❓ Marcaste ${report.totalUnsure} ${report.totalUnsure === 1 ? 'pregunta' : 'preguntas'} como «No sé»:</strong> se incluyeron automáticamente en <strong>Solo por reforzar</strong> y en tu ruta de estudio para que las domines con seguridad, incluso si acertaste alguna por descarte.
+               </div>`
+            : '';
+
         const lessonsHtml = visibleLessons.length === 0
-            ? `<div class="sr-empty">No tienes errores ni preguntas en blanco en esta evaluación. Cambia al filtro <strong>Todas las lecciones</strong> para ver todos los temas evaluados.</div>`
+            ? `<div class="sr-empty">No tienes errores, preguntas en blanco ni preguntas marcadas como «No sé» en esta evaluación. Cambia al filtro <strong>Todas las lecciones</strong> para ver todos los temas evaluados.</div>`
             : `<div class="sr-lesson-list">${visibleLessons.map(lesson => {
                 const badgeText = lesson.lessonNum <= 34 ? `Lección ${lesson.lessonNum}` : 'General';
                 const cardClass = lesson.priorityCount > 0 ? 'has-priority' : 'is-mastered';
@@ -8929,6 +9001,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     if (sub.correct > 0) pills.push(`<span class="sr-pill is-ok">✓ ${sub.correct}</span>`);
                     if (sub.incorrect > 0) pills.push(`<span class="sr-pill is-err">✕ ${sub.incorrect}</span>`);
                     if (sub.blank > 0) pills.push(`<span class="sr-pill is-blank">○ ${sub.blank}</span>`);
+                    if (sub.unsure > 0) pills.push(`<span class="sr-pill is-unsure">❓ ${sub.unsure} No sé</span>`);
                     return `<li class="sr-subtopic-item ${rowClass}">
                         <div class="sr-subtopic-text">
                             De esta lección vimos <strong>${escapeStudyReportHtml(sub.label)}</strong> en <strong>${sub.total} ${qWord}</strong>
@@ -8953,6 +9026,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                             <span class="sr-pill is-ok">✓ ${lesson.correct}</span>
                             ${lesson.incorrect > 0 ? `<span class="sr-pill is-err">✕ ${lesson.incorrect}</span>` : ''}
                             ${lesson.blank > 0 ? `<span class="sr-pill is-blank">○ ${lesson.blank}</span>` : ''}
+                            ${lesson.unsure > 0 ? `<span class="sr-pill is-unsure">❓ ${lesson.unsure} No sé</span>` : ''}
                         </div>
                     </header>
                     <ul class="sr-subtopics">${subtopicsHtml}</ul>
@@ -8979,27 +9053,34 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 </div>
             </div>
             ${recommendationHtml}
+            ${unsureCalloutHtml}
             ${lessonsHtml}
         `;
     }
 
     function buildComprehensiveStudyReportText(report) {
+        const unsureLine = report.totalUnsure > 0 ? ` · ${report.totalUnsure} marcadas como "No sé"` : '';
         const lines = [
             'REPORTE DE ESTUDIO — SIMULACRO ESBAS 2026',
             `Banco: ${report.bankLabel}`,
             `Evaluación: ${report.examLabel}`,
-            `Resultado: ${report.precision}% (${report.totalCorrect} aciertos · ${report.totalIncorrect} errores · ${report.totalBlank} en blanco · ${report.totalQuestions} preguntas)`,
+            `Resultado: ${report.precision}% (${report.totalCorrect} aciertos · ${report.totalIncorrect} errores · ${report.totalBlank} en blanco${unsureLine} · ${report.totalQuestions} preguntas)`,
             `Cobertura: ${report.totalLessons} lecciones y ${report.totalSubtopics} subtemas del Manual ESBAS CFBB-Ver-2025`,
             ''
         ];
 
         report.lessons.forEach(lesson => {
             const prefix = lesson.lessonNum <= 34 ? `LECCIÓN ${lesson.lessonNum} — ${lesson.lessonTitle}` : lesson.lessonTitle;
-            lines.push(`${prefix} (${lesson.manualCode}) [${lesson.total} ${lesson.total === 1 ? 'pregunta' : 'preguntas'}: ${lesson.correct} aciertos, ${lesson.incorrect} errores, ${lesson.blank} en blanco]`);
+            const lessonUnsure = lesson.unsure > 0 ? `, ${lesson.unsure} No sé` : '';
+            lines.push(`${prefix} (${lesson.manualCode}) [${lesson.total} ${lesson.total === 1 ? 'pregunta' : 'preguntas'}: ${lesson.correct} aciertos, ${lesson.incorrect} errores, ${lesson.blank} en blanco${lessonUnsure}]`);
             lesson.subtopics.forEach(sub => {
                 const qWord = sub.total === 1 ? 'pregunta' : 'preguntas';
                 const qNums = sub.questionNumbers.map(n => '#' + n).join(', ');
-                const statusTag = sub.priorityCount > 0 ? `REFORZAR (${sub.incorrect} err / ${sub.blank} blq)` : 'DOMINADO';
+                const reasons = [];
+                if (sub.incorrect > 0) reasons.push(`${sub.incorrect} err`);
+                if (sub.blank > 0) reasons.push(`${sub.blank} blq`);
+                if (sub.unsure > 0) reasons.push(`${sub.unsure} No sé`);
+                const statusTag = sub.priorityCount > 0 ? `REFORZAR (${reasons.join(' / ')})` : 'DOMINADO';
                 lines.push(`  • De esta lección vimos ${sub.label} en ${sub.total} ${qWord} (${qNums}) — ${statusTag} — Revisar: ${sub.manualPages}`);
             });
             lines.push('');
@@ -9100,7 +9181,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             const rows = lesson.subtopics.map(sub => {
                 const qWord = sub.total === 1 ? 'pregunta' : 'preguntas';
                 const qNums = sub.questionNumbers.map(n => '#' + n).join(', ');
-                return `<li>De esta lección vimos <strong>${escapeStudyReportHtml(sub.label)}</strong> en <strong>${sub.total} ${qWord}</strong> (${escapeStudyReportHtml(qNums)}) — Aciertos: ${sub.correct}, Errores: ${sub.incorrect}, En blanco: ${sub.blank} — <em>Revisar: ${escapeStudyReportHtml(sub.manualPages)}</em></li>`;
+                return `<li>De esta lección vimos <strong>${escapeStudyReportHtml(sub.label)}</strong> en <strong>${sub.total} ${qWord}</strong> (${escapeStudyReportHtml(qNums)}) — Aciertos: ${sub.correct}, Errores: ${sub.incorrect}, En blanco: ${sub.blank}${sub.unsure > 0 ? ', No sé: ' + sub.unsure : ''} — <em>Revisar: ${escapeStudyReportHtml(sub.manualPages)}</em></li>`;
             }).join('');
             return `<section class="lesson"><h2>${escapeStudyReportHtml(title)} <span>(${escapeStudyReportHtml(lesson.manualCode)} · ${lesson.total} preg.)</span></h2><ul>${rows}</ul></section>`;
         }).join('');
@@ -9191,7 +9272,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 id: id || String(simulationQuestion.id || ''),
                 lessonLabel: item.lessonLabel || formatSimulationLessonLabel(metadata),
                 studyTopic: item.studyTopic || sourceQuestion.studyTopic || simulationQuestion.studyTopic || '',
-                studyLessonLabel: item.studyLessonLabel || sourceQuestion.studyLessonLabel || simulationQuestion.studyLessonLabel || ''
+                studyLessonLabel: item.studyLessonLabel || sourceQuestion.studyLessonLabel || simulationQuestion.studyLessonLabel || '',
+                isUnsure: Boolean(item.isUnsure || unsureQuestionIds.has(id || String(simulationQuestion.id || '')))
             });
         });
         const lessonLabels = Array.from(new Set(data.review.map(item => item.lessonLabel).filter(Boolean)));
@@ -9346,6 +9428,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             }
 
             userAnswers = {};
+            unsureQuestionIds = new Set();
             currentSimIndex = 0;
             simulationFinishing = false;
             const timeLimitMinutes = getSimulationTimeLimitMinutes(lessonFilter);
@@ -9573,6 +9656,11 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     '<span class="sim-question-number">Pregunta ' + (index + 1) + '</span>' +
                 '</div>' +
                 '<ul class="options-list" aria-label="Alternativas de respuesta">' + optionIds + '</ul>' +
+                '<div class="sim-unsure-bar">' +
+                    '<button type="button" class="btn-sim-unsure" data-question-id="' + escapeHTML(q.id) + '" aria-pressed="false" onclick="window.toggleQuestionUnsure(this.dataset.questionId, this)">' +
+                        '❓ No sé la respuesta (marcar para estudiar)' +
+                    '</button>' +
+                '</div>' +
                 '<section class="sim-feedback" hidden aria-live="polite">' +
                     '<div class="sim-feedback-title"></div>' +
                     '<div class="sim-feedback-correct-answer"></div>' +
@@ -9705,6 +9793,25 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         renderImmediateFeedback(question, answerKey);
         window.updateSimulationProgress();
     };
+    window.toggleQuestionUnsure = function(questionId, button) {
+        const key = String(questionId || '');
+        if (!key) return;
+        const isNowUnsure = !unsureQuestionIds.has(key);
+        if (isNowUnsure) {
+            unsureQuestionIds.add(key);
+        } else {
+            unsureQuestionIds.delete(key);
+        }
+        if (button) {
+            button.classList.toggle('is-active', isNowUnsure);
+            button.setAttribute('aria-pressed', String(isNowUnsure));
+            button.textContent = isNowUnsure
+                ? '✓ Marcada como "No sé" · Irá a tu reporte de estudio'
+                : '❓ No sé la respuesta (marcar para estudiar)';
+            const card = button.closest('.sim-card');
+            if (card) card.classList.toggle('is-unsure', isNowUnsure);
+        }
+    };
     let simulationConfirmResolver = null;
     let simulationConfirmPreviousFocus = null;
 
@@ -9785,6 +9892,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         currentSimulationMode = 'firebase';
         currentSimulationQuestions = [];
         userAnswers = {};
+        unsureQuestionIds = new Set();
         updateSimLessonDropdown(document.getElementById('sim-module').value);
     };
 
@@ -9875,6 +9983,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
+        unsureQuestionIds = new Set();
         currentSimIndex = 0;
         simulationFinishing = false;
         simulationTimeExpired = false;
@@ -9931,6 +10040,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
+        unsureQuestionIds = new Set();
         currentSimIndex = 0;
         simulationFinishing = false;
         simulationTimeExpired = false;
