@@ -12,7 +12,7 @@ La tarjeta usa una instancia independiente de Firebase Authentication. El usuari
 - La validación se realiza en Firebase Cloud Functions; ocultar la tarjeta o comprobar un correo solo en el navegador no sería suficiente.
 - Los visitantes siguen usando el acceso anónimo habitual para los demás bancos. La autenticación personal de Preguntados está aislada y no cambia esa sesión pública.
 - Cinco solicitudes no autorizadas de una misma cuenta/IP dentro de la ventana configurada provocan un bloqueo de 15 minutos.
-- El JSON de las 21 preguntas no debe volver a publicarse en GitHub. Fue retirado de la rama actual `main`; el historial anterior todavía necesita purgarse.
+- El JSON actualizado de las 39 preguntas no debe volver a publicarse en GitHub. Fue retirado de la rama actual `main`; el historial anterior todavía necesita purgarse.
 
 ## Requisitos previos
 
@@ -32,7 +32,7 @@ match /_protectedExamAttemptLimits/{attemptId} {
 
 Importante: Firestore combina permisos de bloques `match` coincidentes; una regla general que permita acceso también puede abrir esta colección aunque agregues la regla anterior. Revisa las reglas actuales y asegúrate de que no exista un permiso general que conceda lectura o escritura a `_protectedExamAttemptLimits`. No reemplaces las reglas existentes del simulador sin revisarlas. La función usa Firebase Admin y puede acceder a la colección del servidor.
 
-6. Recupera el archivo JSON original de las 21 preguntas adjunto en esta conversación. Guárdalo temporalmente en tu copia local del repositorio con este nombre exacto:
+6. Recupera el archivo actualizado de Preguntados con las 39 preguntas adjunto en esta conversación. Guárdalo temporalmente en tu copia local del repositorio con este nombre exacto:
 
 `data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json`
 
@@ -56,7 +56,7 @@ Desde la raíz del repositorio, ejecuta:
 firebase functions:secrets:set ESBAS_EXAM_BANK_JSON --data-file "data/ESBAS-2026-Preguntas-Reales-Examen-Final-2026.json" --project esbas-2026
 ```
 
-El archivo debe ser el arreglo JSON completo con los campos `pregunta`, `alternativas.A`, `alternativas.B`, `alternativas.C`, `alternativas.D` y `respuesta_correcta`. Una vez confirmado que se creó el secreto, puedes borrar la copia local.
+El archivo contiene 39 preguntas y debe ser el arreglo JSON completo con los campos `pregunta`, `alternativas.A`, `alternativas.B`, `alternativas.C`, `alternativas.D` y `respuesta_correcta`. Una vez confirmado que se creó el secreto, puedes borrar la copia local.
 
 No configures `ESBAS_EXAM_PASSWORD`: el diseño nuevo ya no utiliza una contraseña compartida. El acceso se realiza con tu propia cuenta Firebase.
 
