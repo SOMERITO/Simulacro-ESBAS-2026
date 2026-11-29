@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V75 (Acceso de Preguntados con cuenta Firebase autorizada) -->
+    <!-- VERSIÓN: V76 (Preguntados ampliado a 39 preguntas) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -9340,7 +9340,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 } else if (currentSimulationBankType === 'real') {
                     modeNote.textContent = 'Preguntas reales: se utilizaron únicamente preguntas de tu banco real. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'real-final-2026') {
-                    modeNote.textContent = 'Preguntados: se utilizaron las 21 preguntas del archivo original, conservando el orden, los enunciados y las alternativas. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
+                    modeNote.textContent = 'Preguntados: se utilizaron ' + cachedRealFinal2026QuestionBank.length + ' preguntas, conservando el orden de incorporación, los enunciados y las alternativas. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'basic-ai') {
                     modeNote.textContent = 'Preguntas nivel básico con IA: se utilizaron únicamente preguntas de tu banco básico. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'intermediate-ai') {
