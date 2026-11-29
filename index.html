@@ -4843,14 +4843,13 @@
     // Segunda instancia aislada: el inicio de sesión de Preguntados no altera la sesión pública del simulador.
     const protectedAuthApp = initializeApp(firebaseConfig, 'esbasProtectedBankAuth');
     const protectedAuth = getAuth(protectedAuthApp);
-    const protectedFunctions = getFunctions(protectedAuthApp, 'us-central1');
+    const protectedDb = initializeFirestore(protectedAuthApp, { experimentalForceLongPolling: true });
     const db = initializeFirestore(app, { experimentalForceLongPolling: true });
     const functions = getFunctions(app, 'us-central1');
     const callAdminCreateOrResetUser = httpsCallable(functions, 'adminCreateOrResetUser');
     const callAdminUpdateUserAccess = httpsCallable(functions, 'adminUpdateUserAccess');
     const callStartSimulation = httpsCallable(functions, 'startSimulation');
     const callGradeSimulation = httpsCallable(functions, 'gradeSimulation');
-    const callGetProtectedRealFinal2026Bank = httpsCallable(protectedFunctions, 'getProtectedRealFinal2026Bank');
     window.__ESBASBootProgress?.update(32, 'SERVICIOS PREPARADOS', 'Conectando con la cuenta y los datos del simulador…');
     // SANITIZACIÓN CONTRA XSS
     function escapeHTML(str) {
@@ -5631,17 +5630,15 @@
             if (protectedAuth.currentUser) await signOut(protectedAuth);
             await signInWithEmailAndPassword(protectedAuth, credentials.email, credentials.password);
 
-            // El banco se entrega desde Cloud Functions usando Secret Manager.
-            // Así evitamos depender del documento antiguo de Firestore que contenía 21 preguntas.
-            const response = await callGetProtectedRealFinal2026Bank();
-            const payload = response?.data || {};
-            if (!Array.isArray(payload.questions) || payload.questions.length === 0) {
-                throw new Error('La función protegida no devolvió preguntas. Verifica el secreto ESBAS_EXAM_BANK_JSON en Firebase.');
+            const snap = await getDoc(doc(protectedDb, 'protectedBanks', 'real-final-2026'));
+            if (!snap.exists()) {
+                throw new Error('El banco privado aún no está cargado en Firestore.');
             }
-            if (Number(payload.count) !== payload.questions.length) {
-                throw new Error('El total de preguntas recibido no coincide con el contenido del banco protegido.');
-            }
-            cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(payload.questions);
+            const data = snap.data() || {};
+            const rawBank = typeof data.questionsJson === 'string'
+                ? JSON.parse(data.questionsJson)
+                : data.questions;
+            cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(rawBank);
             const countLabel = document.getElementById('bank-real-final-2026-count');
             if (countLabel) countLabel.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas desbloqueadas';
             return cachedRealFinal2026QuestionBank;
