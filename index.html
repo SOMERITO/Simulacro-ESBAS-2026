@@ -5467,6 +5467,27 @@
         });
     }
 
+    const PROTECTED_EXAM_LAST_EMAIL_KEY = 'esbas_preguntados_last_email';
+
+    function getRememberedProtectedExamEmail() {
+        try {
+            const saved = window.localStorage.getItem(PROTECTED_EXAM_LAST_EMAIL_KEY);
+            return typeof saved === 'string' && saved.includes('@') ? saved.trim().toLowerCase() : '';
+        } catch (error) {
+            return '';
+        }
+    }
+
+    function saveRememberedProtectedExamEmail(email) {
+        try {
+            if (typeof email === 'string' && email.includes('@')) {
+                window.localStorage.setItem(PROTECTED_EXAM_LAST_EMAIL_KEY, email.trim().toLowerCase());
+            }
+        } catch (error) {
+            // Ignorar si el navegador bloquea el almacenamiento local.
+        }
+    }
+
     function unlockProtectedExamWithDialog() {
         const dialog = document.getElementById('protected-exam-access-dialog');
         const form = document.getElementById('protected-exam-access-form');
@@ -5554,10 +5575,12 @@
                 setBusy(true);
 
                 try {
+                    const normalizedEmail = emailInput.value.trim().toLowerCase();
                     await loadRealFinal2026QuestionBank({
-                        email: emailInput.value.trim().toLowerCase(),
+                        email: normalizedEmail,
                         password: passwordInput.value
                     });
+                    saveRememberedProtectedExamEmail(normalizedEmail);
                     finish(true);
                 } catch (error) {
                     setBusy(false);
@@ -5582,10 +5605,15 @@
             setError('');
             setBusy(false);
             resetPasswordVisibility();
-            emailInput.value = '';
+            const rememberedEmail = getRememberedProtectedExamEmail();
+            emailInput.value = rememberedEmail;
             passwordInput.value = '';
             dialog.showModal();
-            emailInput.focus();
+            if (rememberedEmail) {
+                passwordInput.focus();
+            } else {
+                emailInput.focus();
+            }
         });
     }
 
