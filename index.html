@@ -5631,15 +5631,17 @@
             if (protectedAuth.currentUser) await signOut(protectedAuth);
             await signInWithEmailAndPassword(protectedAuth, credentials.email, credentials.password);
 
-            const snap = await getDoc(doc(protectedDb, 'protectedBanks', 'real-final-2026'));
-            if (!snap.exists()) {
-                throw new Error('El banco privado aún no está cargado en Firestore.');
+            // El banco se entrega desde Cloud Functions usando Secret Manager.
+            // Así evitamos depender del documento antiguo de Firestore que contenía 21 preguntas.
+            const response = await callGetProtectedRealFinal2026Bank();
+            const payload = response?.data || {};
+            if (!Array.isArray(payload.questions) || payload.questions.length === 0) {
+                throw new Error('La función protegida no devolvió preguntas. Verifica el secreto ESBAS_EXAM_BANK_JSON en Firebase.');
             }
-            const data = snap.data() || {};
-            const rawBank = typeof data.questionsJson === 'string'
-                ? JSON.parse(data.questionsJson)
-                : data.questions;
-            cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(rawBank);
+            if (Number(payload.count) !== payload.questions.length) {
+                throw new Error('El total de preguntas recibido no coincide con el contenido del banco protegido.');
+            }
+            cachedRealFinal2026QuestionBank = normalizeRealFinal2026QuestionBank(payload.questions);
             const countLabel = document.getElementById('bank-real-final-2026-count');
             if (countLabel) countLabel.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas desbloqueadas';
             return cachedRealFinal2026QuestionBank;
