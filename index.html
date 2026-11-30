@@ -4158,6 +4158,9 @@
         gap: 10px;
         margin-top: 12px;
     }
+    .sim-unsure-bar[hidden] {
+        display: none !important;
+    }
     .btn-sim-unsure {
         display: inline-flex;
         align-items: center;
@@ -4525,7 +4528,10 @@
                     <span>Tiempo restante</span>
                     <strong id="sim-time-remaining">15:00</strong>
                 </div>
-                <button class="btn btn-outline sim-cancel-button" onclick="cancelSimulation()">Cancelar examen</button>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <button class="btn" id="btn-sim-finish-early" type="button" style="background:var(--success); color:#ffffff;" onclick="finishSimulation()" aria-label="Terminar el examen ahora y calificar las preguntas respondidas">Terminar examen ✔</button>
+                    <button class="btn btn-outline sim-cancel-button" onclick="cancelSimulation()">Cancelar examen</button>
+                </div>
             </div>
             <div id="sim-questions-container"></div>
             <div class="sim-nav-footer" role="navigation" aria-label="Navegación entre preguntas. Mantén presionado para mover los botones." title="Mantén presionado 0,25 segundos y arrastra para mover los botones">
@@ -9574,6 +9580,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         if (questionIndex < 0) return false;
         const card = document.getElementById('sim-q-card-' + questionIndex);
         if (!card) return false;
+        const unsureBar = card.querySelector('.sim-unsure-bar');
+        if (unsureBar) unsureBar.hidden = false;
 
         const source = getSimulationQuestionSource(simQuestion);
         const options = source.opciones || simQuestion.opciones || {};
@@ -9662,9 +9670,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     '<span class="sim-question-number">Pregunta ' + (index + 1) + '</span>' +
                 '</div>' +
                 '<ul class="options-list" aria-label="Alternativas de respuesta">' + optionIds + '</ul>' +
-                '<div class="sim-unsure-bar">' +
+                '<div class="sim-unsure-bar" hidden>' +
                     '<button type="button" class="btn-sim-unsure" data-question-id="' + escapeHTML(q.id) + '" aria-pressed="false" onclick="window.toggleQuestionUnsure(this.dataset.questionId, this)">' +
-                        '❓ No sé la respuesta (marcar para estudiar)' +
+                        '❓ Adiviné / No estaba seguro (marcar para estudiar)' +
                     '</button>' +
                 '</div>' +
                 '<section class="sim-feedback" hidden aria-live="polite">' +
@@ -9813,7 +9821,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             button.setAttribute('aria-pressed', String(isNowUnsure));
             button.textContent = isNowUnsure
                 ? '✓ Marcada como "No sé" · Irá a tu reporte de estudio'
-                : '❓ No sé la respuesta (marcar para estudiar)';
+                : '❓ Adiviné / No estaba seguro (marcar para estudiar)';
             const card = button.closest('.sim-card');
             if (card) card.classList.toggle('is-unsure', isNowUnsure);
         }
