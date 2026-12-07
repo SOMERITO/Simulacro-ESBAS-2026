@@ -2245,6 +2245,7 @@
         .review-export-btn:nth-child(1) { animation-delay: .08s; }
         .review-export-btn:nth-child(2) { animation-delay: .15s; }
         .review-export-btn:nth-child(3) { animation-delay: .22s; }
+        .review-export-btn:nth-child(4) { animation-delay: .29s; }
         @keyframes exportButtonIn {
             from { opacity: 0; transform: translateY(9px) scale(.975); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -2324,6 +2325,15 @@
         .export-incorrect .review-export-icon { background: #ffeaec; color: #bd2934; }
         .export-incorrect .review-export-count { color: #a51e2a; background: #ffeaec; }
         .export-incorrect:hover { border-color: #e6a8ae !important; }
+        .review-export-actions .export-unsure {
+            --export-accent: #d97706;
+            color: #92400e;
+            border-color: #f3d9a4;
+            background: linear-gradient(145deg, #fffef9, #fff8e6);
+        }
+        .export-unsure .review-export-icon { background: #fef3c7; color: #d97706; }
+        .export-unsure .review-export-count { color: #92400e; background: #fef3c7; }
+        .export-unsure:hover { border-color: #eab308 !important; }
         .review-export-actions .export-all {
             --export-accent: #fff;
             color: #fff;
@@ -2356,7 +2366,7 @@
             .review-export-panel { align-items: flex-start; }
             .review-export-copy { flex-basis: 100%; }
             .review-export-copy p { max-width: none; }
-            .review-export-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+            .review-export-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
             .review-export-actions .review-export-btn { min-width: 0; width: 100%; gap: .45rem; }
             .review-export-label { white-space: normal; line-height: 1.2; text-align: left; }
         }
@@ -4602,6 +4612,11 @@
                         <span class="review-export-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></span>
                         <span class="review-export-label">Copiar errores</span>
                         <span class="review-export-count" id="review-export-incorrect-count">0</span>
+                    </button>
+                    <button class="review-export-btn export-unsure" type="button" onclick="copySimulationReviewAsImage('unsure', this)" aria-label="Copiar preguntas marcadas con dudas como imagen">
+                        <span class="review-export-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.1-2.5 3.4"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="review-export-label">Copiar dudas</span>
+                        <span class="review-export-count" id="review-export-unsure-count">0</span>
                     </button>
                     <button class="review-export-btn export-all" type="button" onclick="copySimulationReviewAsImage('all', this)" aria-label="Copiar todas las respuestas como imagen">
                         <span class="review-export-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
@@ -7961,9 +7976,11 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     const userLines = wrapReviewCanvasText(context, userText, columnWidth - innerPad * 2);
                     const correctLines = wrapReviewCanvasText(context, correctText, columnWidth - innerPad * 2);
                     const lessonHeight = lessonLines.length ? 7 + lessonLines.length * Math.round(lessonFont * 1.35) : 0;
-                    const height = innerPad * 2 + lessonHeight + questionLines.length * questionLineHeight +
+                    const showUnsureBadge = Boolean(item.isUnsure);
+                    const unsureBadgeHeight = showUnsureBadge ? 24 : 0;
+                    const height = innerPad * 2 + lessonHeight + unsureBadgeHeight + questionLines.length * questionLineHeight +
                         12 + userLines.length * answerLineHeight + 8 + correctLines.length * answerLineHeight;
-                    return {item, questionLines, lessonLines, lessonFont, userLines, correctLines, height};
+                    return {item, questionLines, lessonLines, lessonFont, userLines, correctLines, showUnsureBadge, height};
                 });
 
                 const rowsPerColumn = Math.max(1, Math.ceil(prepared.length / columns));
@@ -7984,13 +8001,15 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 canvas.width = width;
                 canvas.height = height;
 
-                context.fillStyle = '#f3f5f8';
-                context.fillRect(0, 0, width, height);
-                context.fillStyle = '#ad202c';
-                context.fillRect(0, 0, width, 16);
-                context.textBaseline = 'top';
+            const isUnsureFilter = filterType === 'unsure';
+            const headerAccent = isUnsureFilter ? '#d97706' : '#ad202c';
+            context.fillStyle = '#f3f5f8';
+            context.fillRect(0, 0, width, height);
+            context.fillStyle = headerAccent;
+            context.fillRect(0, 0, width, 16);
+            context.textBaseline = 'top';
 
-                context.fillStyle = '#ad202c';
+            context.fillStyle = headerAccent;
                 const lessonHeaderLabel = String(resultData.exportLessonLabel || 'Lección no identificada');
                 const maxHeaderWidth = width - padding * 2 - 160;
                 let headerFontSize = 17;
@@ -8007,15 +8026,20 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     safeHeaderLabel += '…';
                 }
                 context.fillText(safeHeaderLabel, padding, 48, maxHeaderWidth);
-                const title = filterType === 'correct' ? 'Respuestas correctas' :
-                    (filterType === 'incorrect' ? 'Respuestas incorrectas' : 'Todas tus respuestas');
+            const title = filterType === 'correct' ? 'Respuestas correctas' :
+                (filterType === 'incorrect' ? 'Respuestas incorrectas' :
+                (isUnsureFilter ? 'Preguntas con dudas' : 'Todas tus respuestas'));
                 context.fillStyle = '#1d2b3d';
                 context.font = '800 34px Arial, sans-serif';
                 context.fillText(title, padding, 82);
                 context.fillStyle = '#68768a';
                 context.font = '500 16px Arial, sans-serif';
-                const summary = itemCount + ' preguntas · ' + (resultData.correctCount || 0) + ' aciertos · ' +
-                    (resultData.errorCount || 0) + ' errores · ' + (resultData.blankCount || 0) + ' sin responder';
+            const unsureCount = Number.isFinite(Number(resultData.unsureCount))
+                ? Number(resultData.unsureCount)
+                : (Array.isArray(resultData.review) ? resultData.review.filter(r => r && r.isUnsure).length : (isUnsureFilter ? itemCount : 0));
+            const summary = itemCount + ' preguntas · ' + (resultData.correctCount || 0) + ' aciertos · ' +
+                (resultData.errorCount || 0) + ' errores · ' + (resultData.blankCount || 0) + ' sin responder' +
+                (unsureCount > 0 || isUnsureFilter ? ' · ' + unsureCount + ' con dudas' : '');
                 context.fillText(summary, padding, 137);
                 context.fillStyle = '#dce2e9';
                 context.fillRect(padding, 177, width - padding * 2, 1);
@@ -8024,12 +8048,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     const item = card.item;
                     const isCorrect = item.statusClass === 'is-correct';
                     const isBlank = item.statusClass === 'is-blank';
-                    const accent = isCorrect ? '#218453' : (isBlank ? '#b88b47' : '#bd2934');
-                    drawReviewRoundRect(context, card.x, card.y, columnWidth, card.height, 12);
-                    context.fillStyle = '#ffffff';
-                    context.fill();
-                    context.strokeStyle = '#e1e6ed';
-                    context.lineWidth = 1;
+                const isUnsureItem = Boolean(item.isUnsure);
+                const useAmberAccent = isUnsureFilter || isUnsureItem;
+                const accent = useAmberAccent ? '#d97706' : (isCorrect ? '#218453' : (isBlank ? '#b88b47' : '#bd2934'));
+                drawReviewRoundRect(context, card.x, card.y, columnWidth, card.height, 12);
+                context.fillStyle = useAmberAccent ? '#fffdf7' : '#ffffff';
+                context.fill();
+                context.strokeStyle = useAmberAccent ? '#f3d9a4' : '#e1e6ed';
                     context.stroke();
                     context.fillStyle = accent;
                     context.fillRect(card.x, card.y + 10, 4, card.height - 20);
@@ -8044,6 +8069,18 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                         });
                         y += 7;
                     }
+                if (card.showUnsureBadge) {
+                    const badgeFontSize = Math.max(10, questionFont - 4);
+                    const badgeText = 'Adiviné / No estaba seguro';
+                    context.font = '700 ' + badgeFontSize + 'px Arial, sans-serif';
+                    const badgeWidth = Math.min(columnWidth - innerPad * 2, Math.ceil(context.measureText(badgeText).width) + 16);
+                    drawReviewRoundRect(context, card.x + innerPad, y, badgeWidth, 18, 6);
+                    context.fillStyle = '#fef3c7';
+                    context.fill();
+                    context.fillStyle = '#92400e';
+                    context.fillText(badgeText, card.x + innerPad + 8, y + 3, badgeWidth - 16);
+                    y += 24;
+                }
                     context.fillStyle = '#253449';
                     context.font = '700 ' + questionFont + 'px Arial, sans-serif';
                     card.questionLines.forEach(line => {
@@ -8089,11 +8126,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             return Object.assign({}, item, {statusClass, displayNumber: index + 1});
         }).filter(item => filterType === 'all' ||
             (filterType === 'correct' && item.statusClass === 'is-correct') ||
-            (filterType === 'incorrect' && item.statusClass === 'is-incorrect'));
+            (filterType === 'incorrect' && item.statusClass === 'is-incorrect') ||
+            (filterType === 'unsure' && Boolean(item.isUnsure)));
 
         if (!items.length) {
             window.showToast(filterType === 'correct' ? 'No hay aciertos en este intento.' :
-                (filterType === 'incorrect' ? 'No hay errores en este intento.' : 'No hay respuestas para copiar.'), 'error');
+                (filterType === 'incorrect' ? 'No hay errores en este intento.' :
+                (filterType === 'unsure' ? 'No marcaste preguntas con dudas en este intento.' : 'No hay respuestas para copiar.')), 'error');
             return;
         }
 
@@ -9315,8 +9354,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             if (status === 'is-correct') stats.correct++;
             else if (status === 'is-incorrect') stats.incorrect++;
             else stats.blank++;
+            if (item.isUnsure) stats.unsure++;
             return stats;
-        }, {correct: 0, incorrect: 0, blank: 0});
+        }, {correct: 0, incorrect: 0, blank: 0, unsure: 0});
         const failedRepeatButton = document.getElementById('btn-repeat-failed-simulation');
         const failedRepeatCount = document.getElementById('failed-repeat-count');
         if (failedRepeatButton) {
@@ -9328,6 +9368,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         [
             ['review-export-correct-count', exportStats.correct],
             ['review-export-incorrect-count', exportStats.incorrect],
+            ['review-export-unsure-count', exportStats.unsure],
             ['review-export-all-count', exportItems.length],
             ['review-filter-correct-count', exportStats.correct],
             ['review-filter-incorrect-count', exportStats.incorrect],
