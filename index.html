@@ -9580,13 +9580,20 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         if (questionIndex < 0) return false;
         const card = document.getElementById('sim-q-card-' + questionIndex);
         if (!card) return false;
-        const unsureBar = card.querySelector('.sim-unsure-bar');
-        if (unsureBar) unsureBar.hidden = false;
 
         const source = getSimulationQuestionSource(simQuestion);
         const options = source.opciones || simQuestion.opciones || {};
         const correctKey = String(source.respuesta || simQuestion.respuesta || '').trim().toLowerCase();
         const chosenKey = String(selectedKey || '').trim().toLowerCase();
+        const isCorrectAnswer = Boolean(correctKey && chosenKey === correctKey);
+
+        // Mostrar "Adiviné / No estaba seguro" únicamente cuando la respuesta fue correcta.
+        const unsureBar = card.querySelector('.sim-unsure-bar');
+        if (unsureBar) unsureBar.hidden = !isCorrectAnswer;
+        if (!isCorrectAnswer) {
+            unsureQuestionIds.delete(String(simQuestion.id));
+            card.classList.remove('is-unsure');
+        }
 
         if (!['a', 'b', 'c', 'd'].includes(correctKey) || !['a', 'b', 'c', 'd'].includes(chosenKey)) {
             const feedback = card.querySelector('.sim-feedback');
