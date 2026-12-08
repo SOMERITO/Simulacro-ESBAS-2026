@@ -154,9 +154,9 @@
             "c": "Comunicaciones - solicitar la dirección del incidente - recabar información sobre el tipo de incidente - acciones emprendidas - indicar que están en camino.",
             "d": "Comunicaciones - recabar información sobre tipo de incidente - víctimas - acciones emprendidas - indicar que están en camino."
           },
-          "respuesta_correcta": "a",
-          "con_duda": true,
-          "observacion": "Según el manual 2025 el flujo radial es distinto (por eso se marca 'a'), pero por la estructura de los distractores es muy probable que en el banco antiguo la clave fuera 'b'."
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": "B. Incluye dirección, tipo de siniestro, víctimas y aviso de salida de la unidad (MP 05-8)."
         },
         {
           "id": 11,
@@ -181,8 +181,8 @@
             "d": "Identificarse con nombre, grado y compañía."
           },
           "respuesta_correcta": "c",
-          "con_duda": true,
-          "observacion": "En el manual 2025 'Nombre del informante' corresponde a recibir una llamada externa y no a reportar a la central, aunque en el banco original suele marcarse 'c'."
+          "con_duda": false,
+          "observacion": "C. El reporte telefónico incluye identificarse con nombre, grado y compañía, e indicar que se trata de una emergencia (MP 05-9). «Nombre del informante» no aparece así en el texto."
         },
         {
           "id": 13,
@@ -220,7 +220,7 @@
           },
           "respuesta_correcta": "c",
           "con_duda": false,
-          "observacion": null
+          "observacion": "C. Versión completa: incluye dirección y naturaleza y propagación del fuego. Esta pregunta no figura en este manual. La alternativa D falta en el archivo original; no se habilita hasta completarla."
         },
         {
           "id": 16,
@@ -258,8 +258,8 @@
             "d": "Claridad y exactitud en el mensaje."
           },
           "respuesta_correcta": "a",
-          "con_duda": true,
-          "observacion": "En el manual 2025 la clave es 'a' (Confidencialidad no figura en la lista de ventajas), pero en el banco antiguo podría haberse considerado 'b'."
+          "con_duda": false,
+          "observacion": "A. La confidencialidad no figura entre las ventajas. El manual enumera rapidez, claridad y exactitud, lenguaje único y facilidad de operación y ejecución de protocolos (MP 05-8)."
         },
         {
           "id": 19,
@@ -298,13 +298,13 @@
           "pregunta": "¿Cuál NO es un riesgo ocupacional asociado a la labor del bombero?",
           "opciones": {
             "a": "Enfermedades cardiovasculares y cáncer.",
-            "b": "Fiebre 0 por Coviella burneti.",
+            "b": "Fiebre Q por Coxiella burnetii.",
             "c": "Exposición a factores biológicos.",
             "d": "Exposición a factores estresantes."
           },
           "respuesta_correcta": "b",
-          "con_duda": true,
-          "observacion": "'Fiebre Q por Coxiella burneti' sí es un riesgo ocupacional; está mal escrita en 'b' como posible trampa o error de transcripción."
+          "con_duda": false,
+          "observacion": "B. La opción se corrige a «Fiebre Q por Coxiella burnetii». Según la revisión, es una enfermedad específica que sobra en la lista de riesgos de esta pregunta."
         },
         {
           "id": 22,
@@ -315,9 +315,9 @@
             "c": "7",
             "d": "9"
           },
-          "respuesta_correcta": "b",
+          "respuesta_correcta": null,
           "con_duda": true,
-          "observacion": "El conteo no aparece en el manual 2025 y según cómo se agrupen los elementos de la pregunta 26 pueden contarse 8 o 9."
+          "observacion": "Sin respuesta confirmada. El manual no presenta una lista de riesgos ocupacionales que permita establecer este conteo; no asignar una clave por inferencia."
         },
         {
           "id": 23,
@@ -750,8 +750,8 @@
             "d": "Alejarme porque cambió su carácter."
           },
           "respuesta_correcta": "b",
-          "con_duda": true,
-          "observacion": "En el PDF original falta la alternativa 'a' (cortada en el escaneo); entre las visibles, 'b' es la correcta."
+          "con_duda": false,
+          "observacion": "B. El manual recomienda buscar apoyo en compañeros o familiares y pedir orientación al Departamento de Psicología (MP 07-9). La alternativa A falta en el archivo original; no se habilita hasta completarla."
         }
       ]
     },
@@ -912,8 +912,8 @@
             "d": "Preparar la información y en caso necesario, transferir el mando."
           },
           "respuesta_correcta": "b",
-          "con_duda": true,
-          "observacion": "Error de formulación en el enunciado negativo del examen original: los tres pasos (a, c, d) sí se deben seguir."
+          "con_duda": false,
+          "observacion": "B. Todos son correctos. A, C y D corresponden a pasos que debe seguir el primer respondedor que llega a la escena (MP 08-6)."
         },
         {
           "id": 68,
@@ -1042,8 +1042,8 @@
             "d": "Todas son correctas."
           },
           "respuesta_correcta": "a",
-          "con_duda": true,
-          "observacion": "El enunciado está incompleto en el PDF original, pero corresponde claramente a 'Llamada de evacuación'."
+          "con_duda": false,
+          "observacion": "A. Llamada de evacuación: se realiza cuando el CI o el oficial de seguridad solicitan la evacuación total de la instalación (MP 08-17)."
         },
         {
           "id": 78,
@@ -1134,8 +1134,8 @@
             "e": "El TC plano referencial y ubicación de las unidades: identificará gráficamente la ubicación por cuadrantes de la emergencia."
           },
           "respuesta_correcta": "b",
-          "con_duda": true,
-          "observacion": "Son 3 pizarras/papelotes (no 4), pero la opción 'a' dice literalmente 'En blanco' por fallo de edición del examen."
+          "con_duda": false,
+          "observacion": "B. Es incorrecto decir que las unidades cuentan con cuatro pizarras: el juego es de tres (MP 08-16). La alternativa D sí es correcta (MP 08-17)."
         },
         {
           "id": 85,
@@ -1146,9 +1146,9 @@
             "c": "Todas son correctas.",
             "d": "El tablero de plano referencial - ubicación de unidades contempla la información de la ubicación de las entidades públicas de respuesta de emergencia, así como la ubicación de..."
           },
-          "respuesta_correcta": "a",
-          "con_duda": true,
-          "observacion": "Ambigüedad entre 'a' y 'd': en el manual 2025 el CI no lleva directamente el control de aire en emergencias Código 3+, mientras que 'd' está cortada y ubica entidades públicas en el plano referencial en vez del TC Puesto Comando."
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": "D. El tablero de plano referencial muestra cuadrantes, unidades, hidrantes, riesgos y peligros, dirección del viento, PC, E y ACV. Los datos de instituciones públicas corresponden al tablero del Puesto Comando (MP 08-17)."
         },
         {
           "id": 86,
@@ -1198,9 +1198,9 @@
             "c": "Se tocarán los megáfonos del puesto de comando, tres veces de manera rítmica y continua.",
             "d": "Se tocarán las sirenas y el horn electrónico, tres veces de manera rítmica y continua."
           },
-          "respuesta_correcta": "d",
-          "con_duda": true,
-          "observacion": "En el manual tocar sirenas y horn electrónico 3 veces corresponde a la Llamada de Evacuación, no al Mayday; en el banco original suele asociarse a 'd'."
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": "B. En esta versión, el MAYDAY solo se define. Las sirenas y el horn electrónico tres veces corresponden a la llamada de evacuación, no al MAYDAY."
         },
         {
           "id": 90,
@@ -1478,8 +1478,8 @@
             "d": "Debe pasar pruebas de resistencia a la abrasión y al calor radiante y convectivo, rigidez dieléctrica."
           },
           "respuesta_correcta": "b",
-          "con_duda": true,
-          "observacion": "Error de enunciado en el PDF original: pide la incorrecta pero a, c y d son todas verdaderas (en la pág. 21 lo corrigieron a 'señale la alternativa correcta')."
+          "con_duda": false,
+          "observacion": "B. Todas son correctas. Aunque el enunciado dice «incorrecto», A, C y D describen características de las botas; la versión corregida formula «señale la alternativa correcta»."
         },
         {
           "id": 111,
@@ -1492,7 +1492,7 @@
           },
           "respuesta_correcta": "d",
           "con_duda": true,
-          "observacion": "Duda entre 'c' (incluye 'mitones') y 'd' (incluye 'rodilleras'), ya que ninguno de los dos figura en el listado estándar de la pregunta 109."
+          "observacion": "Respuesta tentativa: D. Se mantiene en revisión por ser la de menor seguridad; la opción C también es cuestionable porque menciona mitones, que tampoco son un componente estándar."
         },
         {
           "id": 112,
