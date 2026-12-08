@@ -4258,6 +4258,30 @@
     .option-item.is-blind-selected .sim-option-letter {
         color: #4338ca;
     }
+    /* === Modo de repetición continua para preguntas falladas === */
+    .btn.btn-keep-failed-drill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1.5px solid #7c3aed !important;
+        background: #f5f3ff !important;
+        color: #5b21b6 !important;
+        font-weight: 700;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn.btn-keep-failed-drill:hover,
+    .btn.btn-keep-failed-drill:focus {
+        background: #ede9fe !important;
+        color: #4c1d95 !important;
+    }
+    .btn.btn-keep-failed-drill.is-active,
+    .btn.btn-keep-failed-drill.is-active:hover,
+    .btn.btn-keep-failed-drill.is-active:focus {
+        background: #7c3aed !important;
+        color: #ffffff !important;
+        border-color: #6d28d9 !important;
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
 </style>
 </head>
 <body>
@@ -4658,6 +4682,10 @@
                         <span class="repeat-icon" aria-hidden="true">↻</span>
                         <span>Repetir solo las falladas</span>
                         <span class="failed-repeat-count" id="failed-repeat-count">0</span>
+                    </button>
+                    <button class="btn btn-keep-failed-drill" id="btn-keep-failed-drill" type="button" aria-pressed="false" onclick="window.toggleKeepFailedDrill()" style="display:none;" title="Mantiene fijadas las preguntas que fallaste para repetirlas tantas veces como quieras, incluso después de acertarlas">
+                        <span aria-hidden="true">🔁</span>
+                        <span id="keep-failed-drill-label">Fijar falladas para repetir</span>
                     </button>
                     <button class="btn btn-configure" id="btn-configure-simulation" type="button" onclick="document.getElementById('sim-results').style.display='none'; document.getElementById('sim-setup').style.display='block'; currentSimulationSessionId = null; currentSimulationMode = 'firebase'; currentSimulationQuestions = []; userAnswers = {}; updateSimLessonDropdown(document.getElementById('sim-module').value);">Simular otro examen</button>
                 </div>
@@ -5256,6 +5284,84 @@
     let simulationFinishing = false;
     let userAnswers = {};
     let unsureQuestionIds = new Set();
+    window.__keepFailedDrillActive = false;
+    window.__persistedFailedDrillIds = new Set();
+
+    function getCurrentIncorrectQuestionIds(resultData) {
+        const review = Array.isArray(resultData?.review) ? resultData.review : [];
+        return review
+            .filter(item => getSimulationReviewStatus(item) === 'is-incorrect')
+            .map(item => String(item.id || ''))
+            .filter(Boolean);
+    }
+
+    function getEffectiveFailedRepeatIds(resultData) {
+        const currentIncorrect = getCurrentIncorrectQuestionIds(resultData);
+        if (window.__keepFailedDrillActive) {
+            currentIncorrect.forEach(id => window.__persistedFailedDrillIds.add(id));
+            return new Set(window.__persistedFailedDrillIds);
+        }
+        return new Set(currentIncorrect);
+    }
+
+    function syncFailedRepeatControls(resultData) {
+        const effectiveIds = getEffectiveFailedRepeatIds(resultData);
+        const count = effectiveIds.size;
+        const failedRepeatButton = document.getElementById('btn-repeat-failed-simulation');
+        const failedRepeatCount = document.getElementById('failed-repeat-count');
+        const keepDrillButton = document.getElementById('btn-keep-failed-drill');
+        const keepDrillLabel = document.getElementById('keep-failed-drill-label');
+
+        if (failedRepeatButton) {
+            failedRepeatButton.style.display = count > 0 ? 'inline-flex' : 'none';
+            failedRepeatButton.setAttribute(
+                'aria-label',
+                'Volver a hacer únicamente las ' + count + ' preguntas falladas guardadas'
+            );
+        }
+        if (failedRepeatCount) failedRepeatCount.textContent = String(count);
+
+        if (keepDrillButton) {
+            const showKeepButton = count > 0 || window.__keepFailedDrillActive;
+            keepDrillButton.style.display = showKeepButton ? 'inline-flex' : 'none';
+            keepDrillButton.classList.toggle('is-active', Boolean(window.__keepFailedDrillActive));
+            keepDrillButton.setAttribute('aria-pressed', String(Boolean(window.__keepFailedDrillActive)));
+        }
+        if (keepDrillLabel) {
+            keepDrillLabel.textContent = window.__keepFailedDrillActive
+                ? '🔒 Falladas fijadas: ON'
+                : 'Fijar falladas para repetir';
+        }
+    }
+
+    window.toggleKeepFailedDrill = function() {
+        const resultData = window.__lastSimulationResultData;
+        if (!window.__keepFailedDrillActive) {
+            const currentIncorrect = getCurrentIncorrectQuestionIds(resultData);
+            if (!currentIncorrect.length) {
+                if (typeof window.showToast === 'function') {
+                    window.showToast('No hay preguntas falladas en este intento para fijar.', 'info');
+                }
+                return;
+            }
+            window.__persistedFailedDrillIds = new Set(currentIncorrect);
+            window.__keepFailedDrillActive = true;
+            if (typeof window.showToast === 'function') {
+                window.showToast(
+                    'Modo repetición continua activado: estas ' + window.__persistedFailedDrillIds.size +
+                    ' preguntas seguirán guardadas aunque las aciertes, hasta que lo desactives.',
+                    'success'
+                );
+            }
+        } else {
+            window.__keepFailedDrillActive = false;
+            window.__persistedFailedDrillIds = new Set();
+            if (typeof window.showToast === 'function') {
+                window.showToast('Repetición continua desactivada. Solo aparecerán las falladas actuales.', 'info');
+            }
+        }
+        syncFailedRepeatControls(resultData);
+    };
     const SIM_BLIND_MODE_KEY = 'esbas_sim_hide_feedback';
     let simulationHideFeedbackMode = (() => {
         try { return window.localStorage.getItem(SIM_BLIND_MODE_KEY) === '1'; } catch (_) { return false; }
@@ -9798,14 +9904,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             if (item.isUnsure) stats.unsure++;
             return stats;
         }, {correct: 0, incorrect: 0, blank: 0, ungraded: 0, unsure: 0});
-        const failedRepeatButton = document.getElementById('btn-repeat-failed-simulation');
-        const failedRepeatCount = document.getElementById('failed-repeat-count');
-        if (failedRepeatButton) {
-            failedRepeatButton.style.display = exportStats.incorrect > 0 ? 'inline-flex' : 'none';
-            failedRepeatButton.setAttribute('aria-label',
-                'Volver a hacer únicamente las ' + exportStats.incorrect + ' preguntas que respondiste incorrectamente');
-        }
-        if (failedRepeatCount) failedRepeatCount.textContent = String(exportStats.incorrect);
+        syncFailedRepeatControls(data);
         const unsureFilterCount = exportItems.filter(item => Boolean(item.isUnsure)).length;
         [
             ['review-export-correct-count', exportStats.correct],
@@ -9930,6 +10029,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             userAnswers = {};
             window.__fullExamBaselineResult = null;
             window.__fullExamBaselineQuestions = null;
+            window.__keepFailedDrillActive = false;
+            window.__persistedFailedDrillIds = new Set();
             unsureQuestionIds = new Set();
             currentSimIndex = 0;
             simulationFinishing = false;
@@ -10444,6 +10545,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         userAnswers = {};
         window.__fullExamBaselineResult = null;
         window.__fullExamBaselineQuestions = null;
+        window.__keepFailedDrillActive = false;
+        window.__persistedFailedDrillIds = new Set();
         unsureQuestionIds = new Set();
         updateSimLessonDropdown(document.getElementById('sim-module').value);
     };
@@ -10516,10 +10619,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const sourceQuestionsPool = Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length
             ? window.__fullExamBaselineQuestions
             : currentSimulationQuestions;
-        const failedIds = new Set(resultData.review
-            .filter(item => getSimulationReviewStatus(item) === 'is-incorrect')
-            .map(item => String(item.id || ''))
-            .filter(Boolean));
+        const failedIds = getEffectiveFailedRepeatIds(resultData);
         const failedQuestions = sourceQuestionsPool.filter(question =>
             failedIds.has(String(question.id))
         );
@@ -10602,6 +10702,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         currentSimulationContext = { ...currentSimulationContext, studyMode: 'full' };
         window.__fullExamBaselineResult = null;
         window.__fullExamBaselineQuestions = null;
+        window.__keepFailedDrillActive = false;
+        window.__persistedFailedDrillIds = new Set();
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
