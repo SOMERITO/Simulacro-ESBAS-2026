@@ -3528,6 +3528,8 @@
         .review-filter-btn.filter-correct .filter-count { color:#176b47; background:#e8f5ed; }
         .review-filter-btn.filter-incorrect { color:#a51e2a; border-color:#f0dadd; background:#fffdfd; }
         .review-filter-btn.filter-incorrect .filter-count { color:#a51e2a; background:#ffeaec; }
+        .review-filter-btn.filter-unsure { color:#92400e; border-color:#f5deb3; background:#fffdf7; }
+        .review-filter-btn.filter-unsure .filter-count { color:#92400e; background:#fef3c7; }
         .review-filter-btn.is-active {
             border-color:#aebaca;
             background:#f0f3f7;
@@ -3536,6 +3538,8 @@
         }
         .review-filter-btn.filter-correct.is-active { border-color:#9dccae; color:#176b47; background:#eef8f1; }
         .review-filter-btn.filter-incorrect.is-active { border-color:#e4aeb5; color:#a51e2a; background:#fff1f2; }
+        .review-filter-btn.filter-unsure.is-active { border-color:#f59e0b; color:#92400e; background:#fef9e7; }
+        .review-unsure-tag { display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 8px; border-radius:999px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:0.75rem; font-weight:700; vertical-align:middle; }
         .review-filter-btn.filter-all.is-active { border-color:#c9d2de; background:#edf1f6; }
         .review-filter-btn:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
         .review-filter-empty {
@@ -3551,7 +3555,7 @@
         .review-item[hidden] { display:none !important; }
         @media(max-width:680px) {
             .review-filter-panel { align-items:stretch; gap:.75rem; padding:.8rem; }
-            .review-filter-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+            .review-filter-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
             .review-filter-btn { gap:.3rem; min-width:0; padding:.45rem .35rem; font-size:.68rem; }
         }
         @media(max-width:420px) {
@@ -4229,6 +4233,16 @@
     .btn-sim-blind:hover {
         background: #e0e7ff;
     }
+    .btn.btn-sim-blind:focus,
+    .btn.btn-sim-blind:hover {
+        background: #e0e7ff !important;
+        color: #3730a3 !important;
+    }
+    .btn.btn-sim-blind.is-active:focus,
+    .btn.btn-sim-blind.is-active:hover {
+        background: #4338ca !important;
+        color: #ffffff !important;
+    }
     .btn-sim-blind.is-active {
         background: #4f46e5;
         color: #ffffff;
@@ -4681,6 +4695,10 @@
                     <button class="review-filter-btn filter-incorrect" type="button" data-review-filter="incorrect" aria-pressed="false" onclick="filterSimulationReview('incorrect', this)">
                         <span>Respuestas incorrectas</span>
                         <span class="filter-count" id="review-filter-incorrect-count">0</span>
+                    </button>
+                    <button class="review-filter-btn filter-unsure" type="button" data-review-filter="unsure" aria-pressed="false" onclick="filterSimulationReview('unsure', this)">
+                        <span>Dudosas / No sé</span>
+                        <span class="filter-count" id="review-filter-unsure-count">0</span>
                     </button>
                     <button class="review-filter-btn filter-all is-active" type="button" data-review-filter="all" aria-pressed="true" onclick="filterSimulationReview('all', this)">
                         <span>Ver todas</span>
@@ -9481,7 +9499,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         setTimeout(() => { printWin.print(); }, 250);
     };
     window.filterSimulationReview = function(filterType = 'all') {
-        const allowedFilters = ['correct', 'incorrect', 'all'];
+        const allowedFilters = ['correct', 'incorrect', 'unsure', 'all'];
         const activeFilter = allowedFilters.includes(filterType) ? filterType : 'all';
         const container = document.getElementById('sim-detailed-review');
         if (!container) return;
@@ -9492,7 +9510,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             const status = item.dataset.reviewStatus || '';
             const shouldShow = activeFilter === 'all' ||
                 (activeFilter === 'correct' && status === 'is-correct') ||
-                (activeFilter === 'incorrect' && status === 'is-incorrect');
+                (activeFilter === 'incorrect' && status === 'is-incorrect') ||
+                (activeFilter === 'unsure' && item.dataset.reviewUnsure === 'true');
             item.hidden = !shouldShow;
             if (shouldShow) visibleCount++;
         });
@@ -9510,7 +9529,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 ? 'Este intento no tiene respuestas correctas.'
                 : (activeFilter === 'incorrect'
                     ? 'Este intento no tiene respuestas incorrectas.'
-                    : 'No hay preguntas para mostrar.');
+                    : (activeFilter === 'unsure'
+                        ? 'Este intento no tiene preguntas marcadas como dudosas o «No sé».'
+                        : 'No hay preguntas para mostrar.'));
         }
 
         const summary = document.getElementById('review-filter-summary');
@@ -9518,7 +9539,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             const total = items.length;
             const label = activeFilter === 'correct'
                 ? 'respuestas correctas'
-                : (activeFilter === 'incorrect' ? 'respuestas incorrectas' : 'preguntas');
+                : (activeFilter === 'incorrect'
+                    ? 'respuestas incorrectas'
+                    : (activeFilter === 'unsure' ? 'preguntas marcadas como dudosas / «No sé»' : 'preguntas'));
             summary.textContent = activeFilter === 'all'
                 ? 'Mostrando todas las ' + total + ' preguntas, incluidas las no respondidas.'
                 : 'Mostrando ' + visibleCount + ' de ' + total + ' ' + label + '.';
@@ -9592,13 +9615,15 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 'Volver a hacer únicamente las ' + exportStats.incorrect + ' preguntas que respondiste incorrectamente');
         }
         if (failedRepeatCount) failedRepeatCount.textContent = String(exportStats.incorrect);
+        const unsureFilterCount = exportItems.filter(item => Boolean(item.isUnsure)).length;
         [
             ['review-export-correct-count', exportStats.correct],
             ['review-export-incorrect-count', exportStats.incorrect],
-            ['review-export-unsure-count', exportStats.unsure],
+            ['review-export-unsure-count', exportStats.unsure ?? unsureFilterCount],
             ['review-export-all-count', exportItems.length],
             ['review-filter-correct-count', exportStats.correct],
             ['review-filter-incorrect-count', exportStats.incorrect],
+            ['review-filter-unsure-count', unsureFilterCount],
             ['review-filter-all-count', exportItems.length]
         ].forEach(([id, value]) => {
             const countElement = document.getElementById(id);
@@ -9619,8 +9644,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         document.getElementById('sim-detailed-review').innerHTML = (data.review || []).map((item, index) => {
             const statusClass = ['is-correct', 'is-incorrect', 'is-blank', 'is-ungraded'].includes(item.statusClass) ? item.statusClass : 'is-blank';
             const userStatus = ['user-right', 'user-wrong', 'actual-correct'].includes(item.userStatus) ? item.userStatus : 'actual-correct';
-            return '<div class="review-item ' + statusClass + '" data-review-status="' + statusClass + '">' +
-                '<div class="r-question">' + escapeHTML(item.icon || '•') + ' Q' + (index + 1) + ': ' + escapeHTML(item.pregunta || '') + '</div>' +
+            return '<div class="review-item ' + statusClass + '" data-review-status="' + statusClass + '" data-review-unsure="' + (item.isUnsure ? 'true' : 'false') + '">' +
+                '<div class="r-question">' + escapeHTML(item.icon || '•') + ' Q' + (index + 1) + ': ' + escapeHTML(item.pregunta || '') + (item.isUnsure ? '<span class="review-unsure-tag">❓ Dudosa / No sé</span>' : '') + '</div>' +
                 (item.userAnswerText ? '<div class="r-ans ' + userStatus + '">' + escapeHTML(item.userAnswerText) + '</div>' : '') +
                 '<div class="r-ans actual-correct">La respuesta correcta era: <strong>' +
                     escapeHTML(String(item.correctKey || 'N/A').toUpperCase()) + ') ' + escapeHTML(item.correctText || 'N/A') +
