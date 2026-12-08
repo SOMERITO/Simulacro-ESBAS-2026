@@ -4722,6 +4722,27 @@
             grid-template-columns: 1fr;
         }
     }
+    /* === Banner de resumen de repaso con falladas fijadas === */
+    .pinned-drill-banner {
+        margin: 12px 0 18px;
+        padding: 13px 16px;
+        border: 1px solid #ddd6fe;
+        border-left: 4px solid #7c3aed;
+        border-radius: 12px;
+        background: #f5f3ff;
+        color: #4c1d95;
+        font-size: 0.92rem;
+        line-height: 1.48;
+    }
+    .pinned-drill-banner.is-perfect {
+        border-color: #a7f3d0;
+        border-left-color: #059669;
+        background: #ecfdf5;
+        color: #065f46;
+    }
+    .pinned-drill-banner[hidden] {
+        display: none !important;
+    }
 </style>
 </head>
 <body>
@@ -5108,6 +5129,7 @@
         <div id="sim-results" style="display: none;">
             <div class="card" style="text-align: center;">
                 <h2 class="card-header sim-results-heading" id="sim-results-title" style="justify-content: center; border:none;">Resultados del examen</h2>
+            <div id="pinned-drill-summary-banner" class="pinned-drill-banner" hidden role="status" aria-live="polite"></div>
                 <div class="metrics-grid">
                     <div class="metric-card"><div class="metric-value m-precision" id="res-precision">0%</div><div class="metric-label">Precisión</div></div>
                     <div class="metric-card"><div class="metric-value m-correct" id="res-correct">0</div><div class="metric-label">Aciertos</div></div>
@@ -5786,6 +5808,30 @@
     let unsureQuestionIds = new Set();
     window.__keepFailedDrillActive = false;
     window.__persistedFailedDrillIds = new Set();
+    window.__pinnedDrillAttemptCount = 0;
+    window.__lastPinnedDrillSummary = null;
+
+    function renderPinnedDrillSummaryBanner() {
+        const banner = document.getElementById('pinned-drill-summary-banner');
+        if (!banner) return;
+        const s = window.__lastPinnedDrillSummary;
+        if (!window.__keepFailedDrillActive || !s) {
+            banner.hidden = true;
+            banner.classList.remove('is-perfect');
+            banner.innerHTML = '';
+            return;
+        }
+        const isPerfect = s.total > 0 && s.correct === s.total;
+        banner.classList.toggle('is-perfect', isPerfect);
+        banner.hidden = false;
+        const extraErrorText = s.error > 0 ? (' · ' + s.error + (s.error === 1 ? ' error' : ' errores')) : '';
+        const extraBlankText = s.blank > 0 ? (' · ' + s.blank + ' sin responder') : '';
+        banner.innerHTML =
+            '<strong>🔁 Repaso #' + s.attempt + ' de tus ' + s.total + ' falladas fijadas: ' +
+            s.correct + '/' + s.total + ' acertadas (' + s.precision + '%)' +
+            extraErrorText + extraBlankText + '.</strong> ' +
+            'Tu resultado original del examen se mantiene intacto abajo para no perder el registro de tus fallas.';
+    }
 
     function getCurrentIncorrectQuestionIds(resultData) {
         const review = Array.isArray(resultData?.review) ? resultData.review : [];
@@ -5856,6 +5902,9 @@
         } else {
             window.__keepFailedDrillActive = false;
             window.__persistedFailedDrillIds = new Set();
+            window.__pinnedDrillAttemptCount = 0;
+            window.__lastPinnedDrillSummary = null;
+            renderPinnedDrillSummaryBanner();
             if (typeof window.showToast === 'function') {
                 window.showToast('Repetición continua desactivada. Solo aparecerán las falladas actuales.', 'info');
             }
@@ -10435,42 +10484,83 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         if (currentSimulationContext?.studyMode === 'missed-only' &&
             window.__fullExamBaselineResult &&
             Array.isArray(window.__fullExamBaselineResult.review)) {
-            const updatedById = new Map(data.review.map(item => [String(item.id || ''), item]));
-            const mergedReview = window.__fullExamBaselineResult.review.map(baseItem => {
-                const key = String(baseItem.id || '');
-                const retried = updatedById.get(key);
-                if (!retried) return baseItem;
-                return {
-                    ...baseItem,
-                    ...retried,
-                    lessonLabel: retried.lessonLabel || baseItem.lessonLabel,
-                    studyTopic: retried.studyTopic || baseItem.studyTopic,
-                    studyLessonLabel: retried.studyLessonLabel || baseItem.studyLessonLabel
+            if (window.__keepFailedDrillActive) {
+                const drillReview = Array.isArray(data.review) ? data.review : [];
+                let drillCorrect = 0;
+                let drillError = 0;
+                let drillBlank = 0;
+                drillReview.forEach(item => {
+                    const st = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
+                        ? item.statusClass
+                        : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
+                    if (st === 'is-correct') drillCorrect++;
+                    else if (st === 'is-incorrect') drillError++;
+                    else drillBlank++;
+                });
+                const drillTotal = drillReview.length;
+                window.__pinnedDrillAttemptCount = (window.__pinnedDrillAttemptCount || 0) + 1;
+                window.__lastPinnedDrillSummary = {
+                    attempt: window.__pinnedDrillAttemptCount,
+                    total: drillTotal,
+                    correct: drillCorrect,
+                    error: drillError,
+                    blank: drillBlank,
+                    precision: drillTotal ? Math.round((drillCorrect / drillTotal) * 100) : 0
                 };
-            });
-            let mergedCorrect = 0;
-            let mergedError = 0;
-            let mergedBlank = 0;
-            mergedReview.forEach(item => {
-                const st = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
-                    ? item.statusClass
-                    : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
-                if (st === 'is-correct') mergedCorrect++;
-                else if (st === 'is-incorrect') mergedError++;
-                else mergedBlank++;
-            });
-            data.review = mergedReview;
-            data.correctCount = mergedCorrect;
-            data.errorCount = mergedError;
-            data.blankCount = mergedBlank;
-            data.precision = mergedReview.length ? Math.round((mergedCorrect / mergedReview.length) * 100) : 0;
-            preservedBaselineLabel = window.__fullExamBaselineResult.exportLessonLabel || '';
-            if (Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length) {
-                currentSimulationQuestions = window.__fullExamBaselineQuestions.slice();
+                // Conservar íntegro el primer resultado original del examen y su desglose/reporte
+                const base = window.__fullExamBaselineResult;
+                data.review = base.review.map(item => ({ ...item }));
+                data.correctCount = Number(base.correctCount) || 0;
+                data.errorCount = Number(base.errorCount) || 0;
+                data.blankCount = Number(base.blankCount) || 0;
+                data.precision = Number(base.precision) || 0;
+                preservedBaselineLabel = base.exportLessonLabel || '';
+                if (Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length) {
+                    currentSimulationQuestions = window.__fullExamBaselineQuestions.slice();
+                }
+                window.__fullExamBaselineResult = null;
+                window.__fullExamBaselineQuestions = null;
+                currentSimulationContext = { ...currentSimulationContext, studyMode: 'full' };
+            } else {
+                window.__pinnedDrillAttemptCount = 0;
+                window.__lastPinnedDrillSummary = null;
+                const updatedById = new Map(data.review.map(item => [String(item.id || ''), item]));
+                const mergedReview = window.__fullExamBaselineResult.review.map(baseItem => {
+                    const key = String(baseItem.id || '');
+                    const retried = updatedById.get(key);
+                    if (!retried) return baseItem;
+                    return {
+                        ...baseItem,
+                        ...retried,
+                        lessonLabel: retried.lessonLabel || baseItem.lessonLabel,
+                        studyTopic: retried.studyTopic || baseItem.studyTopic,
+                        studyLessonLabel: retried.studyLessonLabel || baseItem.studyLessonLabel
+                    };
+                });
+                let mergedCorrect = 0;
+                let mergedError = 0;
+                let mergedBlank = 0;
+                mergedReview.forEach(item => {
+                    const st = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
+                        ? item.statusClass
+                        : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
+                    if (st === 'is-correct') mergedCorrect++;
+                    else if (st === 'is-incorrect') mergedError++;
+                    else mergedBlank++;
+                });
+                data.review = mergedReview;
+                data.correctCount = mergedCorrect;
+                data.errorCount = mergedError;
+                data.blankCount = mergedBlank;
+                data.precision = mergedReview.length ? Math.round((mergedCorrect / mergedReview.length) * 100) : 0;
+                preservedBaselineLabel = window.__fullExamBaselineResult.exportLessonLabel || '';
+                if (Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length) {
+                    currentSimulationQuestions = window.__fullExamBaselineQuestions.slice();
+                }
+                window.__fullExamBaselineResult = null;
+                window.__fullExamBaselineQuestions = null;
+                currentSimulationContext = { ...currentSimulationContext, studyMode: 'full' };
             }
-            window.__fullExamBaselineResult = null;
-            window.__fullExamBaselineQuestions = null;
-            currentSimulationContext = { ...currentSimulationContext, studyMode: 'full' };
         }
         const lessonLabels = Array.from(new Set(data.review.map(item => item.lessonLabel).filter(Boolean)));
         data.hasMultipleLessons = lessonLabels.length > 1;
@@ -10491,6 +10581,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         document.getElementById('res-correct').innerText = data.correctCount || 0;
         document.getElementById('res-error').innerText = data.errorCount || 0;
         document.getElementById('res-blank').innerText = data.blankCount || 0;
+        if (typeof renderPinnedDrillSummaryBanner === 'function') renderPinnedDrillSummaryBanner();
         const ungradedMetric = document.getElementById('res-ungraded');
         if (ungradedMetric) ungradedMetric.innerText = data.ungradedCount || 0;
         const exportItems = Array.isArray(data.review) ? data.review : [];
@@ -10638,6 +10729,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             window.__fullExamBaselineQuestions = null;
             window.__keepFailedDrillActive = false;
             window.__persistedFailedDrillIds = new Set();
+            window.__pinnedDrillAttemptCount = 0;
+            window.__lastPinnedDrillSummary = null;
+            if (typeof renderPinnedDrillSummaryBanner === 'function') renderPinnedDrillSummaryBanner();
             unsureQuestionIds = new Set();
             currentSimIndex = 0;
             simulationFinishing = false;
@@ -11230,6 +11324,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         window.__fullExamBaselineQuestions = null;
         window.__keepFailedDrillActive = false;
         window.__persistedFailedDrillIds = new Set();
+        window.__pinnedDrillAttemptCount = 0;
+        window.__lastPinnedDrillSummary = null;
+        if (typeof renderPinnedDrillSummaryBanner === 'function') renderPinnedDrillSummaryBanner();
         unsureQuestionIds = new Set();
         updateSimLessonDropdown(document.getElementById('sim-module').value);
     };
@@ -11387,6 +11484,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         window.__fullExamBaselineQuestions = null;
         window.__keepFailedDrillActive = false;
         window.__persistedFailedDrillIds = new Set();
+        window.__pinnedDrillAttemptCount = 0;
+        window.__lastPinnedDrillSummary = null;
+        if (typeof renderPinnedDrillSummaryBanner === 'function') renderPinnedDrillSummaryBanner();
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
