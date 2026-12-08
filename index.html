@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V80 (Incluye las 151 preguntas ESBAS 2025 y controla las preguntas sin clave) -->
+    <!-- VERSIÓN: V81 (Nuevo banco independiente Lo más preguntable: 500 preguntas ESBAS 2026-1) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -4484,6 +4484,15 @@
                         </span>
                         <span class="bank-mode-check" aria-hidden="true">✓</span>
                     </button>
+                    <button class="bank-mode-card bank-mode-real bank-mode-most-ask" type="button" id="btn-bank-lo-mas-preguntable" aria-pressed="false" onclick="selectSimulationBank('lo-mas-preguntable', this)">
+                        <span class="bank-mode-symbol" aria-hidden="true">🎯</span>
+                        <span class="bank-mode-card-copy">
+                            <span class="bank-mode-title">Lo más preguntable</span>
+                            <span class="bank-mode-description">Banco ESBAS 2026-1 de 500 preguntas: 340 por lección, 60 de evaluaciones de módulo y 100 de evaluación final integral.</span>
+                            <span class="bank-mode-meta"><span class="bank-mode-count" id="bank-lo-mas-preguntable-count">500 preguntas</span></span>
+                        </span>
+                        <span class="bank-mode-check" aria-hidden="true">✓</span>
+                    </button>
                     <button class="bank-mode-card bank-mode-real" type="button" id="btn-bank-real-final-2026" aria-pressed="false" onclick="selectSimulationBank('real-final-2026', this)">
                         <span class="bank-mode-symbol" aria-hidden="true">▤</span>
                         <span class="bank-mode-card-copy">
@@ -5399,6 +5408,7 @@
     let cachedDateAIQuestionBank = null;
     let cachedNFPAQuestionBank = null;
     let cachedEsbas2025QuestionBank = null;
+    let cachedLoMasPreguntableQuestionBank = null;
     let esbas2025PendingQuestionCount = 0;
     let currentSimulationBankType = 'advanced-ai'; // ai (banco original de 400) | advanced-ai | basic-ai | intermediate-ai | dates-ai | nfpa-ai | real
     let currentSimulationContext = { module: 'all', lesson: 'all', bankType: 'advanced-ai' };
@@ -5430,6 +5440,9 @@
         }
         if (currentSimulationBankType === 'esbas-2025') {
             return Array.isArray(cachedEsbas2025QuestionBank) ? cachedEsbas2025QuestionBank : [];
+        }
+        if (currentSimulationBankType === 'lo-mas-preguntable') {
+            return Array.isArray(cachedLoMasPreguntableQuestionBank) ? cachedLoMasPreguntableQuestionBank : [];
         }
         if (Array.isArray(appData.questions) && appData.questions.length) return appData.questions;
         return Array.isArray(cachedPublicQuestionBank) ? cachedPublicQuestionBank : [];
@@ -5609,6 +5622,135 @@
 
     async function loadEsbas2025QuestionBank() {
         if (cachedEsbas2025QuestionBank) return cachedEsbas2025QuestionBank;
+
+    function normalizeLoMasPreguntableQuestionBank(rawBank) {
+        const moduleNames = {1: 'Módulo I', 2: 'Módulo II', 3: 'Módulo III'};
+        const answerKeys = ['a', 'b', 'c', 'd'];
+        if (!rawBank || Number(rawBank.metadata?.total_preguntas) !== 500 ||
+            !Array.isArray(rawBank.lecciones) || !Array.isArray(rawBank.modulos) ||
+            !rawBank.evaluacion_final || !Array.isArray(rawBank.evaluacion_final.preguntas)) {
+            throw new Error('El banco Lo más preguntable no tiene la estructura de 500 preguntas esperada.');
+        }
+
+        const questions = [];
+        const ids = new Set();
+        const normalizeEntry = (source, metadata, order) => {
+            const sourceId = String(source?.id || '').trim();
+            const statement = String(source?.pregunta || '').trim();
+            const options = source?.opciones;
+            const answerIndex = Number(source?.respuesta_correcta);
+            if (!sourceId || ids.has(sourceId)) {
+                throw new Error('El banco Lo más preguntable contiene identificadores vacíos o duplicados.');
+            }
+            if (!statement || !Array.isArray(options) || options.length !== 4 ||
+                !options.every(option => typeof option === 'string' && option.trim()) ||
+                !Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex > 3) {
+                throw new Error('El banco Lo más preguntable contiene una pregunta incompleta o una clave inválida (' + sourceId + ').');
+            }
+            ids.add(sourceId);
+            const reference = String(source.referencia || '').trim();
+            const explanation = String(source.explicacion || '').trim();
+            return {
+                id: 'lo-mas-preguntable-' + sourceId,
+                modulo: metadata.modulo,
+                tipo: metadata.tipo,
+                leccion_num: metadata.leccion_num,
+                leccion_nombre: metadata.leccion_nombre,
+                examen_modulo_num: metadata.examen_modulo_num ?? null,
+                pregunta_num: order,
+                pregunta_global: metadata.tipo === 'examen_final_general' ? order : null,
+                pregunta: statement,
+                opciones: {
+                    a: options[0].trim(),
+                    b: options[1].trim(),
+                    c: options[2].trim(),
+                    d: options[3].trim()
+                },
+                respuesta: answerKeys[answerIndex],
+                sustento: explanation + (reference ? (explanation ? '\n' : '') + 'Referencia: ' + reference : ''),
+                _source: 'lo-mas-preguntable'
+            };
+        };
+
+        let lessonCount = 0;
+        rawBank.lecciones.forEach(lesson => {
+            const lessonNumber = Number(lesson?.leccion);
+            const moduleNumber = Number(lesson?.modulo);
+            const expectedModule = lessonNumber <= 9 ? 1 : (lessonNumber <= 21 ? 2 : 3);
+            if (!Number.isInteger(lessonNumber) || lessonNumber < 1 || lessonNumber > 34 ||
+                moduleNumber !== expectedModule || !Array.isArray(lesson.preguntas)) {
+                throw new Error('El banco Lo más preguntable contiene una lección o módulo no válido.');
+            }
+            lesson.preguntas.forEach((question, index) => {
+                questions.push(normalizeEntry(question, {
+                    modulo: moduleNames[moduleNumber],
+                    tipo: 'leccion',
+                    leccion_num: lessonNumber,
+                    leccion_nombre: String(lesson.titulo || 'Lección ' + lessonNumber),
+                    examen_modulo_num: null
+                }, index + 1));
+                lessonCount++;
+            });
+        });
+
+        let moduleExamCount = 0;
+        rawBank.modulos.forEach(moduleExam => {
+            const moduleNumber = Number(moduleExam?.modulo);
+            if (!moduleNames[moduleNumber] || !Array.isArray(moduleExam.preguntas)) {
+                throw new Error('El banco Lo más preguntable contiene una evaluación de módulo no válida.');
+            }
+            moduleExam.preguntas.forEach((question, index) => {
+                questions.push(normalizeEntry(question, {
+                    modulo: moduleNames[moduleNumber],
+                    tipo: 'examen_final_modulo',
+                    leccion_num: 0,
+                    leccion_nombre: String(moduleExam.titulo || 'Evaluación ' + moduleNames[moduleNumber]),
+                    examen_modulo_num: moduleNumber
+                }, index + 1));
+                moduleExamCount++;
+            });
+        });
+
+        let finalCount = 0;
+        rawBank.evaluacion_final.preguntas.forEach((question, index) => {
+            const moduleNumber = Number(question?.modulo);
+            const lessonNumber = Number(question?.leccion);
+            if (!moduleNames[moduleNumber] || !Number.isInteger(lessonNumber) ||
+                lessonNumber < 1 || lessonNumber > 34) {
+                throw new Error('La evaluación final integral contiene una referencia de módulo o lección no válida.');
+            }
+            questions.push(normalizeEntry(question, {
+                modulo: moduleNames[moduleNumber],
+                tipo: 'examen_final_general',
+                leccion_num: lessonNumber,
+                leccion_nombre: String(rawBank.evaluacion_final.titulo || 'Evaluación Final Integral CFBB'),
+                examen_modulo_num: null
+            }, index + 1));
+            finalCount++;
+        });
+
+        if (lessonCount !== 340 || moduleExamCount !== 60 || finalCount !== 100 ||
+            questions.length !== 500 || ids.size !== 500) {
+            throw new Error('La distribución del banco Lo más preguntable no coincide con 340 + 60 + 100 preguntas.');
+        }
+        return questions;
+    }
+
+    async function loadLoMasPreguntableQuestionBank() {
+        if (cachedLoMasPreguntableQuestionBank) return cachedLoMasPreguntableQuestionBank;
+        const response = await fetch('./data/ESBAS-2026-Lo-mas-preguntable-500.json', {
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) {
+            throw new Error('No se pudo cargar el banco Lo más preguntable (' + response.status + ').');
+        }
+        const rawBank = await response.json();
+        cachedLoMasPreguntableQuestionBank = normalizeLoMasPreguntableQuestionBank(rawBank);
+        const countLabel = document.getElementById('bank-lo-mas-preguntable-count');
+        if (countLabel) countLabel.textContent = cachedLoMasPreguntableQuestionBank.length + ' preguntas';
+        return cachedLoMasPreguntableQuestionBank;
+    }
         const response = await fetch('./data/ESBAS-2025-Modulo-I.json', {
             cache: 'no-store',
             headers: { 'Accept': 'application/json' }
@@ -6517,7 +6659,7 @@
     }
 
     window.selectSimulationBank = async function(type, button) {
-        const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026', 'esbas-2025'];
+        const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026', 'esbas-2025', 'lo-mas-preguntable'];
         const nextType = allowedTypes.includes(type) ? type : 'advanced-ai';
         if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
             const unlocked = await unlockProtectedExamWithDialog();
@@ -6528,6 +6670,7 @@
             document.getElementById('btn-bank-advanced-ai'),
             document.getElementById('btn-bank-real'),
             document.getElementById('btn-bank-esbas-2025'),
+            document.getElementById('btn-bank-lo-mas-preguntable'),
             document.getElementById('btn-bank-real-final-2026'),
             document.getElementById('btn-bank-basic-ai'),
             document.getElementById('btn-bank-intermediate-ai'),
@@ -6547,6 +6690,8 @@
             setAppLoading(true, 'Cargando preguntas reales', 'Preparando las preguntas recopiladas de tus evaluaciones…', '📚');
         } else if (nextType === 'esbas-2025' && !cachedEsbas2025QuestionBank) {
             setAppLoading(true, 'Cargando ESBAS 2025', 'Preparando las preguntas del Módulo I, lecciones 1 a 9…', '📘');
+        } else if (nextType === 'lo-mas-preguntable' && !cachedLoMasPreguntableQuestionBank) {
+            setAppLoading(true, 'Cargando Lo más preguntable', 'Validando y organizando las 500 preguntas ESBAS 2026-1…', '🎯');
         } else if (nextType === 'basic-ai' && !cachedBasicAIQuestionBank) {
             setAppLoading(true, 'Cargando preguntas nivel básico con IA', 'Preparando las 500 preguntas básicas y los exámenes finales…', '✧');
         } else if (nextType === 'intermediate-ai' && !cachedIntermediateAIQuestionBank) {
@@ -6565,6 +6710,8 @@
                 await loadRealQuestionBank();
             } else if (nextType === 'esbas-2025') {
                 await loadEsbas2025QuestionBank();
+            } else if (nextType === 'lo-mas-preguntable') {
+                await loadLoMasPreguntableQuestionBank();
             } else if (nextType === 'real-final-2026') {
                 if (!cachedRealFinal2026QuestionBank) {
                     throw new Error('Debes iniciar sesión para abrir Preguntados.');
@@ -6588,6 +6735,7 @@
                 'advanced-ai': 'btn-bank-advanced-ai',
                 'real': 'btn-bank-real',
                 'esbas-2025': 'btn-bank-esbas-2025',
+                'lo-mas-preguntable': 'btn-bank-lo-mas-preguntable',
                 'real-final-2026': 'btn-bank-real-final-2026',
                 'basic-ai': 'btn-bank-basic-ai',
                 'intermediate-ai': 'btn-bank-intermediate-ai',
@@ -6607,6 +6755,8 @@
             if (esbas2025Count && cachedEsbas2025QuestionBank) esbas2025Count.textContent = cachedEsbas2025QuestionBank.length + ' preguntas disponibles';
             const esbas2025Pending = document.getElementById('bank-esbas-2025-pending');
             if (esbas2025Pending && cachedEsbas2025QuestionBank) esbas2025Pending.textContent = esbas2025PendingQuestionCount + ' por revisar';
+            const loMasPreguntableCount = document.getElementById('bank-lo-mas-preguntable-count');
+            if (loMasPreguntableCount && cachedLoMasPreguntableQuestionBank) loMasPreguntableCount.textContent = cachedLoMasPreguntableQuestionBank.length + ' preguntas';
             const realFinal2026Count = document.getElementById('bank-real-final-2026-count');
             if (realFinal2026Count && cachedRealFinal2026QuestionBank) realFinal2026Count.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas';
             const advancedCount = document.getElementById('bank-advanced-ai-count');
@@ -7830,7 +7980,7 @@
         moduleSelect.disabled = false;
         const moduleLabel = document.getElementById('sim-module-label');
         if (moduleLabel) moduleLabel.textContent = 'Módulo a Evaluar';
-        const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai'].includes(currentSimulationBankType);
+        const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'lo-mas-preguntable'].includes(currentSimulationBankType);
         const availableModules = Object.keys(moduleLessonsMap).filter(moduleName =>
             bank.some(question => question.modulo === moduleName)
         );
@@ -7866,7 +8016,7 @@
         }
         const lessonLabel = document.getElementById('sim-lesson-label');
         if (lessonLabel) lessonLabel.textContent = 'Lección Específica';
-        const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai'].includes(currentSimulationBankType);
+        const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'lo-mas-preguntable'].includes(currentSimulationBankType);
 
         if (isStructuredAI && moduleName === 'all') {
             const practiceCount = bank.filter(question => question.tipo === 'leccion').length;
@@ -7935,7 +8085,7 @@
     }
 
     function getLocalSimulationQuestions(moduleFilter, lessonFilter) {
-        const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai'].includes(currentSimulationBankType);
+        const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'lo-mas-preguntable'].includes(currentSimulationBankType);
         const selectedModuleFinal = /^final-(I|II|III)$/.exec(String(lessonFilter || ''));
         const selectedModuleFinalName = selectedModuleFinal ? 'Módulo ' + selectedModuleFinal[1] : null;
         const selected = getActiveSimulationQuestionBank().filter(question => {
@@ -9724,6 +9874,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     await loadRealQuestionBank();
                 } else if (currentSimulationBankType === 'esbas-2025') {
                     await loadEsbas2025QuestionBank();
+                } else if (currentSimulationBankType === 'lo-mas-preguntable') {
+                    await loadLoMasPreguntableQuestionBank();
                 } else if (currentSimulationBankType === 'real-final-2026') {
                     await loadRealFinal2026QuestionBank();
                 } else if (currentSimulationBankType === 'basic-ai') {
@@ -9797,6 +9949,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     : ' Esta práctica combinada no tiene un límite de tiempo asignado.';
                 if (currentSimulationBankType === 'esbas-2025') {
                     modeNote.textContent = 'ESBAS 2025: se utilizaron ' + cachedEsbas2025QuestionBank.length + ' preguntas del Módulo I, lecciones 1 a 9. Se incluyen las preguntas con observaciones; la pregunta sin clave confirmada no suma ni resta puntos. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
+                } else if (currentSimulationBankType === 'lo-mas-preguntable') {
+                    modeNote.textContent = 'Lo más preguntable: se utilizaron las ' + cachedLoMasPreguntableQuestionBank.length + ' preguntas del banco ESBAS 2026-1. Incluye práctica por lección, evaluaciones de módulo y evaluación final integral. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'advanced-ai') {
                     modeNote.textContent = 'Preguntas nivel avanzado con IA: se utilizaron únicamente preguntas de tu banco avanzado. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'real') {
@@ -9856,6 +10010,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         if (currentSimulationBankType === 'esbas-2025') {
             const esbasBank = Array.isArray(cachedEsbas2025QuestionBank) ? cachedEsbas2025QuestionBank : [];
             const source = esbasBank.find(question =>
+                String(question.id) === String(simQuestion.id) && hasAnswerKey(question)
+            ) || simQuestion;
+            return applyAttemptOrder(source);
+        }
+        if (currentSimulationBankType === 'lo-mas-preguntable') {
+            const topQuestions = Array.isArray(cachedLoMasPreguntableQuestionBank) ? cachedLoMasPreguntableQuestionBank : [];
+            const source = topQuestions.find(question =>
                 String(question.id) === String(simQuestion.id) && hasAnswerKey(question)
             ) || simQuestion;
             return applyAttemptOrder(source);
@@ -10468,6 +10629,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 : ' Esta práctica combinada no tiene límite de tiempo.';
             if (currentSimulationBankType === 'esbas-2025') {
                 modeNote.textContent = 'Repetición de ESBAS 2025: se mantuvo el mismo conjunto de preguntas del Módulo I.' + timeText;
+            } else if (currentSimulationBankType === 'lo-mas-preguntable') {
+                modeNote.textContent = 'Repetición de Lo más preguntable: se mantuvo el mismo conjunto de preguntas ESBAS 2026-1.' + timeText;
             } else {
                 modeNote.textContent = currentSimulationBankType === 'real'
                     ? 'Repetición de preguntas reales: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
