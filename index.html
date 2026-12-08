@@ -4357,6 +4357,51 @@
         outline: 2px solid #d93025;
         border-color: #d93025;
     }
+    /* === Avance automático con animación profesional al acertar === */
+    @keyframes simSlideOutLeft {
+        0% { opacity: 1; transform: translateX(0) scale(1); }
+        100% { opacity: 0; transform: translateX(-28px) scale(0.985); }
+    }
+    @keyframes simSlideInRight {
+        0% { opacity: 0; transform: translateX(28px) scale(0.988); }
+        100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .sim-card.sim-slide-out-left {
+        animation: simSlideOutLeft 0.24s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+        pointer-events: none;
+    }
+    .sim-card.sim-slide-in-right {
+        animation: simSlideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .sim-card.sim-slide-out-left,
+        .sim-card.sim-slide-in-right {
+            animation: none !important;
+        }
+    }
+    .btn.btn-sim-autoadvance {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1.5px solid #059669 !important;
+        background: #ecfdf5 !important;
+        color: #065f46 !important;
+        font-weight: 700;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn.btn-sim-autoadvance:hover,
+    .btn.btn-sim-autoadvance:focus {
+        background: #d1fae5 !important;
+        color: #064e3b !important;
+    }
+    .btn.btn-sim-autoadvance.is-active,
+    .btn.btn-sim-autoadvance.is-active:hover,
+    .btn.btn-sim-autoadvance.is-active:focus {
+        background: #059669 !important;
+        color: #ffffff !important;
+        border-color: #047857 !important;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
 </style>
 </head>
 <body>
@@ -4721,6 +4766,7 @@
                     <strong id="sim-time-remaining">15:00</strong>
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <button class="btn btn-sim-autoadvance is-active" id="btn-sim-autoadvance" type="button" aria-pressed="true" onclick="window.toggleSimulationAutoAdvance()" title="Avanza automáticamente a la siguiente pregunta con animación cuando eliges la respuesta correcta">⚡ Auto-avance: ON</button>
                     <button class="btn btn-sim-blind" id="btn-sim-blind-mode" type="button" aria-pressed="false" onclick="window.toggleSimulationBlindMode()" title="Oculta si tu respuesta es correcta o incorrecta hasta terminar el examen">👁️ Ocultar respuestas</button>
                     <button class="btn" id="btn-sim-finish-early" type="button" style="background:var(--success); color:#ffffff;" onclick="finishSimulation()" aria-label="Terminar el examen ahora y calificar las preguntas respondidas">Terminar examen ✔</button>
                     <button class="btn btn-outline sim-cancel-button" onclick="cancelSimulation()">Cancelar examen</button>
@@ -5490,6 +5536,7 @@
     }
 
     window.toggleSimulationBlindMode = function() {
+        cancelPendingSimulationAutoAdvance();
         simulationHideFeedbackMode = !simulationHideFeedbackMode;
         try { window.localStorage.setItem(SIM_BLIND_MODE_KEY, simulationHideFeedbackMode ? '1' : '0'); } catch (_) {}
         updateSimulationBlindModeButton();
@@ -5510,6 +5557,80 @@
             );
         }
     };
+    const SIM_AUTO_ADVANCE_KEY = 'esbas_sim_auto_advance';
+    let simulationAutoAdvanceMode = (() => {
+        try { return window.localStorage.getItem(SIM_AUTO_ADVANCE_KEY) !== '0'; } catch (_) { return true; }
+    })();
+    let simulationAutoAdvanceDelayTimer = null;
+    let simulationAutoAdvanceSwapTimer = null;
+
+    function cancelPendingSimulationAutoAdvance() {
+        if (simulationAutoAdvanceDelayTimer) {
+            clearTimeout(simulationAutoAdvanceDelayTimer);
+            simulationAutoAdvanceDelayTimer = null;
+        }
+        if (simulationAutoAdvanceSwapTimer) {
+            clearTimeout(simulationAutoAdvanceSwapTimer);
+            simulationAutoAdvanceSwapTimer = null;
+        }
+        document.querySelectorAll('.sim-card.sim-slide-out-left').forEach(el => {
+            el.classList.remove('sim-slide-out-left');
+        });
+    }
+
+    function updateSimulationAutoAdvanceButton() {
+        const btn = document.getElementById('btn-sim-autoadvance');
+        if (!btn) return;
+        btn.classList.toggle('is-active', simulationAutoAdvanceMode);
+        btn.setAttribute('aria-pressed', String(simulationAutoAdvanceMode));
+        btn.textContent = simulationAutoAdvanceMode ? '⚡ Auto-avance: ON' : '⏸️ Auto-avance: OFF';
+    }
+
+    window.toggleSimulationAutoAdvance = function() {
+        simulationAutoAdvanceMode = !simulationAutoAdvanceMode;
+        try { window.localStorage.setItem(SIM_AUTO_ADVANCE_KEY, simulationAutoAdvanceMode ? '1' : '0'); } catch (_) {}
+        if (!simulationAutoAdvanceMode) cancelPendingSimulationAutoAdvance();
+        updateSimulationAutoAdvanceButton();
+        if (typeof window.showToast === 'function') {
+            window.showToast(
+                simulationAutoAdvanceMode
+                    ? 'Auto-avance activado: al acertar pasarás automáticamente a la siguiente pregunta.'
+                    : 'Auto-avance pausado: avanzarás manualmente con Siguiente.',
+                'info'
+            );
+        }
+    };
+
+    function scheduleCorrectAnswerAutoAdvance(expectedIndex) {
+        cancelPendingSimulationAutoAdvance();
+        if (!simulationAutoAdvanceMode || simulationHideFeedbackMode || simulationFinishing) return;
+        if (!Array.isArray(currentSimulationQuestions) || expectedIndex < 0 || expectedIndex >= currentSimulationQuestions.length - 1) return;
+
+        simulationAutoAdvanceDelayTimer = setTimeout(() => {
+            simulationAutoAdvanceDelayTimer = null;
+            if (!simulationAutoAdvanceMode || simulationHideFeedbackMode || simulationFinishing || currentSimIndex !== expectedIndex) return;
+            const currentCard = document.getElementById('sim-q-card-' + expectedIndex);
+            if (currentCard) currentCard.classList.add('sim-slide-out-left');
+
+            simulationAutoAdvanceSwapTimer = setTimeout(() => {
+                simulationAutoAdvanceSwapTimer = null;
+                if (currentCard) currentCard.classList.remove('sim-slide-out-left');
+                if (!simulationAutoAdvanceMode || simulationHideFeedbackMode || simulationFinishing || currentSimIndex !== expectedIndex) return;
+                const nextIndex = expectedIndex + 1;
+                if (nextIndex >= currentSimulationQuestions.length) return;
+                currentSimIndex = nextIndex;
+                window.showSimQuestion(currentSimIndex);
+                const nextCard = document.getElementById('sim-q-card-' + currentSimIndex);
+                if (nextCard) {
+                    nextCard.classList.remove('sim-slide-in-right');
+                    void nextCard.offsetWidth;
+                    nextCard.classList.add('sim-slide-in-right');
+                    setTimeout(() => nextCard.classList.remove('sim-slide-in-right'), 340);
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 220);
+        }, 420);
+    }
     let currentSimIndex = 0;
     let activeModuleFilter = 'all';
     let activeLessonFilter = 'all';
@@ -10065,6 +10186,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     }
 
     window.startSimulation = async function() {
+        cancelPendingSimulationAutoAdvance();
         if (!currentUser) {
             await initializePublicVisitor();
         }
@@ -10576,6 +10698,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const progress = document.getElementById('sim-progress');
         if (progress) progress.innerText = 'Pregunta ' + (index + 1) + ' de ' + currentSimulationQuestions.length;
         updateSimulationBlindModeButton();
+        updateSimulationAutoAdvanceButton();
         if (currentQuestion && userAnswers[currentQuestion.id]) {
             if (simulationHideFeedbackMode) {
                 renderBlindSelection(currentQuestion, userAnswers[currentQuestion.id]);
@@ -10601,6 +10724,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         }
     };
     window.navigateSim = function(direction) {
+        cancelPendingSimulationAutoAdvance();
         const nextIndex = currentSimIndex + direction;
         if(nextIndex >= 0 && nextIndex < currentSimulationQuestions.length) {
             currentSimIndex = nextIndex;
@@ -10619,13 +10743,20 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         userAnswers[question.id] = answerKey;
         if (simulationHideFeedbackMode) {
             renderBlindSelection(question, answerKey);
+            window.updateSimulationProgress();
         } else {
             renderImmediateFeedback(question, answerKey);
+            window.updateSimulationProgress();
+            const source = typeof getSimulationQuestionSource === 'function' ? getSimulationQuestionSource(question) : question;
+            const correctKey = String(source?.respuesta || question?.respuesta || '').trim().toLowerCase();
+            if (correctKey && answerKey === correctKey) {
+                scheduleCorrectAnswerAutoAdvance(currentSimIndex);
+            }
         }
-        window.updateSimulationProgress();
     };
 
     window.toggleQuestionUnsure = function(questionId, button) {
+        cancelPendingSimulationAutoAdvance();
         const key = String(questionId || '');
         if (!key) return;
         const isNowUnsure = !unsureQuestionIds.has(key);
@@ -10698,6 +10829,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     };
 
     window.cancelSimulation = async function() {
+        cancelPendingSimulationAutoAdvance();
         const total = currentSimulationQuestions.length;
         const answered = Object.keys(userAnswers).filter(id =>
             currentSimulationQuestions.some(question => String(question.id) === String(id))
@@ -10936,6 +11068,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     };
 
     window.finishSimulation = async function(options = {}) {
+        cancelPendingSimulationAutoAdvance();
         if (simulationFinishing) return;
         const timeExpired = options === true || options?.timeExpired === true || simulationTimeExpired;
         const total = currentSimulationQuestions.length;
