@@ -4282,6 +4282,81 @@
         border-color: #6d28d9 !important;
         box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
     }
+    /* === Selector de tiempo de evaluación === */
+    .sim-time-picker {
+        margin: 14px 0 18px;
+        padding: 13px 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #f8fafc;
+    }
+    .sim-time-picker-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .sim-time-picker-title {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+    .sim-time-picker-current {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #b91c1c;
+        background: #fee2e2;
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+    .sim-time-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .sim-time-pill {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .sim-time-pill:hover {
+        border-color: #94a3b8;
+        background: #f1f5f9;
+    }
+    .sim-time-pill.is-active {
+        background: #d93025;
+        border-color: #b91c1c;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(217, 48, 37, 0.22);
+    }
+    .sim-time-custom-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .sim-time-custom-input {
+        width: 112px;
+        padding: 6px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #0f172a;
+        background: #ffffff;
+    }
+    .sim-time-custom-input:focus {
+        outline: 2px solid #d93025;
+        border-color: #d93025;
+    }
 </style>
 </head>
 <body>
@@ -4593,14 +4668,33 @@
                         </button>
                         <div class="custom-select-menu" id="sim-lesson-options" role="listbox" aria-labelledby="sim-lesson-label" hidden></div>
                     </div>
-                    <select id="sim-lesson" class="native-select-source" tabindex="-1" aria-hidden="true" disabled>
+                    <select id="sim-lesson" class="native-select-source" tabindex="-1" aria-hidden="true" disabled onchange="updateSimulationTimeSelectorHint()">
                         <option value="all">Todas las lecciones</option>
                     </select>
                 </div>
             </div>
+            <div class="sim-time-picker" id="sim-time-picker" role="group" aria-label="Tiempo límite de evaluación">
+                <div class="sim-time-picker-head">
+                    <span class="sim-time-picker-title">⏱️ Tiempo para esta evaluación</span>
+                    <span class="sim-time-picker-current" id="sim-time-active-badge">Sugerido</span>
+                </div>
+                <div class="sim-time-pills">
+                    <button type="button" class="sim-time-pill is-active" data-time-preset="auto" onclick="window.selectSimulationTimePreset('auto', this)">
+                        Sugerido <span id="sim-time-suggested-label"></span>
+                    </button>
+                    <button type="button" class="sim-time-pill" data-time-preset="15" onclick="window.selectSimulationTimePreset('15', this)">15 min</button>
+                    <button type="button" class="sim-time-pill" data-time-preset="30" onclick="window.selectSimulationTimePreset('30', this)">30 min</button>
+                    <button type="button" class="sim-time-pill" data-time-preset="60" onclick="window.selectSimulationTimePreset('60', this)">60 min</button>
+                    <button type="button" class="sim-time-pill" data-time-preset="120" onclick="window.selectSimulationTimePreset('120', this)">120 min (2 h)</button>
+                    <button type="button" class="sim-time-pill" data-time-preset="none" onclick="window.selectSimulationTimePreset('none', this)">Sin límite</button>
+                    <label class="sim-time-custom-wrap">
+                        <input type="number" id="sim-time-custom-minutes" class="sim-time-custom-input" min="1" max="300" step="1" placeholder="Otro (min)" aria-label="Tiempo personalizado en minutos" oninput="window.onCustomSimulationTimeInput(this.value)">
+                    </label>
+                </div>
+            </div>
             <button class="btn" id="btn-start-sim" onclick="startSimulation()"><span>Comenzar simulacro</span><span class="start-arrow" aria-hidden="true">→</span></button>
-            <div class="sim-secure-note"><span class="secure-note-icon" aria-hidden="true">⏱️</span><span><strong>Tiempo por evaluación.</strong> 15 minutos por lección y 30 minutos para el examen final de cada módulo.</span></div>
-            <div class="sim-time-guide">Elige un módulo y una lección concreta para un examen de 15 minutos, o selecciona «Examen final del módulo» para disponer de 30 minutos.</div>
+            <div class="sim-secure-note"><span class="secure-note-icon" aria-hidden="true">⏱️</span><span><strong>Tiempo por evaluación.</strong> Sugerido: 15 minutos por lección, 30 minutos por examen final de módulo y 120 minutos (2 horas) para el examen final general de 100 preguntas.</span></div>
+            <div class="sim-time-guide">Puedes usar el tiempo sugerido automáticamente o elegir la duración que prefieras arriba antes de iniciar.</div>
         </div>
         <div id="sim-active" style="display: none;">
             <section class="sim-session-heading" aria-live="polite" aria-atomic="true" aria-label="Lección que se está evaluando">
@@ -8103,7 +8197,15 @@
                 : moduleName + ' (' + bank.filter(question => question.modulo === moduleName).length + ' preguntas)';
             moduleSelect.innerHTML += '<option value="' + moduleName + '">' + label + '</option>';
         });
-        moduleSelect.value = availableModules.includes(preferredModule) ? preferredModule : 'all';
+        const generalFinalCount = isStructuredAI
+            ? bank.filter(question => question.tipo === 'examen_final_general').length
+            : 0;
+        if (generalFinalCount > 0) {
+            moduleSelect.innerHTML += '<option value="final-general">Examen final general ESBAS (' +
+                generalFinalCount + ' preguntas · 120 min)</option>';
+        }
+        const allowedModules = generalFinalCount > 0 ? [...availableModules, 'final-general'] : availableModules;
+        moduleSelect.value = allowedModules.includes(preferredModule) ? preferredModule : 'all';
         window.refreshCustomSelect('sim-module');
         window.updateSimLessonDropdown(moduleSelect.value);
     };
@@ -8118,11 +8220,23 @@
             lessonSelect.value = 'final-general';
             lessonSelect.disabled = false;
             window.refreshCustomSelect('sim-lesson');
+            if (typeof window.updateSimulationTimeSelectorHint === 'function') window.updateSimulationTimeSelectorHint();
             return;
         }
         const lessonLabel = document.getElementById('sim-lesson-label');
         if (lessonLabel) lessonLabel.textContent = 'Lección Específica';
         const isStructuredAI = ['advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'lo-mas-preguntable'].includes(currentSimulationBankType);
+        if (isStructuredAI && moduleName === 'final-general') {
+            const generalFinalCount = bank.filter(question => question.tipo === 'examen_final_general').length;
+            if (lessonLabel) lessonLabel.textContent = 'Evaluación Final Integral';
+            lessonSelect.innerHTML = '<option value="final-general">Examen final general ESBAS (' +
+                generalFinalCount + ' preguntas · 120 min)</option>';
+            lessonSelect.value = 'final-general';
+            lessonSelect.disabled = false;
+            window.refreshCustomSelect('sim-lesson');
+            if (typeof window.updateSimulationTimeSelectorHint === 'function') window.updateSimulationTimeSelectorHint();
+            return;
+        }
 
         if (isStructuredAI && moduleName === 'all') {
             const practiceCount = bank.filter(question => question.tipo === 'leccion').length;
@@ -8140,10 +8254,11 @@
             const generalFinalCount = bank.filter(question => question.tipo === 'examen_final_general').length;
             if (generalFinalCount) {
                 lessonSelect.innerHTML += '<option value="final-general">Examen final general ESBAS (' +
-                    generalFinalCount + ' preguntas · sin límite de tiempo)</option>';
+                    generalFinalCount + ' preguntas · 120 min)</option>';
             }
             lessonSelect.disabled = false;
             window.refreshCustomSelect('sim-lesson');
+            if (typeof window.updateSimulationTimeSelectorHint === 'function') window.updateSimulationTimeSelectorHint();
             return;
         }
 
@@ -8151,6 +8266,7 @@
         if (moduleName === 'all' || !bank.some(question => question.modulo === moduleName)) {
             lessonSelect.disabled = true;
             window.refreshCustomSelect('sim-lesson');
+            if (typeof window.updateSimulationTimeSelectorHint === 'function') window.updateSimulationTimeSelectorHint();
             return;
         }
         lessonSelect.disabled = false;
@@ -8179,6 +8295,7 @@
                 moduleName + ' (' + finalCount + ' preguntas · 30 min)</option>';
         }
         window.refreshCustomSelect('sim-lesson');
+        if (typeof window.updateSimulationTimeSelectorHint === 'function') window.updateSimulationTimeSelectorHint();
     };
 
     function shuffleQuestionList(items) {
@@ -10313,11 +10430,75 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         });
     };
 
-    function getSimulationTimeLimitMinutes(lessonFilter) {
-        if (lessonFilter === 'final' || /^final-(I|II|III)$/.test(String(lessonFilter))) return 30;
-        if (/^\d+$/.test(String(lessonFilter))) return 15;
+    window.__selectedSimTimeMode = 'auto';
+
+    function getSuggestedSimulationTimeMinutes(lessonFilter) {
+        const key = String(lessonFilter || '');
+        if (key === 'final' || /^final-(I|II|III)$/.test(key)) return 30;
+        if (/^\d+$/.test(key)) return 15;
+        if (key === 'final-general') {
+            if (currentSimulationBankType === 'real-final-2026') return null;
+            return 120;
+        }
         return null;
     }
+
+    function getSimulationTimeLimitMinutes(lessonFilter) {
+        const mode = String(window.__selectedSimTimeMode || 'auto');
+        if (mode === 'none') return null;
+        if (mode === 'custom') {
+            const customInput = document.getElementById('sim-time-custom-minutes');
+            const parsed = Number(customInput?.value || 0);
+            if (Number.isInteger(parsed) && parsed > 0) return parsed;
+            return getSuggestedSimulationTimeMinutes(lessonFilter);
+        }
+        if (/^\d+$/.test(mode)) {
+            const presetMinutes = Number(mode);
+            if (presetMinutes > 0) return presetMinutes;
+        }
+        return getSuggestedSimulationTimeMinutes(lessonFilter);
+    }
+
+    window.updateSimulationTimeSelectorHint = function() {
+        const lessonSelect = document.getElementById('sim-lesson');
+        const suggested = getSuggestedSimulationTimeMinutes(lessonSelect?.value || '');
+        const suggestedLabel = document.getElementById('sim-time-suggested-label');
+        if (suggestedLabel) {
+            suggestedLabel.textContent = suggested ? '(' + suggested + ' min)' : '(Sin límite)';
+        }
+        const activeMinutes = getSimulationTimeLimitMinutes(lessonSelect?.value || '');
+        const badge = document.getElementById('sim-time-active-badge');
+        if (badge) {
+            badge.textContent = activeMinutes
+                ? (window.__selectedSimTimeMode === 'auto' ? 'Sugerido: ' + activeMinutes + ' min' : 'Elegido: ' + activeMinutes + ' min')
+                : (window.__selectedSimTimeMode === 'auto' ? 'Sugerido: Sin límite' : 'Elegido: Sin límite');
+        }
+    };
+
+    window.selectSimulationTimePreset = function(preset, button) {
+        window.__selectedSimTimeMode = String(preset || 'auto');
+        const customInput = document.getElementById('sim-time-custom-minutes');
+        if (customInput && window.__selectedSimTimeMode !== 'custom') customInput.value = '';
+        document.querySelectorAll('#sim-time-picker .sim-time-pill').forEach(pill => {
+            pill.classList.toggle('is-active', pill === button || pill.dataset.timePreset === window.__selectedSimTimeMode);
+        });
+        window.updateSimulationTimeSelectorHint();
+    };
+
+    window.onCustomSimulationTimeInput = function(rawValue) {
+        const parsed = parseInt(String(rawValue || ''), 10);
+        if (Number.isInteger(parsed) && parsed > 0) {
+            window.__selectedSimTimeMode = 'custom';
+            document.querySelectorAll('#sim-time-picker .sim-time-pill').forEach(pill => {
+                pill.classList.remove('is-active');
+            });
+        } else {
+            window.__selectedSimTimeMode = 'auto';
+            const autoBtn = document.querySelector('#sim-time-picker .sim-time-pill[data-time-preset="auto"]');
+            if (autoBtn) autoBtn.classList.add('is-active');
+        }
+        window.updateSimulationTimeSelectorHint();
+    };
 
     function formatSimulationTime(totalSeconds) {
         const minutes = Math.floor(totalSeconds / 60);
