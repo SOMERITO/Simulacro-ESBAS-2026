@@ -9574,13 +9574,54 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 isUnsure: Boolean(item.isUnsure || unsureQuestionIds.has(id || String(simulationQuestion.id || '')))
             });
         });
+        let preservedBaselineLabel = '';
+        if (currentSimulationContext?.studyMode === 'missed-only' &&
+            window.__fullExamBaselineResult &&
+            Array.isArray(window.__fullExamBaselineResult.review)) {
+            const updatedById = new Map(data.review.map(item => [String(item.id || ''), item]));
+            const mergedReview = window.__fullExamBaselineResult.review.map(baseItem => {
+                const key = String(baseItem.id || '');
+                const retried = updatedById.get(key);
+                if (!retried) return baseItem;
+                return {
+                    ...baseItem,
+                    ...retried,
+                    lessonLabel: retried.lessonLabel || baseItem.lessonLabel,
+                    studyTopic: retried.studyTopic || baseItem.studyTopic,
+                    studyLessonLabel: retried.studyLessonLabel || baseItem.studyLessonLabel
+                };
+            });
+            let mergedCorrect = 0;
+            let mergedError = 0;
+            let mergedBlank = 0;
+            mergedReview.forEach(item => {
+                const st = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
+                    ? item.statusClass
+                    : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
+                if (st === 'is-correct') mergedCorrect++;
+                else if (st === 'is-incorrect') mergedError++;
+                else mergedBlank++;
+            });
+            data.review = mergedReview;
+            data.correctCount = mergedCorrect;
+            data.errorCount = mergedError;
+            data.blankCount = mergedBlank;
+            data.precision = mergedReview.length ? Math.round((mergedCorrect / mergedReview.length) * 100) : 0;
+            preservedBaselineLabel = window.__fullExamBaselineResult.exportLessonLabel || '';
+            if (Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length) {
+                currentSimulationQuestions = window.__fullExamBaselineQuestions.slice();
+            }
+            window.__fullExamBaselineResult = null;
+            window.__fullExamBaselineQuestions = null;
+            currentSimulationContext = { ...currentSimulationContext, studyMode: 'full' };
+        }
         const lessonLabels = Array.from(new Set(data.review.map(item => item.lessonLabel).filter(Boolean)));
         data.hasMultipleLessons = lessonLabels.length > 1;
-        data.exportLessonLabel = currentSimulationContext?.studyMode === 'missed-only'
+        data.exportLessonLabel = preservedBaselineLabel || (currentSimulationContext?.studyMode === 'missed-only'
             ? 'Repaso de preguntas falladas'
             : (lessonLabels.length === 1
                 ? lessonLabels[0]
-                : (lessonLabels.length > 1 ? 'Varias lecciones · ' + (currentSimulationContext.module === 'all' ? 'ESBAS 2026' : currentSimulationContext.module) : 'Lección no identificada'));
+                : (lessonLabels.length > 1 ? 'Varias lecciones · ' + (currentSimulationContext.module === 'all' ? 'ESBAS 2026' : currentSimulationContext.module) : 'Lección no identificada')));
 
         const resultsHeading = document.getElementById('sim-results-title');
         if (resultsHeading) {
@@ -9735,6 +9776,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             }
 
             userAnswers = {};
+            window.__fullExamBaselineResult = null;
+            window.__fullExamBaselineQuestions = null;
             unsureQuestionIds = new Set();
             currentSimIndex = 0;
             simulationFinishing = false;
@@ -10238,6 +10281,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         currentSimulationMode = 'firebase';
         currentSimulationQuestions = [];
         userAnswers = {};
+        window.__fullExamBaselineResult = null;
+        window.__fullExamBaselineQuestions = null;
         unsureQuestionIds = new Set();
         updateSimLessonDropdown(document.getElementById('sim-module').value);
     };
@@ -10300,11 +10345,21 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
 
         // Solo se repiten las respuestas incorrectas. Las preguntas en blanco
         // permanecen en el plan de repaso, pero no entran en este intento.
+        if (!window.__fullExamBaselineResult || currentSimulationContext?.studyMode !== 'missed-only') {
+            window.__fullExamBaselineResult = {
+                ...resultData,
+                review: resultData.review.map(item => ({ ...item }))
+            };
+            window.__fullExamBaselineQuestions = currentSimulationQuestions.slice();
+        }
+        const sourceQuestionsPool = Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length
+            ? window.__fullExamBaselineQuestions
+            : currentSimulationQuestions;
         const failedIds = new Set(resultData.review
             .filter(item => getSimulationReviewStatus(item) === 'is-incorrect')
             .map(item => String(item.id || ''))
             .filter(Boolean));
-        const failedQuestions = currentSimulationQuestions.filter(question =>
+        const failedQuestions = sourceQuestionsPool.filter(question =>
             failedIds.has(String(question.id))
         );
 
@@ -10379,7 +10434,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         }
 
         // Se mezclan tanto el orden de las preguntas como sus alternativas en todos los bancos.
-        currentSimulationQuestions = shuffleQuestionList(currentSimulationQuestions).map(shuffleSimulationQuestionAlternatives);
+        const fullRepeatPool = Array.isArray(window.__fullExamBaselineQuestions) && window.__fullExamBaselineQuestions.length
+            ? window.__fullExamBaselineQuestions
+            : currentSimulationQuestions;
+        currentSimulationQuestions = shuffleQuestionList(fullRepeatPool).map(shuffleSimulationQuestionAlternatives);
+        currentSimulationContext = { ...currentSimulationContext, studyMode: 'full' };
+        window.__fullExamBaselineResult = null;
+        window.__fullExamBaselineQuestions = null;
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
