@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- VERSIÓN: V79 (Claves revisadas del banco ESBAS 2025: Módulo I, lecciones 1 a 9) -->
+    <!-- VERSIÓN: V80 (Incluye las 151 preguntas ESBAS 2025 y controla las preguntas sin clave) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulacro ESBAS</title>
@@ -143,18 +143,19 @@
         .sim-card { display: none; animation: slideUpFade 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
         .sim-card.active { display: block; }
         .sim-nav-footer { display: flex; justify-content: space-between; margin-top: 1.5rem; }
-        .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
         .metric-card { background: white; border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 16px; text-align: center; box-shadow: var(--shadow-card); transition: var(--transition-smooth); animation: fadeInScale 0.5s ease-out backwards;}
         .metric-card:nth-child(1) { animation-delay: 0.05s; } .metric-card:nth-child(2) { animation-delay: 0.1s; }
         .metric-card:nth-child(3) { animation-delay: 0.15s; } .metric-card:nth-child(4) { animation-delay: 0.2s; }
         .metric-value { font-size: 2.2rem; font-weight: 600; margin-bottom: 0.2rem; }
         .metric-label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
-        .m-precision { color: #007aff; } .m-correct { color: var(--success); } .m-error { color: var(--error); } .m-blank { color: #ff9500; }
+        .m-precision { color: #007aff; } .m-correct { color: var(--success); } .m-error { color: var(--error); } .m-blank { color: #ff9500; } .m-ungraded { color: #64748b; }
         .detailed-review { display: flex; flex-direction: column; gap: 1rem; text-align: left;}
         .review-item { padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); background: white; transition: var(--transition-smooth);}
         .review-item.is-correct { border-left: 4px solid var(--success); }
         .review-item.is-incorrect { border-left: 4px solid var(--error); }
         .review-item.is-blank { border-left: 4px solid #ff9500; }
+        .review-item.is-ungraded { border-left: 4px solid #64748b; background: #f8fafc; }
         .r-question { font-size: 1.05rem; font-weight: 500; margin-bottom: 1rem; color: var(--text-dark); line-height: 1.4;}
         .r-ans { margin-bottom: 0.5rem; padding: 0.8rem; border-radius: 10px; font-size: 0.9rem; transition: var(--transition-smooth); }
         .r-ans.user-wrong { background: #fff2f2; color: #cc2222; }
@@ -4434,8 +4435,8 @@
                             <span class="bank-mode-title">ESBAS 2025</span>
                             <span class="bank-mode-description">Banco del CFBB-Ver-2025. Solo Módulo I, lecciones 1 a 9. Hay preguntas disponibles de las lecciones 4 a 9; las lecciones 1 a 3 aún no tienen preguntas cargadas.</span>
                             <span class="bank-mode-meta">
-                                <span class="bank-mode-count" id="bank-esbas-2025-count">147 preguntas disponibles</span>
-                                <span class="bank-mode-badge" id="bank-esbas-2025-pending">4 por revisar</span>
+                                <span class="bank-mode-count" id="bank-esbas-2025-count">151 preguntas disponibles</span>
+                                <span class="bank-mode-badge" id="bank-esbas-2025-pending">4 con observaciones</span>
                             </span>
                         </span>
                         <span class="bank-mode-check" aria-hidden="true">✓</span>
@@ -4572,6 +4573,7 @@
                     <div class="metric-card"><div class="metric-value m-correct" id="res-correct">0</div><div class="metric-label">Aciertos</div></div>
                     <div class="metric-card"><div class="metric-value m-error" id="res-error">0</div><div class="metric-label">Errores</div></div>
                     <div class="metric-card"><div class="metric-value m-blank" id="res-blank">0</div><div class="metric-label">Sin responder</div></div>
+                    <div class="metric-card"><div class="metric-value m-ungraded" id="res-ungraded">0</div><div class="metric-label">Sin calificar</div></div>
                 </div>
                 <section class="study-plan-panel" id="study-plan-panel" aria-live="polite" aria-labelledby="study-plan-title">
                     <div class="study-plan-header">
@@ -5433,8 +5435,10 @@
         }
         const questions = [];
         const ids = new Set();
+        const optionKeys = ['a', 'b', 'c', 'd'];
         let registeredCount = 0;
         let pendingCount = 0;
+        let ungradedCount = 0;
 
         rawBank.lecciones.forEach(lessonEntry => {
             const lessonNumber = Number(lessonEntry?.numero_leccion);
@@ -5444,14 +5448,8 @@
             }
             lessonEntry.preguntas.forEach(question => {
                 registeredCount++;
-                const answer = String(question?.respuesta_correcta || '').toLowerCase();
-                const hasOptions = ['a', 'b', 'c', 'd'].every(key =>
-                    typeof question?.opciones?.[key] === 'string' && question.opciones[key].trim().length > 0
-                );
-                if (!question || question.con_duda === true || !String(question.pregunta || '').trim() ||
-                    !hasOptions || !['a', 'b', 'c', 'd'].includes(answer)) {
-                    pendingCount++;
-                    return;
+                if (!question || !String(question.pregunta || '').trim()) {
+                    throw new Error('El banco ESBAS 2025 contiene una pregunta sin enunciado.');
                 }
 
                 const sourceId = String(question.id || '');
@@ -5460,6 +5458,26 @@
                     throw new Error('El banco ESBAS 2025 contiene identificadores vacíos o duplicados.');
                 }
                 ids.add(id);
+
+                const answer = String(question.respuesta_correcta || '').toLowerCase();
+                const hasAnswerKey = optionKeys.includes(answer);
+                const unavailableOptions = [];
+                const options = {};
+                optionKeys.forEach(key => {
+                    const rawOption = question.opciones && question.opciones[key];
+                    const optionText = typeof rawOption === 'string' ? rawOption.trim() : '';
+                    if (!optionText || optionText.startsWith('Alternativa no disponible en el material original')) {
+                        unavailableOptions.push(key);
+                        options[key] = optionText || 'Alternativa no disponible en el material original.';
+                    } else {
+                        options[key] = optionText;
+                    }
+                });
+
+                const needsReview = question.con_duda === true || !hasAnswerKey || unavailableOptions.length > 0;
+                if (needsReview) pendingCount++;
+                if (!hasAnswerKey) ungradedCount++;
+
                 questions.push({
                     id,
                     modulo: 'Módulo I',
@@ -5470,13 +5488,11 @@
                     pregunta_num: Number(question.id) || registeredCount,
                     pregunta_global: null,
                     pregunta: String(question.pregunta).trim(),
-                    opciones: {
-                        a: String(question.opciones.a).trim(),
-                        b: String(question.opciones.b).trim(),
-                        c: String(question.opciones.c).trim(),
-                        d: String(question.opciones.d).trim()
-                    },
-                    respuesta: answer,
+                    opciones: options,
+                    opciones_no_disponibles: unavailableOptions,
+                    respuesta: hasAnswerKey ? answer : '',
+                    sin_clave: !hasAnswerKey,
+                    con_observaciones: needsReview,
                     sustento: String(question.observacion || ''),
                     _source: 'esbas-2025'
                 });
@@ -5484,10 +5500,10 @@
         });
 
         const expected = Number(rawBank.total_preguntas || registeredCount);
-        if (registeredCount !== expected || !questions.length) {
+        if (registeredCount !== expected || questions.length !== expected || !questions.length) {
             throw new Error('La cantidad de preguntas ESBAS 2025 no coincide con el total registrado.');
         }
-        return { questions, pendingCount, registeredCount };
+        return { questions, pendingCount, registeredCount, ungradedCount };
     }
 
     async function loadEsbas2025QuestionBank() {
@@ -5505,7 +5521,7 @@
         const countLabel = document.getElementById('bank-esbas-2025-count');
         const pendingLabel = document.getElementById('bank-esbas-2025-pending');
         if (countLabel) countLabel.textContent = cachedEsbas2025QuestionBank.length + ' preguntas disponibles';
-        if (pendingLabel) pendingLabel.textContent = esbas2025PendingQuestionCount + ' por revisar';
+        if (pendingLabel) pendingLabel.textContent = esbas2025PendingQuestionCount + ' con observaciones';
         return cachedEsbas2025QuestionBank;
     }
 
@@ -7972,49 +7988,60 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         let correctCount = 0;
         let errorCount = 0;
         let blankCount = 0;
+        let ungradedCount = 0;
         const review = currentSimulationQuestions.map((question, index) => {
             const bankSource = sourceById.get(String(question.id)) || question;
             const source = question._optionsShuffledForAttempt
-                ? { ...bankSource, opciones: question.opciones, respuesta: question.respuesta }
+                ? { ...bankSource, opciones: question.opciones, respuesta: question.respuesta,
+                    opciones_no_disponibles: question.opciones_no_disponibles }
                 : bankSource;
             const options = source.opciones || question.opciones || {};
             const correctKey = String(source.respuesta || question.respuesta || '').toLowerCase();
+            const hasConfirmedKey = ['a', 'b', 'c', 'd'].includes(correctKey);
             const userKey = String(userAnswers[question.id] || '').toLowerCase();
-            const correctText = options[correctKey] || '';
+            const correctText = hasConfirmedKey ? (options[correctKey] || '') : 'Sin clave confirmada; no suma ni resta al puntaje.';
             const userText = options[userKey] || '';
             const isBlank = !userKey;
-            const isCorrect = !isBlank && userKey === correctKey;
+            const isUngraded = !hasConfirmedKey;
+            const isCorrect = hasConfirmedKey && !isBlank && userKey === correctKey;
 
-            if (isBlank) blankCount++;
+            if (isUngraded) ungradedCount++;
+            else if (isBlank) blankCount++;
             else if (isCorrect) correctCount++;
             else errorCount++;
+
+            const userAnswerText = isUngraded
+                ? (isBlank ? 'Sin responder' : 'Tu respuesta: ' + userKey.toUpperCase() + ') ' + userText) +
+                    ' · No calificada: falta una clave confirmada.'
+                : (isBlank ? 'Sin responder' : 'Tu respuesta: ' + userKey.toUpperCase() + ') ' + userText);
 
             return {
                 id: String(question.id),
                 pregunta: source.pregunta || question.pregunta || '',
-                statusClass: isCorrect ? 'is-correct' : (isBlank ? 'is-blank' : 'is-incorrect'),
-                icon: isCorrect ? '✓' : (isBlank ? '○' : '✕'),
-                userAnswerText: isBlank
-                    ? 'Sin responder'
-                    : 'Tu respuesta: ' + userKey.toUpperCase() + ') ' + userText,
-                userStatus: isCorrect ? 'user-right' : (isBlank ? 'actual-correct' : 'user-wrong'),
-                correctKey: correctKey,
-                correctText: correctText,
+                statusClass: isUngraded ? 'is-ungraded' : (isCorrect ? 'is-correct' : (isBlank ? 'is-blank' : 'is-incorrect')),
+                icon: isUngraded ? '⚠' : (isCorrect ? '✓' : (isBlank ? '○' : '✕')),
+                userAnswerText,
+                userStatus: isCorrect ? 'user-right' : (isBlank || isUngraded ? 'actual-correct' : 'user-wrong'),
+                correctKey: hasConfirmedKey ? correctKey : '',
+                correctText,
                 modulo: source.modulo || question.modulo || '',
                 leccion_num: source.leccion_num ?? question.leccion_num ?? null,
                 leccion_nombre: source.leccion_nombre || question.leccion_nombre || '',
                 tipo: source.tipo || question.tipo || '',
                 lessonLabel: formatSimulationLessonLabel(source),
-                studyTopic: source.studyTopic || '',
+                studyTopic: source.studyTopic || (isUngraded ? 'Pregunta sin clave confirmada' : ''),
                 studyLessonLabel: source.studyLessonLabel || '',
                 isUnsure: unsureQuestionIds.has(String(question.id))
             };
         });
+        const gradedTotal = Math.max(0, total - ungradedCount);
         return {
-            precision: total ? Math.round((correctCount / total) * 100) : 0,
+            precision: gradedTotal ? Math.round((correctCount / gradedTotal) * 100) : 0,
             correctCount,
             errorCount,
             blankCount,
+            ungradedCount,
+            gradedTotal,
             review
         };
     }
@@ -8311,7 +8338,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
     };
 
     function getSimulationReviewStatus(item) {
-        if (['is-correct', 'is-incorrect', 'is-blank'].includes(item?.statusClass)) return item.statusClass;
+        if (['is-correct', 'is-incorrect', 'is-blank', 'is-ungraded'].includes(item?.statusClass)) return item.statusClass;
         if (item?.userStatus === 'user-right') return 'is-correct';
         if (item?.userStatus === 'user-wrong') return 'is-incorrect';
         return 'is-blank';
@@ -8354,23 +8381,26 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     ...focus,
                     incorrect: 0,
                     blank: 0,
+                    ungraded: 0,
                     questionNumbers: []
                 });
             }
             const group = groups.get(focus.key);
             if (item.reviewStatus === 'is-incorrect') group.incorrect++;
+            else if (item.reviewStatus === 'is-ungraded') group.ungraded++;
             else group.blank++;
             group.questionNumbers.push(item.displayNumber);
         });
         const topics = Array.from(groups.values()).sort((a, b) =>
-            (b.incorrect + b.blank) - (a.incorrect + a.blank) ||
+            (b.incorrect + b.blank + b.ungraded) - (a.incorrect + a.blank + a.ungraded) ||
             b.incorrect - a.incorrect ||
             a.topic.localeCompare(b.topic, 'es')
         );
         const incorrectCount = issues.filter(item => item.reviewStatus === 'is-incorrect').length;
         const blankCount = issues.filter(item => item.reviewStatus === 'is-blank').length;
+        const ungradedCount = issues.filter(item => item.reviewStatus === 'is-ungraded').length;
         const correctCount = review.filter(item => getSimulationReviewStatus(item) === 'is-correct').length;
-        return {review, issues, topics, incorrectCount, blankCount, correctCount};
+        return {review, issues, topics, incorrectCount, blankCount, ungradedCount, correctCount};
     }
 
     function renderSimulationStudyPlan(data) {
@@ -8397,14 +8427,16 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             (plan.incorrectCount === 1 ? 'respuesta incorrecta' : 'respuestas incorrectas') +
             ' y ' + plan.blankCount + ' ' +
             (plan.blankCount === 1 ? 'pregunta sin responder' : 'preguntas sin responder') +
+            (plan.ungradedCount ? ', además de ' + plan.ungradedCount + ' sin clave confirmada' : '') +
             '. Empieza por los temas con más preguntas pendientes.';
         if (copyLabel) copyLabel.textContent = 'Copiar errores y plan de estudio';
 
         container.innerHTML = plan.topics.map((topic, index) => {
-            const total = topic.incorrect + topic.blank;
+            const total = topic.incorrect + topic.blank + topic.ungraded;
             const status = [];
             if (topic.incorrect) status.push(topic.incorrect + (topic.incorrect === 1 ? ' error' : ' errores'));
             if (topic.blank) status.push(topic.blank + (topic.blank === 1 ? ' sin responder' : ' sin responder'));
+            if (topic.ungraded) status.push(topic.ungraded + (topic.ungraded === 1 ? ' sin clave confirmada' : ' sin clave confirmada'));
             const recommendation = 'Prioriza el repaso de ' + (topic.lesson || topic.topic) +
                 ' y vuelve a resolver las preguntas ' + topic.questionNumbers.map(number => '#' + number).join(', ') + '.';
             return '<article class="study-plan-topic">' +
@@ -8424,7 +8456,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             'PLAN DE REPASO — SIMULACRO ESBAS 2026',
             'Evaluación: ' + String(data?.exportLessonLabel || 'Simulacro ESBAS 2026'),
             'Resultado: ' + String(data?.precision ?? 0) + '% de precisión',
-            'Aciertos: ' + plan.correctCount + ' | Errores: ' + plan.incorrectCount + ' | Sin responder: ' + plan.blankCount,
+            'Aciertos: ' + plan.correctCount + ' | Errores: ' + plan.incorrectCount + ' | Sin responder: ' + plan.blankCount + ' | Sin calificar: ' + plan.ungradedCount,
             ''
         ];
 
@@ -9455,17 +9487,20 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         document.getElementById('res-correct').innerText = data.correctCount || 0;
         document.getElementById('res-error').innerText = data.errorCount || 0;
         document.getElementById('res-blank').innerText = data.blankCount || 0;
+        const ungradedMetric = document.getElementById('res-ungraded');
+        if (ungradedMetric) ungradedMetric.innerText = data.ungradedCount || 0;
         const exportItems = Array.isArray(data.review) ? data.review : [];
         const exportStats = exportItems.reduce((stats, item) => {
-            const status = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass)
+            const status = ['is-correct', 'is-incorrect', 'is-blank', 'is-ungraded'].includes(item.statusClass)
                 ? item.statusClass
                 : (item.userStatus === 'user-right' ? 'is-correct' : (item.userStatus === 'user-wrong' ? 'is-incorrect' : 'is-blank'));
             if (status === 'is-correct') stats.correct++;
             else if (status === 'is-incorrect') stats.incorrect++;
+            else if (status === 'is-ungraded') stats.ungraded++;
             else stats.blank++;
             if (item.isUnsure) stats.unsure++;
             return stats;
-        }, {correct: 0, incorrect: 0, blank: 0, unsure: 0});
+        }, {correct: 0, incorrect: 0, blank: 0, ungraded: 0, unsure: 0});
         const failedRepeatButton = document.getElementById('btn-repeat-failed-simulation');
         const failedRepeatCount = document.getElementById('failed-repeat-count');
         if (failedRepeatButton) {
@@ -9499,7 +9534,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             exportPanel.classList.add('is-visible');
         }
         document.getElementById('sim-detailed-review').innerHTML = (data.review || []).map((item, index) => {
-            const statusClass = ['is-correct', 'is-incorrect', 'is-blank'].includes(item.statusClass) ? item.statusClass : 'is-blank';
+            const statusClass = ['is-correct', 'is-incorrect', 'is-blank', 'is-ungraded'].includes(item.statusClass) ? item.statusClass : 'is-blank';
             const userStatus = ['user-right', 'user-wrong', 'actual-correct'].includes(item.userStatus) ? item.userStatus : 'actual-correct';
             return '<div class="review-item ' + statusClass + '" data-review-status="' + statusClass + '">' +
                 '<div class="r-question">' + escapeHTML(item.icon || '•') + ' Q' + (index + 1) + ': ' + escapeHTML(item.pregunta || '') + '</div>' +
@@ -9610,7 +9645,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     ? ' Tiempo límite: ' + timeLimitMinutes + ' minutos.'
                     : ' Esta práctica combinada no tiene un límite de tiempo asignado.';
                 if (currentSimulationBankType === 'esbas-2025') {
-                    modeNote.textContent = 'ESBAS 2025: se utilizaron ' + cachedEsbas2025QuestionBank.length + ' preguntas del Módulo I, lecciones 1 a 9. Las preguntas pendientes de revisión no se incluyen. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
+                    modeNote.textContent = 'ESBAS 2025: se utilizaron ' + cachedEsbas2025QuestionBank.length + ' preguntas del Módulo I, lecciones 1 a 9. Se incluyen las preguntas con observaciones; la pregunta sin clave confirmada no suma ni resta puntos. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'advanced-ai') {
                     modeNote.textContent = 'Preguntas nivel avanzado con IA: se utilizaron únicamente preguntas de tu banco avanzado. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'real') {
@@ -9746,9 +9781,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const options = source.opciones || simQuestion.opciones || {};
         const correctKey = String(source.respuesta || simQuestion.respuesta || '').trim().toLowerCase();
         const chosenKey = String(selectedKey || '').trim().toLowerCase();
-        const isCorrectAnswer = Boolean(correctKey && chosenKey === correctKey);
+        const hasConfirmedKey = ['a', 'b', 'c', 'd'].includes(correctKey);
+        const isCorrectAnswer = hasConfirmedKey && chosenKey === correctKey;
 
-        // Mostrar "Adiviné / No estaba seguro" únicamente cuando la respuesta fue correcta.
         const unsureBar = card.querySelector('.sim-unsure-bar');
         if (unsureBar) unsureBar.hidden = !isCorrectAnswer;
         if (!isCorrectAnswer) {
@@ -9756,21 +9791,26 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             card.classList.remove('is-unsure');
         }
 
-        if (!['a', 'b', 'c', 'd'].includes(correctKey) || !['a', 'b', 'c', 'd'].includes(chosenKey)) {
+        if (!hasConfirmedKey || !['a', 'b', 'c', 'd'].includes(chosenKey)) {
             const feedback = card.querySelector('.sim-feedback');
             if (feedback) {
                 feedback.hidden = false;
                 feedback.className = 'sim-feedback sim-feedback-unavailable';
                 const title = feedback.querySelector('.sim-feedback-title');
+                const correctAnswer = feedback.querySelector('.sim-feedback-correct-answer');
                 const explanation = feedback.querySelector('.sim-feedback-explanation');
-                if (title) title.textContent = 'No se pudo recuperar la clave de esta pregunta.';
-                if (explanation) explanation.textContent = 'La pregunta está disponible, pero el banco no entregó su respuesta correcta.';
+                const details = feedback.querySelector('details');
+                if (title) title.textContent = 'Pregunta sin calificación: no hay una clave confirmada.';
+                if (correctAnswer) correctAnswer.textContent = 'Esta respuesta no suma ni resta puntos.';
+                if (explanation) explanation.textContent = String(source.sustento || 'La clave de esta pregunta está pendiente de confirmación.');
+                if (details) details.hidden = !String(source.sustento || '').trim();
             }
             return false;
         }
 
         const isCorrect = chosenKey === correctKey;
         card.querySelectorAll('.option-item[data-option-key]').forEach(option => {
+            if (option.getAttribute('aria-disabled') === 'true') return;
             const key = String(option.dataset.optionKey || '').toLowerCase();
             option.classList.remove('selected', 'is-correct', 'is-incorrect', 'is-dimmed');
             if (key === correctKey) option.classList.add('is-correct');
@@ -9808,12 +9848,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             details.hidden = !hasExplanation;
             details.open = hasExplanation;
         }
-        if (hasExplanation && explanation) {
-            explanation.textContent = source.sustento.trim();
-        }
-        if (hasExplanation && summary) {
-            summary.textContent = '¿Por qué esta es la respuesta correcta?';
-        }
+        if (hasExplanation && explanation) explanation.textContent = source.sustento.trim();
+        if (hasExplanation && summary) summary.textContent = '¿Por qué esta es la respuesta correcta?';
         return true;
     }
 
@@ -9822,21 +9858,30 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         container.innerHTML = '';
         currentSimulationQuestions.forEach((q, index) => {
             if (!q.opciones) return;
+            const unavailable = new Set(Array.isArray(q.opciones_no_disponibles) ? q.opciones_no_disponibles : []);
             const optionIds = ['a','b','c','d'].map(key => {
                 const optionText = q.opciones[key] || '';
-                return '<li class="option-item" role="button" tabindex="0" aria-pressed="false" ' +
-                    'aria-label="Opción ' + escapeHTML(key.toUpperCase()) + ': ' + escapeHTML(optionText) + '" ' +
+                const baseAttrs = 'aria-label="Opción ' + escapeHTML(key.toUpperCase()) + ': ' + escapeHTML(optionText) + '" ' +
                     'data-question-id="' + escapeHTML(q.id) + '" data-option-key="' + key + '" ' +
-                    'onclick="window.selectAnswer(this.dataset.questionId, this.dataset.optionKey)" ' +
-                    'id="opt-' + escapeHTML(q.id) + '-' + key + '">' +
+                    'id="opt-' + escapeHTML(q.id) + '-' + key + '"';
+                if (unavailable.has(key)) {
+                    return '<li class="option-item is-unavailable" aria-disabled="true" tabindex="-1" style="opacity:.55;cursor:not-allowed;" ' + baseAttrs + '>' +
+                        '<strong class="sim-option-letter">' + key.toUpperCase() + ')</strong>' +
+                        '<span>' + escapeHTML(optionText) + '</span></li>';
+                }
+                return '<li class="option-item" role="button" tabindex="0" aria-pressed="false" ' + baseAttrs + ' ' +
+                    'onclick="window.selectAnswer(this.dataset.questionId, this.dataset.optionKey)">' +
                     '<strong class="sim-option-letter">' + key.toUpperCase() + ')</strong>' +
                     '<span>' + escapeHTML(optionText) + '</span></li>';
             }).join('');
+            const ungradedNote = q.sin_clave
+                ? '<p class="sim-question-note">Esta pregunta se puede responder, pero no se calificará porque no tiene clave confirmada.</p>'
+                : '';
             container.innerHTML += '<div class="card sim-card" id="sim-q-card-' + index + '">' +
                 '<div class="sim-question-heading">' +
                     '<span class="sim-question-text">' + escapeHTML(q.pregunta || '') + '</span>' +
                     '<span class="sim-question-number">Pregunta ' + (index + 1) + '</span>' +
-                '</div>' +
+                '</div>' + ungradedNote +
                 '<ul class="options-list" aria-label="Alternativas de respuesta">' + optionIds + '</ul>' +
                 '<div class="sim-unsure-bar" hidden>' +
                     '<button type="button" class="btn-sim-unsure" data-question-id="' + escapeHTML(q.id) + '" aria-pressed="false" onclick="window.toggleQuestionUnsure(this.dataset.questionId, this)">' +
@@ -9969,12 +10014,14 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const question = currentSimulationQuestions.find(item => String(item.id) === String(questionId));
         const answerKey = String(selectedKey || '').toLowerCase();
         if (!question || !['a','b','c','d'].includes(answerKey)) return;
+        if (Array.isArray(question.opciones_no_disponibles) && question.opciones_no_disponibles.includes(answerKey)) return;
         if (Object.prototype.hasOwnProperty.call(userAnswers, question.id)) return;
 
         userAnswers[question.id] = answerKey;
         renderImmediateFeedback(question, answerKey);
         window.updateSimulationProgress();
     };
+
     window.toggleQuestionUnsure = function(questionId, button) {
         const key = String(questionId || '');
         if (!key) return;
@@ -10082,42 +10129,45 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const keys = ['a', 'b', 'c', 'd'];
         const originalOptions = question?.opciones || {};
         const originalCorrectKey = String(question?.respuesta || '').toLowerCase();
+        const originalUnavailable = new Set(Array.isArray(question?.opciones_no_disponibles)
+            ? question.opciones_no_disponibles
+            : []);
         if (!keys.every(key => typeof originalOptions[key] === 'string' && originalOptions[key].length) ||
             !keys.includes(originalCorrectKey)) {
             return {
                 ...question,
-                opciones: originalOptions ? { ...originalOptions } : originalOptions
+                opciones: originalOptions ? { ...originalOptions } : originalOptions,
+                opciones_no_disponibles: Array.from(originalUnavailable)
             };
         }
 
         const entries = keys.map(key => ({
             originalKey: key,
             text: originalOptions[key],
-            isCorrect: key === originalCorrectKey
+            isCorrect: key === originalCorrectKey,
+            isUnavailable: originalUnavailable.has(key)
         }));
-
-        // Fisher–Yates: mezcla las cuatro alternativas sin cambiar su contenido.
         for (let index = entries.length - 1; index > 0; index--) {
             const randomIndex = Math.floor(Math.random() * (index + 1));
             [entries[index], entries[randomIndex]] = [entries[randomIndex], entries[index]];
         }
-
-        // Evita que una repetición conserve exactamente el orden que tenía antes.
         if (entries.every((entry, index) => entry.originalKey === keys[index])) {
             [entries[0], entries[1]] = [entries[1], entries[0]];
         }
 
         const shuffledOptions = {};
+        const shuffledUnavailable = [];
         let shuffledCorrectKey = '';
         entries.forEach((entry, index) => {
             const newKey = keys[index];
             shuffledOptions[newKey] = entry.text;
             if (entry.isCorrect) shuffledCorrectKey = newKey;
+            if (entry.isUnavailable) shuffledUnavailable.push(newKey);
         });
-
         return {
             ...question,
             opciones: shuffledOptions,
+            opciones_no_disponibles: shuffledUnavailable,
             respuesta: shuffledCorrectKey,
             _optionsShuffledForAttempt: true
         };
