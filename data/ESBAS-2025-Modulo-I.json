@@ -1,0 +1,2020 @@
+{
+  "modulo": "Módulo I",
+  "curso": "Curso de Formación Básica de Bomberos (CFBB - ESBAS)",
+  "total_preguntas": 151,
+  "lecciones": [
+    {
+      "numero_leccion": 1,
+      "titulo": "Introducción al Curso de Formación Básica de Bomberos",
+      "preguntas": []
+    },
+    {
+      "numero_leccion": 2,
+      "titulo": "Doctrina y Mística del CGBVP",
+      "preguntas": []
+    },
+    {
+      "numero_leccion": 3,
+      "titulo": "Historia del CGBVP",
+      "preguntas": []
+    },
+    {
+      "numero_leccion": 4,
+      "titulo": "Organización, Normas y Reglamento",
+      "preguntas": [
+        {
+          "id": 1,
+          "pregunta": "¿Cuál es la base legal con la que se rige el CGBVP?",
+          "opciones": {
+            "a": "Reglamento interno de funcionamiento del CGBVP aprobado por Decreto Legislativo N.° 1260 de fecha 08/12/2016.",
+            "b": "Decreto Legislativo N.° 1260 de fecha 08/12/2016, DL que fortalece el CGBVP como parte del Sistema Nacional de Seguridad Ciudadana y regula la INBP.",
+            "c": "Reglamento de Organización y Funciones de la INBP aprobado por Decreto Supremo N.° 1260-2017-IN del 17/09/2017.",
+            "d": "Todas las anteriores."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 2,
+          "pregunta": "Según el Régimen Disciplinario, ¿cuál es la sanción disciplinaria para una infracción muy grave?",
+          "opciones": {
+            "a": "Amonestación, suspensión de hasta 15 días, suspensión no menor de 16 días ni mayor de 2 años, suspensión no menor de 2 años ni mayor de 3 años con degradación, expulsión.",
+            "b": "Amonestación, suspensión de hasta 20 días, suspensión no menor de 16 días ni mayor de 2 años, suspensión no menor de 2 años ni mayor de 3 años con degradación, expulsión, expulsión deshonrosa.",
+            "c": "Suspensión no menor de 2 años ni mayor a 3 años con degradación, expulsión, expulsión deshonrosa.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": "El manual dice 'ni mayor de 3 años'; en la opción figura 'mayor a 3 años' por errata tipográfica original."
+        },
+        {
+          "id": 3,
+          "pregunta": "¿Cuáles son todos los grados dentro del CGBVP actualmente?",
+          "opciones": {
+            "a": "Brigadier General, Brigadier Mayor, Brigadier, Teniente Brigadier, Capitán, Teniente, Subteniente, Seccionario y Postulante.",
+            "b": "Brigadier General, Brigadier Mayor, Brigadier, Coronel, Capitán, Teniente, Subteniente, Seccionario, Aspirante.",
+            "c": "Brigadier General, Brigadier Superior, Brigadier, Teniente Brigadier, Capitán, Teniente, Subteniente, Seccionario, Aspirante.",
+            "d": "Brigadier General, Brigadier Mayor, Brigadier, Teniente Brigadier, Capitán, Teniente, Subteniente, Seccionario, Aspirante."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 4,
+          "pregunta": "¿Cuál NO es una sanción disciplinaria?",
+          "opciones": {
+            "a": "Suspensión del servicio operativo.",
+            "b": "Retiro del carnet de bombero y EPP.",
+            "c": "Todas las anteriores.",
+            "d": "Trabajos en la compañía."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 5,
+          "pregunta": "Sobre las funciones del CGBVP, ¿cuál es incorrecta?",
+          "opciones": {
+            "a": "Proponer reglamentos, normas sobre donaciones, sobre prevención, control y extinción de incendios e incidentes con materiales peligrosos.",
+            "b": "Acreditar a sus miembros ante el CENEPRED para que colaboren con dicha entidad en la verificación del cumplimiento de las normas de seguridad.",
+            "c": "Atender emergencias médicas y atención prehospitalaria de conformidad con la normativa emitida por el sector salud.",
+            "d": "Brindar asistencia técnica, capacitación y emitir opinión técnica a entidades públicas o privadas que lo soliciten."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 6,
+          "pregunta": "¿Por quiénes está compuesta la Jefatura de Compañía, según el reglamento?",
+          "opciones": {
+            "a": "Comandante de compañía, segundo jefe, jefe de administración.",
+            "b": "Comandante de compañía y segundo jefe de operaciones.",
+            "c": "N/A",
+            "d": "Comandancia, sección de línea, sección de asesoramiento."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": "Según el RIF, está compuesta por Comandante de Compañía y Segundo Jefe (sin 'de operaciones')."
+        },
+        {
+          "id": 7,
+          "pregunta": "¿Qué grados debe tener el Comandante de Compañía y Segundo Jefe de Compañía en una compañía de bomberos con antigüedad menor a 50 años?",
+          "opciones": {
+            "a": "N/A",
+            "b": "Teniente Brigadier y Capitán.",
+            "c": "Brigadier y Teniente Brigadier.",
+            "d": "Comandante y Teniente Brigadier."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        }
+      ]
+    },
+    {
+      "numero_leccion": 5,
+      "titulo": "Comunicaciones",
+      "preguntas": [
+        {
+          "id": 8,
+          "pregunta": "Dentro de los elementos de la comunicación, ¿cómo podemos definir al mensaje?",
+          "opciones": {
+            "a": "La información y frecuencia de mensajes entre emisor y perceptor, a través de un canal de radio.",
+            "b": "La información o secuencia de signos que el emisor elabora y envía al receptor a través de un canal o medio de comunicación.",
+            "c": "La persona que tiene la intención y se encarga de transmitir una información.",
+            "d": "Es la señal a través de un canal de comunicación ya sea radial, oral, verbal o gesticular."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 9,
+          "pregunta": "¿Cómo se puede definir a la Central de Comunicaciones del CGBVP?",
+          "opciones": {
+            "a": "Es el lugar donde se encuentra el personal y los equipos para recibir las alarmas y despachar las unidades o recursos requeridos.",
+            "b": "Es el punto del SCI por el cual llega la mayoría de la información, en donde es procesada para activar a los grupos de tarea.",
+            "c": "Es la red de comunicación gratuita que usan los bomberos para reportar emergencias.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 10,
+          "pregunta": "¿Cuáles son los pasos para confirmar una llamada de emergencia mediante aviso por radio?",
+          "opciones": {
+            "a": "N/A",
+            "b": "Comunicaciones - solicitar la dirección del incidente - recabar información sobre el tipo de incidente - víctimas - acciones emprendidas - indicar que están en camino.",
+            "c": "Comunicaciones - solicitar la dirección del incidente - recabar información sobre el tipo de incidente - acciones emprendidas - indicar que están en camino.",
+            "d": "Comunicaciones - recabar información sobre tipo de incidente - víctimas - acciones emprendidas - indicar que están en camino."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": true,
+          "observacion": "Según el manual 2025 el flujo radial es distinto (por eso se marca 'a'), pero por la estructura de los distractores es muy probable que en el banco antiguo la clave fuera 'b'."
+        },
+        {
+          "id": 11,
+          "pregunta": "¿Cuál NO es una limitación en el uso de los códigos en la transmisión?",
+          "opciones": {
+            "a": "No hay código único.",
+            "b": "Confidencialidad.",
+            "c": "Requiere aprendizaje y dominio.",
+            "d": "Se abusa en su utilización."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 12,
+          "pregunta": "¿Cuál es el procedimiento para reportar una emergencia a la central vía teléfono?",
+          "opciones": {
+            "a": "Indicar que se trata de una emergencia.",
+            "b": "Nombre del informante.",
+            "c": "Todas las anteriores.",
+            "d": "Identificarse con nombre, grado y compañía."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": true,
+          "observacion": "En el manual 2025 'Nombre del informante' corresponde a recibir una llamada externa y no a reportar a la central, aunque en el banco original suele marcarse 'c'."
+        },
+        {
+          "id": 13,
+          "pregunta": "¿Qué es la comunicación?",
+          "opciones": {
+            "a": "Es la acción consciente de intercambiar información entre dos o más participantes con el fin de bloquear sus opiniones.",
+            "b": "Es la acción consciente de intercambiar información entre dos o más participantes con el fin de transmitir o recibir información u opiniones distintas.",
+            "c": "Es el proceso mediante el cual se transmite una información a un mismo punto.",
+            "d": "Es la acción inconsciente de intercambiar información entre dos o más participantes con el fin de transmitir o recibir información u opiniones distintas."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 14,
+          "pregunta": "¿Cuáles son las condiciones del lugar de emergencia que se deben describir a la llegada de la unidad?",
+          "opciones": {
+            "a": "Establecimiento del mando.",
+            "b": "Problemas de rescate - instrucciones para las otras unidades.",
+            "c": "Todas son correctas.",
+            "d": "Dirección."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 15,
+          "pregunta": "¿Cuáles son las condiciones del lugar de la emergencia que se deben describir a la llegada de la unidad?",
+          "opciones": {
+            "a": "Dirección, especialmente si es diferente - descripción del edificio y de los ocupantes - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto de mando del incidente - establecimiento del mando.",
+            "b": "Descripción del edificio y de los ocupantes - naturaleza y propagación del fuego - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto del mando del incidente - establecimiento del mando.",
+            "c": "Dirección - descripción del edificio y de los ocupantes - naturaleza y propagación del fuego - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto de mando del incidente - establecimiento del mando."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 16,
+          "pregunta": "¿A qué denominamos receptor?",
+          "opciones": {
+            "a": "Es el canal por donde se envía la señal hasta el otro lugar, se recibe y se interpreta.",
+            "b": "N/A",
+            "c": "Es el medio por el cual va dirigido el mensaje, recibe el mensaje y lo interpreta.",
+            "d": "Es la persona a quien va dirigido el mensaje, recibe el mensaje y lo interpreta."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 17,
+          "pregunta": "¿Cuál NO es una recomendación para el uso de las comunicaciones radiales?",
+          "opciones": {
+            "a": "Prioridad en la transmisión.",
+            "b": "No interferir con otras transmisiones.",
+            "c": "Uso del lenguaje o códigos correctos.",
+            "d": "Equipo de conversación."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 18,
+          "pregunta": "¿Cuál NO es una ventaja en el uso de los códigos en la transmisión?",
+          "opciones": {
+            "a": "Confidencialidad.",
+            "b": "Fácil operación de las radios en servicio.",
+            "c": "Rapidez en la transmisión.",
+            "d": "Claridad y exactitud en el mensaje."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": true,
+          "observacion": "En el manual 2025 la clave es 'a' (Confidencialidad no figura en la lista de ventajas), pero en el banco antiguo podría haberse considerado 'b'."
+        },
+        {
+          "id": 19,
+          "pregunta": "¿Cuáles son los elementos de la comunicación?",
+          "opciones": {
+            "a": "Emisor, receptor y radio.",
+            "b": "Emisor, mensaje y receptor.",
+            "c": "Emisor, central y receptor.",
+            "d": "Emisor, oxidante y reductor."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 20,
+          "pregunta": "Es el punto por el cual llega la mayoría de la información, en donde es procesada para luego activar el Sistema de Emergencia (SE):",
+          "opciones": {
+            "a": "Dirección de comunicaciones.",
+            "b": "Central de comando.",
+            "c": "Centro de comunicaciones.",
+            "d": "Puesto de comando."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": "En el manual 2025 se denomina Central de Emergencias (CEEM)."
+        }
+      ]
+    },
+    {
+      "numero_leccion": 6,
+      "titulo": "Seguridad y Trabajo en Equipo (Incluye NFPA 1500)",
+      "preguntas": [
+        {
+          "id": 21,
+          "pregunta": "¿Cuál NO es un riesgo ocupacional asociado a la labor del bombero?",
+          "opciones": {
+            "a": "Enfermedades cardiovasculares y cáncer.",
+            "b": "Fiebre 0 por Coviella burneti.",
+            "c": "Exposición a factores biológicos.",
+            "d": "Exposición a factores estresantes."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": true,
+          "observacion": "'Fiebre Q por Coxiella burneti' sí es un riesgo ocupacional; está mal escrita en 'b' como posible trampa o error de transcripción."
+        },
+        {
+          "id": 22,
+          "pregunta": "¿Cuántos son los riesgos ocupacionales asociados a la labor del bombero?",
+          "opciones": {
+            "a": "10",
+            "b": "8",
+            "c": "7",
+            "d": "9"
+          },
+          "respuesta_correcta": "b",
+          "con_duda": true,
+          "observacion": "El conteo no aparece en el manual 2025 y según cómo se agrupen los elementos de la pregunta 26 pueden contarse 8 o 9."
+        },
+        {
+          "id": 23,
+          "pregunta": "¿Qué es el control de riesgo?",
+          "opciones": {
+            "a": "Ninguna es correcta.",
+            "b": "Proceso de recabar datos, basado en la información obtenida en la evaluación de riesgos. Reduce los riesgos a través de proponer entrenamientos interinstitucionales.",
+            "c": "Proceso de toma de decisiones, basado en información obtenida en la evaluación de riesgos. Se orienta a reducir los riesgos, a través de proponer medidas correctoras, exigir su cumplimiento y evaluar periódicamente su eficacia.",
+            "d": "Proceso de levantamiento de datos a fin de reducir los riesgos, dictar medidas correctoras, exigir su cumplimiento y evaluar periódicamente su eficacia."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 24,
+          "pregunta": "¿Cuáles son los tipos de accidentes?",
+          "opciones": {
+            "a": "Todas son correctas.",
+            "b": "Leve: lesión que, luego de la evaluación médica, requiere un descanso breve con retorno máximo al día siguiente.",
+            "c": "Incapacitante: lesión que, luego de la evaluación médica, requiere descanso médico y tratamiento.",
+            "d": "Mortal: lesión que produce la muerte del bombero."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 25,
+          "pregunta": "Suceso repentino que sobreviene por causa o con ocasión de la labor bomberil, pudiendo provocar en el bombero un daño, una lesión, una perturbación funcional, una invalidez o la muerte:",
+          "opciones": {
+            "a": "Ocurrencia.",
+            "b": "Accidente.",
+            "c": "Riesgo.",
+            "d": "Incidente."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 26,
+          "pregunta": "¿Cuáles son los riesgos ocupacionales asociados a la labor del bombero?",
+          "opciones": {
+            "a": "Sustancias químicas peligrosas, exposición a factores de carga musculoesquelética.",
+            "b": "Todas las anteriores.",
+            "c": "Fiebre Q por Coxiella burneti, monóxido de carbono, agentes tóxicos y cancerígenos.",
+            "d": "Exposición a ruido, exposición a factores estresantes y exposición a factores biológicos, enfermedades cardiovasculares y cáncer."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 27,
+          "pregunta": "¿Por qué se deben investigar los accidentes?",
+          "opciones": {
+            "a": "Para prevenir que vuelvan a suceder y para detener mayores daños a nuestros efectivos, equipos y propiedad.",
+            "b": "Diligencia de sanción debida y erradicar paradigmas.",
+            "c": "N/A",
+            "d": "Para sancionar a los responsables y para conocer los pormenores."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 28,
+          "pregunta": "¿A qué se refiere la norma NFPA 1500?",
+          "opciones": {
+            "a": "Programa de salud ocupacional y bienestar del bombero.",
+            "b": "Programa de seguridad, salud ocupacional y bienestar del bombero.",
+            "c": "Programa de seguridad, salud ocupacional del bombero.",
+            "d": "Programa de seguridad ocupacional y bienestar del bombero."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 29,
+          "pregunta": "¿Cómo evitamos accidentes?",
+          "opciones": {
+            "a": "Identificando peligros, evaluando peligros y generando controles.",
+            "b": "Identificando peligros, evaluando riesgos y generando controles.",
+            "c": "Identificando pérdidas, evaluando riesgos y generando capacitaciones.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 30,
+          "pregunta": "Según la NFPA 1500, ¿cuál es la definición de enfermedad ocupacional?",
+          "opciones": {
+            "a": "Es un estado o afección contraída o agravada después del desempeño de las tareas, responsabilidades y funciones de un miembro del departamento de bomberos.",
+            "b": "Es un estado mental o afección contraída o agravada después del desempeño de las tareas, responsabilidades y funciones de un miembro de la estación de bomberos.",
+            "c": "N/A",
+            "d": "Es una enfermedad, estado o afección contraída o agravada durante el desempeño de las tareas, responsabilidades y funciones de un miembro del departamento de bomberos."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 31,
+          "pregunta": "¿Cuál es el alcance de la norma NFPA 1500?",
+          "opciones": {
+            "a": "Son aplicables a organizaciones que proveen servicios de rescate, extinción de incendios, servicios médicos de emergencia, mitigación de materiales peligrosos, operaciones especiales y otros servicios de emergencia, incluyendo departamentos de bomberos públicos, militares, privados e industriales.",
+            "b": "Para miembros de instituciones civiles sin fines de lucro ajenos a la labor de respuesta de emergencia.",
+            "c": "Todas son correctas.",
+            "d": "Los requisitos de esta norma son aplicables a trabajadores de empresas que proveen servicios a los bomberos, incluyendo instituciones públicas, privadas e industriales."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 32,
+          "pregunta": "Es un estado contraído a causa del trabajo o la exposición al medio en el cual se encuentra laborando, causado por agentes físicos, químicos, biológicos, ergonómicos y psicosociales:",
+          "opciones": {
+            "a": "Peligro laboral.",
+            "b": "Muerte laboral.",
+            "c": "Riesgo laboral.",
+            "d": "Enfermedad laboral."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 33,
+          "pregunta": "¿Cuál es la norma que trata sobre la seguridad del bombero?",
+          "opciones": {
+            "a": "NTP 1501",
+            "b": "NFPA 1600",
+            "c": "NPFA 1500",
+            "d": "NFPA 1500"
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 34,
+          "pregunta": "Sobre el proceso IPERC, ¿cómo podemos definirla?",
+          "opciones": {
+            "a": "Sirve para la planificación de la capacitación y entrenamiento.",
+            "b": "Todas las anteriores.",
+            "c": "Sirve para planificar el cumplimiento de los requerimientos legales y/o normativos.",
+            "d": "En la gestión de inspecciones."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 35,
+          "pregunta": "Indique cuál es el marco legal aplicable para reportar accidentes e incidentes en la labor del bombero del CGBVP:",
+          "opciones": {
+            "a": "N/A",
+            "b": "Ley 28763, Ley de Seguridad y Salud en el Trabajo, del 22.08.2011 y DS 005-2012-TR - Reglamento de la Ley 29763.",
+            "c": "Ley 29783, Ley de Seguridad y Salud en el Trabajo y DS 005-2012-TR - Reglamento de la Ley 29783.",
+            "d": "Ley 29787, Ley de Seguridad y Salud en el Trabajo, del 22.08.2011 y DS 005-2012-TR - Reglamento de la Ley 29787."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 36,
+          "pregunta": "¿Cuál es el objetivo de la norma NFPA 1500?",
+          "opciones": {
+            "a": "N/A",
+            "b": "Especificar los costos para el programa de Seguridad, Salud Ocupacional y Bienestar del Bombero en los servicios de emergencia.",
+            "c": "Especificar los requisitos mínimos para el programa de Seguridad, Salud Ocupacional y Bienestar del Bombero en los servicios de emergencia.",
+            "d": "Especificar los requisitos mínimos para el programa de Seguridad, Salud Ocupacional y Bienestar del Bombero en los servicios hospitalarios."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 37,
+          "pregunta": "¿Cuáles son las causas de los accidentes?",
+          "opciones": {
+            "a": "N/A",
+            "b": "Falta de control, Causas Básicas, Causas Intermedias, Incidente / Accidente, Pérdida.",
+            "c": "Falta de control, Causas Básicas, Causas Inmediatas, Incidente / Accidente, Muerte.",
+            "d": "Falta de control, Causas Básicas, Causas Inmediatas, Incidente / Accidente, Pérdida."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 38,
+          "pregunta": "Dentro de la definición de las causas inmediatas, podemos afirmar que:",
+          "opciones": {
+            "a": "Actos subestándares: Es toda acción o práctica que se realiza con el procedimiento escrito de trabajo seguro o estándar establecido.",
+            "b": "Actos subnormales: Es toda acción o práctica que se realiza con el procedimiento escrito de trabajo seguro o estándar establecido.",
+            "c": "Condiciones subestándares: Toda condición existente en el entorno del trabajo que se encuentre fuera del estándar y que puede causar un incidente.",
+            "d": "Condiciones subnormales: Toda condición existente en el entorno del trabajo que se encuentre fuera del estándar y que puede causar un incidente."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 39,
+          "pregunta": "Sobre los tipos de accidentes, ¿cuál de las opciones es correcta?",
+          "opciones": {
+            "a": "Falsa alarma: lesión que pudo producir un daño a la persona.",
+            "b": "Incapacitante: lesión que luego de la evaluación médica requiere un descanso breve con retorno máximo al día siguiente.",
+            "c": "Mortal: lesión que produce la muerte del bombero.",
+            "d": "Ocurrencia: lesión que luego de la evaluación médica se le otorga un descanso breve y tratamiento."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 40,
+          "pregunta": "La norma NFPA 1500 dentro de sus alcances cubre a:",
+          "opciones": {
+            "a": "Programas de asistencia y bienestar de los miembros - Programa para estrés por incidentes críticos - Exposición a contaminantes tóxicos en el lugar del incendio.",
+            "b": "Operaciones de emergencia - gestión de incidentes - seguridad de las instalaciones - requisitos médicos y físicos.",
+            "c": "Todas son correctas.",
+            "d": "Administración del departamento de bomberos - entrenamiento - vehículos de incendio - ropa de trabajo y equipos de protección."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 41,
+          "pregunta": "¿Cómo podemos definir al riesgo?",
+          "opciones": {
+            "a": "Medida de la probabilidad y gravedad de efectos adversos resultantes de una exposición a una vulnerabilidad.",
+            "b": "Medida de la probabilidad y gravedad de los efectos adversos resultantes de una exposición a un riesgo.",
+            "c": "Medida de la probabilidad y gravedad de efectos adversos resultantes de una exposición a un peligro entre la resiliencia.",
+            "d": "Medida de la probabilidad y gravedad de efectos adversos resultantes de una exposición a un peligro."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 42,
+          "pregunta": "¿Qué se entiende por peligro?",
+          "opciones": {
+            "a": "Todo aquello que tiene potencial de prevenir daño a las personas, equipos, procesos y ambiente.",
+            "b": "Todo aquello que tiene potencial de reducir daño a las personas, equipos, procesos y ambiente.",
+            "c": "Todo aquello que tiene potencial de causar daño a las personas, equipos, procesos y ambiente.",
+            "d": "Todo aquello que tiene potencial de mitigar daño a las personas, equipos, procesos y ambiente."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 43,
+          "pregunta": "¿Cuál es la definición de la Teoría de la Causalidad de Frank Bird sobre accidentes e incidentes?",
+          "opciones": {
+            "a": "Explica los factores y causas de por qué ocurren accidentes en la industria. Se dividen en precontacto, contacto y postcontacto, que nos explica la pérdida luego del accidente.",
+            "b": "N/A",
+            "c": "Explica los costos y sanciones de por qué ocurren accidentes en la industria. Se dividen en precontacto, contacto y postcontacto que nos explica la pérdida luego del accidente.",
+            "d": "Explica los factores y causas de por qué ocurren accidentes en la industria. Se dividen en preaccidentes y postaccidentes, que nos explica la pérdida luego del accidente."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 44,
+          "pregunta": "¿Qué es un incidente?",
+          "opciones": {
+            "a": "Suceso esperado relacionado con el trabajo que puede o no resultar en daños a la salud.",
+            "b": "Suceso inesperado relacionado con el trabajo que puede o no resultar en daños a la salud.",
+            "c": "Suceso inesperado relacionado solo con el trabajo que no resulta en daños a la salud.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        }
+      ]
+    },
+    {
+      "numero_leccion": 7,
+      "titulo": "Manejo Psicológico - Estrés en Bomberos",
+      "preguntas": [
+        {
+          "id": 45,
+          "pregunta": "El modelo continuo del estrés fue propuesto por:",
+          "opciones": {
+            "a": "Sigmund Freud.",
+            "b": "Lazarus y Folkman.",
+            "c": "Dalai Lama.",
+            "d": "Área de psicología del CGBVP."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 46,
+          "pregunta": "Lo que distingue a un incidente crítico es:",
+          "opciones": {
+            "a": "La intensidad por el estrés y la presión de no poder ayudar a la víctima.",
+            "b": "La fatiga mental y la presión de no poder ayudar a la víctima.",
+            "c": "El estrés por ansiedad y la presión emocional que genera.",
+            "d": "La intensidad del estrés y la presión emocional que genera."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 47,
+          "pregunta": "En estas situaciones, la intensidad del trabajo y la exposición a escenas traumáticas pueden desencadenar respuestas emocionales intensas, como:",
+          "opciones": {
+            "a": "Miedo, ansiedad, ira o tristeza.",
+            "b": "Miedo, pena, angustia.",
+            "c": "Estrés, fatiga mental, tristeza.",
+            "d": "Deseos de llorar, frustración, sensación de pérdida."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 48,
+          "pregunta": "TEPT significa:",
+          "opciones": {
+            "a": "Terapia por estrés postraumático.",
+            "b": "Trastorno de estrés postraumático.",
+            "c": "Técnica antiestrés postraumático.",
+            "d": "Tratamiento por estrés postraumático."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 49,
+          "pregunta": "La lesión por estrés a nivel físico puede causar:",
+          "opciones": {
+            "a": "Falta de energías, dolor de cabeza, mareos, migrañas, fatiga crónica.",
+            "b": "Falta de apetito, falta de sueño, migrañas, fatiga crónica.",
+            "c": "Dolores de cabeza, problemas gastrointestinales, fatiga crónica y trastornos del sueño.",
+            "d": "Cefaleas, gastritis crónica y úlceras, agotamiento crónico, trastornos del sueño."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 50,
+          "pregunta": "Los indicadores de lesiones por estrés en bomberos se manifiestan de manera:",
+          "opciones": {
+            "a": "En la salud, el aumento del consumo de drogas legales.",
+            "b": "Intimidad, social, salud.",
+            "c": "En las relaciones interpersonales, relaciones paternales, relaciones laborales.",
+            "d": "Física, emocional y psicológicamente."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 51,
+          "pregunta": "El EPRA emocional es un instrumento diseñado para:",
+          "opciones": {
+            "a": "Evaluar los riesgos a la psique de los bomberos en el campo emocional.",
+            "b": "Identificar y evaluar los factores de riesgo emocional en los bomberos.",
+            "c": "Identificar los posibles daños causados en la psique de los bomberos tras un evento adverso.",
+            "d": "Ubicar e identificar el daño causado por la situación de crisis en los bomberos."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 52,
+          "pregunta": "El EPRA emocional se centra en cuatro dimensiones, estas son:",
+          "opciones": {
+            "a": "Psíquicas, motoras, relaciones y adaptables.",
+            "b": "Arnés, botella, cañería y máscara.",
+            "c": "Las emociones, la resiliencia, la empatía, la adaptación.",
+            "d": "Emocionales, físicas, relacionales y de adaptación."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 53,
+          "pregunta": "Los incidentes críticos son:",
+          "opciones": {
+            "a": "Los incidentes críticos son eventos adversos difíciles de manejar para las personas expuestas a niveles altos de estrés, aun con el tiempo dejan una marca indeleble en la mente de quien lo experimenta.",
+            "b": "Los incidentes críticos son eventos adversos que sobrepasan la capacidad de respuesta emocional de las personas expuestas a crisis, estos incidentes dejan marcas indelebles en las personas muy difíciles de superar y requieren de ayuda profesional.",
+            "c": "Los incidentes críticos son eventos que sobrepasan la capacidad de afrontamiento normal de una persona y pueden dejar una marca indeleble en la psique de quienes los experimentan.",
+            "d": "Los incidentes críticos son eventos que sobrepasan la capacidad de respuesta emocional de la persona, causando una crisis emocional y dejando una marca indeleble en quienes lo padecen muy difícil de superar aun con los años."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 54,
+          "pregunta": "Las lesiones por estrés a nivel emocional y psicológico:",
+          "opciones": {
+            "a": "Todas son correctas.",
+            "b": "Irritabilidad, ansiedad, mal humor, pesadillas, flashbacks.",
+            "c": "Sueños tormentosos, irritabilidad, pensamientos intrusivos, flashbacks.",
+            "d": "Ansiedad, depresión, irritabilidad, cambios de humor, flashbacks y pesadillas."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 55,
+          "pregunta": "Según tu criterio, ¿qué hacer si detectamos algún cambio en nuestros colegas? (Simulacro pág. 51)",
+          "opciones": {
+            "b": "Dar aviso a la jefatura y al área de psicología de mi UBO o departamental.",
+            "c": "Comentar al jefe de la unidad para que él lo maneje.",
+            "d": "Alejarme porque cambió su carácter."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": true,
+          "observacion": "En el PDF original falta la alternativa 'a' (cortada en el escaneo); entre las visibles, 'b' es la correcta."
+        }
+      ]
+    },
+    {
+      "numero_leccion": 8,
+      "titulo": "Sistema de Comando de Incidentes y Contabilidad de Personal",
+      "preguntas": [
+        {
+          "id": 56,
+          "pregunta": "Suceso de causa natural o actividad humana que requiere la acción de personal de servicios de emergencia para proteger vidas, bienes y ambiente:",
+          "opciones": {
+            "a": "Sistema.",
+            "b": "Evento.",
+            "c": "Incidente.",
+            "d": "Comando."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 57,
+          "pregunta": "El SCI hace énfasis en esta característica como fase del proceso administrativo, así como el manejo por objetivos:",
+          "opciones": {
+            "a": "Profesionalismo.",
+            "b": "Mando.",
+            "c": "Estandarización.",
+            "d": "Planificación."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 58,
+          "pregunta": "¿Cuál NO es un principio en el Sistema de Comando de Incidentes?",
+          "opciones": {
+            "a": "Oportunidad y pertenencia de los recursos (nadie se manda al incidente).",
+            "b": "Manejo integral de recursos (priorizando la seguridad del personal).",
+            "c": "Cadena de mando (línea jerárquica) y unidad de mando (se responde solo a una persona).",
+            "d": "Terminología institucional (lenguaje claro con códigos, nombres para recursos e instalaciones)."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": "El principio oficial es Terminología común y exige evitar códigos o claves."
+        },
+        {
+          "id": 59,
+          "pregunta": "¿Qué debo de NO realizar como primer respondedor al determinar las necesidades de recursos y posibles instalaciones?",
+          "opciones": {
+            "a": "Solicitar los recursos a la central de comunicaciones.",
+            "b": "Determinar ruta de entrada y salida de vehículos.",
+            "c": "Determinar instalaciones y la ubicación de estas.",
+            "d": "Identificar la necesidad de los recursos."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 60,
+          "pregunta": "En el SCI, ¿cuál es la definición correcta de Comando?",
+          "opciones": {
+            "a": "Responsabilidad de administrar los vehículos asignados para lograr efectivamente los objetivos de una institución.",
+            "b": "Acción de administrar logística de varias instituciones involucradas en un incidente.",
+            "c": "Acción y efecto de impulsar, asignar, orientar y conducir los recursos.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 61,
+          "pregunta": "Como primer respondedor y Comandante de Incidente, ¿qué evalúa de la escena del incidente?",
+          "opciones": {
+            "a": "¿Cuáles son las capacidades presentes y futuras en términos de recursos y organización?",
+            "b": "¿Cómo podría evolucionar?",
+            "c": "¿Cuáles amenazas están presentes o son posibles?",
+            "d": "Todas son correctas."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 62,
+          "pregunta": "¿Cuál NO es un paso a seguir como primer respondedor?",
+          "opciones": {
+            "a": "Informar a su base de su arribo a la escena, y preparar la información en caso necesario, transferir el mando.",
+            "b": "Evaluar la situación, y determinar la necesidad de recursos y posibles instalaciones.",
+            "c": "Determinar las estrategias y tácticas, y establecer un perímetro de seguridad.",
+            "d": "Obedecer los protocolos, y asumir el mando y establecer el puesto comando."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 63,
+          "pregunta": "En el SCI, ¿cuál es la definición correcta de Operativo?",
+          "opciones": {
+            "a": "Suceso importante que congrega a gran cantidad de personas, es programado, por lo general se requiere la coordinación de varias instituciones.",
+            "b": "Organización para cometer una acción programada e involucra a una o más instituciones.",
+            "c": "Ordenamiento de elementos indispensables relacionados entre sí y con su entorno.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 64,
+          "pregunta": "¿Qué es el Mando Único?",
+          "opciones": {
+            "a": "Se da cuando en un incidente se ven involucradas dos o más instituciones u organizaciones.",
+            "b": "Se da cuando varias instituciones responden a una emergencia y hay un solo comandante de incidentes.",
+            "c": "Se da cuando una sola institución u organización es la responsable de la atención de la emergencia.",
+            "d": "Se da cuando una sola persona asume el mando de la emergencia."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 65,
+          "pregunta": "¿Cuántas características agrupa el SCI?",
+          "opciones": {
+            "a": "8",
+            "b": "9",
+            "c": "7",
+            "d": "6"
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 66,
+          "pregunta": "Al asumir el mando, para establecer el Puesto de Comando, ¿qué condiciones debo verificar?",
+          "opciones": {
+            "a": "Que todos sepan quién está al mando y se presenten en el lugar.",
+            "b": "Seguridad, visibilidad y comodidad.",
+            "c": "Facilidades de acceso, capacidad de expansión física y de estacionamiento de vehículos.",
+            "d": "Lugar alejado de la escena, del ruido y la confusión y disponibilidad de comunicaciones."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": "Corregida: 'b' incluye el distractor 'comodidad' y 'c' incluye 'estacionamiento de vehículos' (propio del Área de Espera)."
+        },
+        {
+          "id": 67,
+          "pregunta": "Como primer respondedor en llegar a la escena, ¿qué paso NO debo de seguir?",
+          "opciones": {
+            "a": "Establecer los objetivos. Determinar las estrategias y tácticas.",
+            "b": "Todos son correctos.",
+            "c": "Determinar la necesidad de recursos y posibles instalaciones.",
+            "d": "Preparar la información y en caso necesario, transferir el mando."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": true,
+          "observacion": "Error de formulación en el enunciado negativo del examen original: los tres pasos (a, c, d) sí se deben seguir."
+        },
+        {
+          "id": 68,
+          "pregunta": "En el SCI, el profesionalismo consiste en:",
+          "opciones": {
+            "a": "El SCI requiere que la persona más idónea e involucrada en la estructura organizacional desempeñe su trabajo cumpliendo las normas, protocolos y procedimientos.",
+            "b": "El SCI requiere que todas las personas involucradas en la estructura organizacional desempeñen su trabajo cumpliendo las normas, protocolos y procedimientos.",
+            "c": "N/A",
+            "d": "El SCI busca sumar objetividad y la incertidumbre en la labor asignada lo que finalmente permite el cumplimiento del deber."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 69,
+          "pregunta": "Es la combinación de instalaciones, equipamiento, personal, procedimientos, protocolos y comunicaciones, operando en una estructura organizacional común, con la responsabilidad de administrar los recursos asignados para lograr efectivamente los objetivos pertinentes a un evento, incidente u operativo:",
+          "opciones": {
+            "a": "Comandante general.",
+            "b": "Oficial de seguridad.",
+            "c": "Comando de incidentes.",
+            "d": "Comandante de incidentes."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": "En el PDF original se abrevió 'Sistema de Comando de Incidentes' como 'Comando de incidentes'."
+        },
+        {
+          "id": 70,
+          "pregunta": "Se da cuando en un incidente se ven involucradas dos o más instituciones u organizaciones:",
+          "opciones": {
+            "a": "Comando unificado.",
+            "b": "Comando.",
+            "c": "Comando único.",
+            "d": "Mando único."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 71,
+          "pregunta": "Al llegar a la escena, ¿cuál NO es una de las tres primeras acciones que debe realizar como primer respondedor?",
+          "opciones": {
+            "a": "Asumir el mando y establecer puesto comando.",
+            "b": "Evaluar la situación.",
+            "c": "Informar a su base de su arribo.",
+            "d": "Establecer un perímetro de seguridad."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 72,
+          "pregunta": "En el Sistema de Comando de Incidentes, ¿quién asume el mando?",
+          "opciones": {
+            "a": "Comandante departamental.",
+            "b": "Comandante de incidente.",
+            "c": "Comandante general.",
+            "d": "Comandante PNP."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 73,
+          "pregunta": "¿Cuáles son los beneficios del SCI?",
+          "opciones": {
+            "a": "Optimizar el uso de los recursos y reducir los costos de las operaciones.",
+            "b": "Todas son correctas.",
+            "c": "Llevar un registro de la información y manejo de las estadísticas.",
+            "d": "Permite que las distintas instituciones puedan operar bajo el mismo marco de trabajo."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 74,
+          "pregunta": "Como primer respondedor y Comandante de Incidente, ¿qué evalúa de la escena del incidente? (Repetida en pág. 16)",
+          "opciones": {
+            "a": "¿Cuáles son las capacidades presentes y futuras en términos de recursos y organización?",
+            "b": "¿Cómo podría evolucionar?",
+            "c": "¿Cuáles amenazas están presentes o son posibles?",
+            "d": "Todas son correctas."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 75,
+          "pregunta": "¿Cuál es la afirmación incorrecta sobre las funciones del efectivo al mando de la unidad?",
+          "opciones": {
+            "a": "Al arribar a la emergencia el efectivo al mando llevará los TAC al oficial del mando de las operaciones y/o sector.",
+            "b": "Solicitará al abordar la unidad el primer TAC a sus efectivos.",
+            "c": "Juntará los TAC de la tripulación en general al primer TAC de la unidad.",
+            "d": "Se pondrá a disposición de las indicaciones a realizar, según operaciones del puesto comando del incidente."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 76,
+          "pregunta": "NO es un tablero del Sistema de Contabilidad de Personal:",
+          "opciones": {
+            "a": "N/A",
+            "b": "TC plano referencial - ubicación de UBOs.",
+            "c": "TC control de aire, ingreso y ubicación.",
+            "d": "TC puesto comando."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 77,
+          "pregunta": "Cuando el comandante del incidente o el oficial de seguridad solicitan la evacuación total de la instalación:",
+          "opciones": {
+            "a": "Llamada de evacuación.",
+            "b": "Registro de hombre puerta.",
+            "c": "Llamada de oficial de contabilidad.",
+            "d": "Todas son correctas."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": true,
+          "observacion": "El enunciado está incompleto en el PDF original, pero corresponde claramente a 'Llamada de evacuación'."
+        },
+        {
+          "id": 78,
+          "pregunta": "¿Cuáles son los procedimientos de implementación del Sistema de Contabilidad de Personal?",
+          "opciones": {
+            "a": "Definir ubicación del puesto comando y la sectorización.",
+            "b": "Definir responsables.",
+            "c": "Todas son correctas.",
+            "d": "Establecer puesto comando."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 79,
+          "pregunta": "El TAC de los Brigadieres será de color:",
+          "opciones": {
+            "a": "Verde limón.",
+            "b": "Celeste.",
+            "c": "Amarillo.",
+            "d": "Anaranjado."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 80,
+          "pregunta": "¿Cuál es el objetivo del Sistema de Contabilidad de Personal?",
+          "opciones": {
+            "a": "Todas son correctas.",
+            "b": "Conocer el total de efectivos en la escena determina la cantidad de recursos tales como alimentación y bebidas.",
+            "c": "Establecer la cantidad de hidrantes sirve para el informe final que se enviará a la departamental.",
+            "d": "Conocer las compañías que asistan para establecer lazos de amistad."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 81,
+          "pregunta": "Sobre el uso de TAC, es INCORRECTO decir que:",
+          "opciones": {
+            "a": "El efectivo al mando de la unidad llevará los TAC al PC.",
+            "b": "El efectivo contará con dos tarjetas del color de acuerdo al grado que ostenta.",
+            "c": "El efectivo al mando de las operaciones y/o sector solicitará antes del ingreso del personal a la zona de trabajo su tercer TAC.",
+            "d": "La unidad contará con dos tarjetas verdes."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 82,
+          "pregunta": "¿Cuál NO es un objetivo del Sistema de Contabilidad General?",
+          "opciones": {
+            "a": "Saber el tiempo total de la emergencia.",
+            "b": "Información actualizada.",
+            "c": "Canalizar información.",
+            "d": "Conocer la ubicación de las víctimas."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 83,
+          "pregunta": "¿Por qué es importante el Sistema de Contabilidad de Personal?",
+          "opciones": {
+            "a": "Se basa en la seguridad de los efectivos y la maximización de los recursos.",
+            "b": "Es de vital importancia su implementación y desarrollo en emergencias de toda magnitud, para mantener el orden y control.",
+            "c": "Todas las anteriores.",
+            "d": "La contabilidad constituye uno de los eslabones de la cadena para sobrevivir."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 84,
+          "pregunta": "Sobre el uso de los tableros del Sistema de Contabilidad Personal, es INCORRECTO decir que:",
+          "opciones": {
+            "a": "En blanco.",
+            "b": "Las unidades contarán con un juego de cuatro (04) pizarras.",
+            "c": "Todas las anteriores.",
+            "d": "El TC puesto comando: información de instituciones involucradas en las operaciones, colocar datos de contacto y telefónicos.",
+            "e": "El TC plano referencial y ubicación de las unidades: identificará gráficamente la ubicación por cuadrantes de la emergencia."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": true,
+          "observacion": "Son 3 pizarras/papelotes (no 4), pero la opción 'a' dice literalmente 'En blanco' por fallo de edición del examen."
+        },
+        {
+          "id": 85,
+          "pregunta": "¿Cuál es la afirmación incorrecta sobre los tableros del Sistema de Contabilidad del Personal?",
+          "opciones": {
+            "a": "El tablero de control de aire, ingreso y ubicación será usado en el sector, no es necesario que en emergencias grandes el PC tenga control de él; asimismo, será responsable de un efectivo de contabilidad determinado por el jefe de sector.",
+            "b": "El tablero de puesto comando contempla la información general para la planificación de la emergencia.",
+            "c": "Todas son correctas.",
+            "d": "El tablero de plano referencial - ubicación de unidades contempla la información de la ubicación de las entidades públicas de respuesta de emergencia, así como la ubicación de..."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": true,
+          "observacion": "Ambigüedad entre 'a' y 'd': en el manual 2025 el CI no lleva directamente el control de aire en emergencias Código 3+, mientras que 'd' está cortada y ubica entidades públicas en el plano referencial en vez del TC Puesto Comando."
+        },
+        {
+          "id": 86,
+          "pregunta": "Sirven para identificar a los efectivos en el escenario, así mismo, como tarjeta de control de entrada y salida a las zonas de trabajo:",
+          "opciones": {
+            "a": "TC control de aire.",
+            "b": "Tablero de contabilidad.",
+            "c": "Tarjeta de administración y control.",
+            "d": "TC plano referencial."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 87,
+          "pregunta": "¿Cuál es la norma internacional que regula el Sistema de Contabilidad de Personal (SCP)?",
+          "opciones": {
+            "a": "NFPA 1061 - Comunicador de seguridad pública.",
+            "b": "N/A",
+            "c": "NFPA 1561 - Sistema de administración de incidentes para los servicios de emergencias.",
+            "d": "NFPA 1521 - Oficial de seguridad de incidentes."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 88,
+          "pregunta": "Efectivo designado por el comandante de incidente para el registro y control de la información en los tableros de control:",
+          "opciones": {
+            "a": "Hombre puerta.",
+            "b": "Oficial de contabilidad.",
+            "c": "Oficial de seguridad.",
+            "d": "Efectivo al mando."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 89,
+          "pregunta": "Cuando se reporta el MAYDAY:",
+          "opciones": {
+            "a": "Se llamará a los hombres puerta con radio y sirenas, tres veces de manera rítmica y continua.",
+            "b": "Se le tocará la selectiva de la radio de comunicaciones de las unidades tres veces de manera rítmica y continua.",
+            "c": "Se tocarán los megáfonos del puesto de comando, tres veces de manera rítmica y continua.",
+            "d": "Se tocarán las sirenas y el horn electrónico, tres veces de manera rítmica y continua."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": true,
+          "observacion": "En el manual tocar sirenas y horn electrónico 3 veces corresponde a la Llamada de Evacuación, no al Mayday; en el banco original suele asociarse a 'd'."
+        },
+        {
+          "id": 90,
+          "pregunta": "¿Qué afirmación es incorrecta sobre el bombero a cargo del control de ingreso u hombre en puerta?",
+          "opciones": {
+            "a": "Tendrá la responsabilidad de no apartarse del ingreso hasta su relevo o reasignación.",
+            "b": "Efectivo designado por el comandante de incidentes para el registro y control de la información de los tableros de control.",
+            "c": "Es el bombero designado por el comandante de incidentes, el cual deberá verificar que los bomberos tengan labores asignadas / específicas.",
+            "d": "Esta labor / control podrá ser ejercida por cualquier efectivo."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 91,
+          "pregunta": "El Sistema de Contabilidad de Personas - SCP constituye uno de los eslabones de la ____________, es de vital importancia su implementación y desarrollo en emergencias de toda magnitud, para mantener el ____________:",
+          "opciones": {
+            "a": "Cadena para sobrevivir - mando de las operaciones.",
+            "b": "Cadena para sobrevivir - orden y control.",
+            "c": "Central de emergencias - orden y control.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 92,
+          "pregunta": "En el Sistema de Contabilidad de Personal, el efectivo al mando de la emergencia realizará:",
+          "opciones": {
+            "a": "Entregará al responsable de la contabilidad los TAC para su control en las tablas de contabilidad.",
+            "b": "Todas las anteriores.",
+            "c": "Solicitará a la llegada de las unidades que el efectivo al mando se aproxime al puesto comando con el TAC de la unidad y sus efectivos.",
+            "d": "Determinará el sector de trabajo de la unidad o del personal, de no ser el caso el personal pasará al área de espera."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 93,
+          "pregunta": "Sobre el bombero a cargo del control de ingreso u hombre en puerta, es correcto decir que:",
+          "opciones": {
+            "a": "Todas son correctas.",
+            "b": "Es el efectivo designado por el central comando, el cual deberá verificar que los bomberos cuenten con todo su EPP completo y tengan labores asignadas.",
+            "c": "Tendrá la responsabilidad de no apartarse del ingreso hasta su relevo o reasignación.",
+            "d": "La labor podrá ser ejercida solo por un bombero que cuente con EPRA."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 94,
+          "pregunta": "Es el proceso sistemático que identifica las zonas de trabajo según el ingreso o acceso:",
+          "opciones": {
+            "a": "Diagramación.",
+            "b": "Sectorización.",
+            "c": "Plano referencial.",
+            "d": "Tablero de control."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 95,
+          "pregunta": "¿Cuál es el último eslabón de la cadena de supervivencia? (Simulacro pág. 52)",
+          "opciones": {
+            "a": "Contabilidad.",
+            "b": "MAYDAY.",
+            "c": "Entrenamiento.",
+            "d": "RIT."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        }
+      ]
+    },
+    {
+      "numero_leccion": 9,
+      "titulo": "Seguridad y Gestión del Aire del EPRA (Incluye EPP)",
+      "preguntas": [
+        {
+          "id": 96,
+          "pregunta": "¿Cuál NO es una consideración de seguridad del EPP?",
+          "opciones": {
+            "a": "Nunca use un EPP que no se ajusta porque brindará una protección reducida.",
+            "b": "Siempre asegúrese de que la prenda está húmeda antes de llevarla al fuego.",
+            "c": "Siempre considere el diseño y el propósito de su ropa protectora, y sea especialmente consciente de las limitaciones de cada prenda.",
+            "d": "El EPP lo aísla del calor de un incendio. Esto protegerá su vida, pero también retrasará su conocimiento de los aumentos de temperatura."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 97,
+          "pregunta": "¿Cuáles son las características del Equipo de Protección Personal o EPP?",
+          "opciones": {
+            "a": "Todas son correctas.",
+            "b": "Incluye aparatos de respiración autónomos (EPRA o SCBA por sus siglas en inglés), y dispositivos del sistema de seguridad de alerta personal (PASS).",
+            "c": "Equipo que usan los bomberos en el servicio de atención de emergencias.",
+            "d": "Incluye cascos, abrigos, pantalones, botas, protección para los ojos, protección auditiva, guantes protectores, capuchas protectoras."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 98,
+          "pregunta": "Sobre los equipos de protección personal, ¿cuál es una afirmación incorrecta?",
+          "opciones": {
+            "a": "Toda la ropa de protección personal diseñada para lucha contra incendios estructurales debe cumplir con los requisitos de NFPA 1971.",
+            "b": "El peligro determina el uso del EPP.",
+            "c": "Toda la ropa de protección personal diseñada para la lucha contra incendios de proximidad debe cumplir con los requisitos de NFPA 1981 (EPRA).",
+            "d": "Siempre use el EPP correcto que esté diseñado para protegerlo del tipo específico de peligro presentado por el incidente."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 99,
+          "pregunta": "Sobre la importancia de los protectores visuales, es incorrecto decir:",
+          "opciones": {
+            "a": "Durante las operaciones de extinción de incendios, su protección ocular principal es su pieza facial del EPRA.",
+            "b": "Los cascos deben estar equipados con protectores faciales o gafas protectoras.",
+            "c": "Es muy recomendado, no solo en el área del incidente, sino también durante la tripulación de unidades de emergencias, en incendios forestales.",
+            "d": "Por sí solos proporcionan una protección adecuada contra partículas voladoras o salpicaduras y están diseñados para usarse en combinación con una forma primaria de protección ocular."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 100,
+          "pregunta": "Conjunto de elementos utilizados por el personal capacitado y/o entrenado en los trabajos de control y extinción de incendios:",
+          "opciones": {
+            "a": "EPP.",
+            "b": "Autobomba.",
+            "c": "Escalas, pitones y radios.",
+            "d": "EPRA."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 101,
+          "pregunta": "¿Cuál es la afirmación incorrecta respecto a las consideraciones de seguridad del EPP?",
+          "opciones": {
+            "a": "Cambiar, agregar o quitar componentes puede anular la garantía del fabricante, afectar los beneficios de compensación de los trabajadores y poner en peligro su vida.",
+            "b": "Los procedimientos de mantenimiento se encuentran en las instrucciones del fabricante (etiquetas) y NFPA 1851.",
+            "c": "Los procedimientos se encuentran en los POE 2021 del CGBVP, y son recomendaciones a criterio de las UBO si el EPP es privado.",
+            "d": "Los bomberos nunca deben alterar su EPP."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 102,
+          "pregunta": "¿Cuál NO es una consideración de seguridad del EPP?",
+          "opciones": {
+            "a": "Está diseñada para protegerlo contra condiciones extremas de incendio como backdraft, flashover u otros fenómenos de comportamiento extremo del fuego.",
+            "b": "Las quemaduras térmicas pueden ocurrir en los puntos de compresión donde las capas de la prenda se presionan juntas.",
+            "c": "Cuando sienta los síntomas de agotamiento por calor, diríjase a un lugar fresco y seguro, retire su EPP y siga los procedimientos de rehabilitación establecidos.",
+            "d": "Asegúrese de que la superposición entre el abrigo y los pantalones sea como mínimo de 5 cm en la cintura cuando se doble hacia un ángulo de 90°."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 103,
+          "pregunta": "¿Cuál NO es un componente del capote NFPA 1971?",
+          "opciones": {
+            "a": "Muñequeras y collares.",
+            "b": "Dispositivos de rescate con descensor (drd).",
+            "c": "Sistema de cierre.",
+            "d": "Cintas reflectivas."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 104,
+          "pregunta": "¿Cuáles son las partes del capote?",
+          "opciones": {
+            "a": "Collares.",
+            "b": "Dispositivos de rescate de arrastre.",
+            "c": "Cintas reflectivas.",
+            "d": "Todas las anteriores."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 105,
+          "pregunta": "¿Cuál NO es un tipo de equipo de protección personal?",
+          "opciones": {
+            "a": "EPP de protección especial encapsulado.",
+            "b": "EPP contra incendios estructurales y forestales.",
+            "c": "Uniformes de estación y trabajo (faena) y otros.",
+            "d": "EPP de protección solar."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 106,
+          "pregunta": "¿Cuál es un tipo de equipo de protección personal?",
+          "opciones": {
+            "a": "EPP contra incendios estructurales.",
+            "b": "EPP contra incendios forestales.",
+            "c": "Todas las anteriores.",
+            "d": "EPP de protección prehospitalaria de emergencia."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 107,
+          "pregunta": "Diseñado para proteger las orejas, el cuello y la cara del bombero del calor y la suciedad:",
+          "opciones": {
+            "a": "La capucha.",
+            "b": "El protector de nuca.",
+            "c": "La bandana.",
+            "d": "El casco."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 108,
+          "pregunta": "En el capote y pantalón, es la capa destinada a mantener el equilibrio térmico del cuerpo humano evitando el estrés calorífico:",
+          "opciones": {
+            "a": "Barrera térmica o forro grueso interior.",
+            "b": "Barrera exotérmica o forro grueso interior.",
+            "c": "Barrera térmica o forro medio interior.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 109,
+          "pregunta": "¿Cuáles son los componentes del equipo de protección personal para control y extinción de incendios estructurales y de proximidad?",
+          "opciones": {
+            "a": "Casco, capucha, capote o chaquetón, pantalón, guantes, zapatos, equipo de protección respiratoria autónomo (EPRA) y protección para los ojos.",
+            "b": "N/A",
+            "c": "Casco, capucha, capote o chaquetón, pantalón, guantes, botas, equipo de protección respiratorio autónomo (EPRA) y protección para los ojos.",
+            "d": "Casco, pañuelo, capote o chaquetón, pantalón, guantes, botas, equipo de protección respiratorio autónomo (EPRA) y protección para los ojos."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 110,
+          "pregunta": "Sobre las características de las botas, es incorrecto decir:",
+          "opciones": {
+            "a": "Debe pasar pruebas de impacto, resistencia a la llama, de punzonamiento.",
+            "b": "Todas son correctas.",
+            "c": "Sujetador, caña y caucho, planta antideslizante y con banda de acero, puntera de acero.",
+            "d": "Debe pasar pruebas de resistencia a la abrasión y al calor radiante y convectivo, rigidez dieléctrica."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": true,
+          "observacion": "Error de enunciado en el PDF original: pide la incorrecta pero a, c y d son todas verdaderas (en la pág. 21 lo corrigieron a 'señale la alternativa correcta')."
+        },
+        {
+          "id": 111,
+          "pregunta": "NO es un componente del EPP para control y extinción de incendios estructurales y de proximidad:",
+          "opciones": {
+            "a": "Equipo de protección respiratorio autónomo (EPRA), protección para los ojos.",
+            "b": "Capucha, capote o chaquetón, pantalón.",
+            "c": "Casco, mitones.",
+            "d": "Guantes, botas y rodilleras."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": true,
+          "observacion": "Duda entre 'c' (incluye 'mitones') y 'd' (incluye 'rodilleras'), ya que ninguno de los dos figura en el listado estándar de la pregunta 109."
+        },
+        {
+          "id": 112,
+          "pregunta": "En cuanto a las pruebas de las piezas faciales, es correcto afirmar que:",
+          "opciones": {
+            "a": "Todas las anteriores.",
+            "b": "Los tipos de prueba de caretas de América del Norte y Europa son similares, aunque los parámetros de prueba NFPA pueden ser más estrictos.",
+            "c": "La prueba de calor radiante NFPA, la carga aplicada a las piezas faciales, es casi el doble del nivel de kilovatios de EN, aunque con una menor duración de la carga.",
+            "d": "Las piezas faciales completas probadas según EN 136 se clasifican en tres categorías según el uso previsto; algunos están restringidos en cuanto a contenido de metal."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 113,
+          "pregunta": "¿Cuáles son las ventajas en el uso del EPRA?",
+          "opciones": {
+            "a": "N/A",
+            "b": "Proporciona protección respiratoria ante atmósferas tóxicas, son ligeros, facilita la movilización del bombero para las labores de búsqueda y rescate y para la extinción de incendios.",
+            "c": "Actualmente los equipos son ligeros gracias a las aplicaciones de vidrio en su estructura.",
+            "d": "Brinda protección frente al aire caliente de un incendio. Se usa a libre demanda y tiene presión negativa."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 114,
+          "pregunta": "¿Cuál NO es una desventaja del uso del EPRA?",
+          "opciones": {
+            "a": "Visión ilimitada por el tamaño del visor.",
+            "b": "Peso y volumen depende de la marca y modelo del equipo.",
+            "c": "Movimiento es limitado por el equipo.",
+            "d": "Tiempo depende de la condición física y entrenamiento del usuario."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 115,
+          "pregunta": "¿Cuál es la afirmación que NO corresponde al mantenimiento e inspección anual del EPRA?",
+          "opciones": {
+            "a": "Los cilindros deben estar marcados con un sello o etiqueta con la fecha de fabricación y de la última prueba hidrostática.",
+            "b": "Los cilindros de acero y aluminio deben pasar una prueba hidrostática cada veinte años.",
+            "c": "El mantenimiento, pruebas y reparaciones deben realizarse según las recomendaciones del fabricante por técnicos certificados de este.",
+            "d": "El proveedor del servicio debe ser capaz de desmontar el aparato en sus componentes básicos y llevar a cabo las pruebas."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 116,
+          "pregunta": "Es incorrecto decir sobre las desventajas del uso del EPRA:",
+          "opciones": {
+            "a": "Tienen el movimiento y visión ilimitada por el equipo, su peso facilita las actividades del operador, además se usa con diversos equipos de comunicación.",
+            "b": "Todas las anteriores.",
+            "c": "Influye de las condiciones climáticas para poder usarlo.",
+            "d": "El movimiento del bombero con el equipo puesto es completamente ágil."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 117,
+          "pregunta": "Del aire que respiramos, ¿cuál es la afirmación correcta?",
+          "opciones": {
+            "a": "21% de oxígeno, 78% de hidrógeno en volumen y el otro 1% otros gases.",
+            "b": "21% de oxígeno, 76% de hidrógeno en volumen y el otro 3% otros gases.",
+            "c": "21% de oxígeno, 78% de nitrógeno en volumen y el otro 1% otros gases.",
+            "d": "12% de oxígeno, 78% de nitrógeno en volumen y el otro 10% otros gases."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 118,
+          "pregunta": "¿Cuáles son las partes del EPRA, según la lección estudiada?",
+          "opciones": {
+            "a": "Cilindro de suministro de aire, unidad reguladora de presión, máscara, arnés de transporte o ensamblaje de carga para el pecho.",
+            "b": "Cilindro de suministro de CO2, unidad reguladora de presión, máscara, arnés de transporte o ensamblaje de carga para la espalda.",
+            "c": "Cilindro de suministro de aire comprimido grado D, unidad reguladora de presión, máscara, arnés de transporte o ensamblaje de carga para la espalda.",
+            "d": "Cilindro de suministro de aire, unidad reguladora de presión, capucha, arnés de transporte o ensamblaje de carga para la espalda."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 119,
+          "pregunta": "La atmósfera peligrosa puede definirse como:",
+          "opciones": {
+            "a": "Es toda área que presente deficiencias relacionadas al porcentaje de oxígeno, y contenga toxinas y contaminantes que produzcan daños al medio ambiente.",
+            "b": "N/A",
+            "c": "Es todo ambiente que presente deficiencias relacionadas al porcentaje de CO2, y que contenga tóxicos o contaminantes que produzcan lesiones.",
+            "d": "Es toda atmósfera que presenta deficiencias relacionadas al porcentaje de oxígeno, contenga tóxicos o contaminantes que produzcan enfermedades."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 120,
+          "pregunta": "Se debe revisar mensualmente en el mantenimiento e inspección del EPRA:",
+          "opciones": {
+            "a": "Identificar posibles escapes alrededor de las válvulas y las conexiones de cilindro de aire.",
+            "b": "Verificar los manómetros, las válvulas, el regulador, la válvula de exhalación y la alarma de baja presión.",
+            "c": "Verificar que los componentes no estén deteriorados.",
+            "d": "Todas las anteriores."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 121,
+          "pregunta": "¿Qué normas exigen la inspección del EPRA?",
+          "opciones": {
+            "a": "NFPA 1404",
+            "b": "NFPA 1500",
+            "c": "Todas las anteriores.",
+            "d": "NFPA 1852"
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 122,
+          "pregunta": "¿Cuáles son los tipos de equipos autónomos?",
+          "opciones": {
+            "a": "Equipos autónomos de circuito abierto y circuito cerrado.",
+            "b": "Equipos autónomos de circuito abierto y ampliado.",
+            "c": "Equipos autónomos de presión positiva y presión negativa.",
+            "d": "Equipos semiautónomos y equipos de línea de aire."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 123,
+          "pregunta": "¿Cuál NO es un método para colocarse el EPRA?",
+          "opciones": {
+            "a": "Método sobre la cabeza.",
+            "b": "Método chaqueta o saco.",
+            "c": "Método sobre pedestal.",
+            "d": "N/A"
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 124,
+          "pregunta": "¿Qué significa IDLH?",
+          "opciones": {
+            "a": "Peligro inmediato para el virus o la SARS.",
+            "b": "Inmediatamente peligroso para la vida y la salud.",
+            "c": "Peligro intermitente para la vida o la salud.",
+            "d": "Immediately dangerous to liquids or humanity."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 125,
+          "pregunta": "El equipo de respiración de circuito cerrado se refiere a:",
+          "opciones": {
+            "a": "Todas las anteriores.",
+            "b": "Conocido también como equipo de sistema de aire recirculado, ya que el aire exhalado del usuario permanece en el sistema y se reutiliza.",
+            "c": "También se le conoce como sistema a demanda, de presión positiva en la máscara y se expulsa el aire exhalado al exterior.",
+            "d": "También se le conoce como equipo de protección respiratoria de oxígeno comprimido."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 126,
+          "pregunta": "Entre los requisitos para utilizar el EPRA, el usuario debe:",
+          "opciones": {
+            "a": "Contar con una buena condición física, no influye la salud, no contar con problemas respiratorios y que el usuario padezca de problemas de gripe.",
+            "b": "Todos los anteriores.",
+            "c": "El usuario puede usar el equipo en incendios sin necesidad de EPP, siempre y cuando no tenga problemas respiratorios.",
+            "d": "Tener buena condición de salud y estado físico, no tener síndromes claustrofóbicos, entrenamiento intenso, buen control emocional y aplicar un adecuado patrón respiratorio."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 127,
+          "pregunta": "Sobre la normativa para la protección respiratoria se dice que:",
+          "opciones": {
+            "a": "NFPA 1981: Norma sobre aparatos de respiración autónomos de circuito abierto (SCBA) para servicios de emergencia: edición 2018.",
+            "b": "NFPA 2021: Norma sobre equipos de respiración autónomos de circuito abierto (SCBA) para servicios de bomberos: edición 2018.",
+            "c": "NFPA 1991: Norma sobre aparatos de respiración autónomos de circuito abierto (SCBA) para servicios de bomberos: edición 2018.",
+            "d": "NFPA 1992: Norma sobre equipos de respiración autónomos de circuito abierto (SCBA) para servicios de bomberos: edición 2017."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 128,
+          "pregunta": "Sobre los puntos a revisar de mantenimiento e inspección diaria / semanal del EPRA, es correcto afirmar que:",
+          "opciones": {
+            "a": "El equipo se debe sumergir en desinfectantes para retirar todos los contaminantes.",
+            "b": "La máscara debe limpiarse con agua fría y un desinfectante alcalino, verificando la válvula de inhalación.",
+            "c": "El sistema de arnés debe estar en buenas condiciones. Todas las válvulas deben funcionar. Los EPRA deben limpiarse y desinfectarse inmediatamente después de cada uso.",
+            "d": "Todas son correctas."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 129,
+          "pregunta": "Características del circuito cerrado de equipos autónomos:",
+          "opciones": {
+            "a": "Son aquellos equipos que aprovechan la mezcla respiratoria exhalada por el usuario, para regenerarla en forma que pueda ser nuevamente inspirada.",
+            "b": "Todas son correctas.",
+            "c": "Son aquellos que regeneran el aire, mediante un cartucho que produce oxígeno, por intermedio de una reacción química.",
+            "d": "Se les conoce a los equipos de sistema de aire recirculado, en los que el aire exhalado del usuario permanece en el sistema y se reutiliza."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 130,
+          "pregunta": "¿Cuál NO es una parte del EPRA?",
+          "opciones": {
+            "a": "Cilindro de suministro de aire y arnés de transporte.",
+            "b": "Máscara y unidad reguladora de presión.",
+            "c": "Todos son correctos.",
+            "d": "Visor térmico y regulador de audio."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 131,
+          "pregunta": "Sobre la normativa para la protección respiratoria, se dice que:",
+          "opciones": {
+            "a": "El SCBA de extinción de incendios puede etiquetarse como certificado por NIOSH, compatible con NFPA y compatible con EN.",
+            "b": "Todos son correctos.",
+            "c": "El SCBA designado para uso dentro de atmósferas químicas, biológicas, radiológicas y nucleares o CBRN debe tener la certificación NIOSH 42 CFR parte 84 y la NFPA 1981.",
+            "d": "En lo que respecta a protección respiratoria, cada 5 años se publica una nueva edición de la norma NFPA 1981."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 132,
+          "pregunta": "¿Cuál NO es un componente del capote NFPA 1971? (Sección pág. 20)",
+          "opciones": {
+            "a": "Dispositivo de rescate con descensor (drd).",
+            "b": "Muñequeras y collares.",
+            "c": "Cintas retroreflectivas.",
+            "d": "Sistema de cierre."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 133,
+          "pregunta": "¿Cuál NO es un tipo de equipos de protección personal? (Sección pág. 20)",
+          "opciones": {
+            "a": "EPP contra incendios estructurales y forestales.",
+            "b": "Uniformes de estación y trabajo (faena) y otros.",
+            "c": "EPP de protección solar.",
+            "d": "EPP de protección especial encapsulado."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 134,
+          "pregunta": "¿Cuál NO es una consideración de seguridad del EPP? (Sección pág. 20)",
+          "opciones": {
+            "a": "Nunca use un EPP que no se ajusta porque brindará una protección reducida.",
+            "b": "Siempre asegúrese de que la prenda esté húmeda antes de llevarla al fuego.",
+            "c": "El EPP lo aísla del calor de un incendio. Esto protegerá su vida, pero también retrasará su conocimiento de los aumentos de temperatura.",
+            "d": "Siempre considere el diseño y el propósito de su ropa protectora, y sea especialmente consciente de las limitaciones de cada prenda."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 135,
+          "pregunta": "¿Cuál NO es una parte del casco? (Sección pág. 20)",
+          "opciones": {
+            "a": "Cintas reflexivas, borde del casco.",
+            "b": "Forro exterior, protector de Nomex.",
+            "c": "Visera de policarbonato, carrillera de Nomex.",
+            "d": "Forro exterior, carrillera de soga, borde del casco."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 136,
+          "pregunta": "¿Cuáles son las características del Equipo de Protección Personal o EPP? (Sección pág. 20)",
+          "opciones": {
+            "a": "Incluye aparatos de respiración autónoma (EPRA o SCBA por sus siglas en inglés), y dispositivos del sistema de seguridad de alerta personal (PASS).",
+            "b": "Equipo que usan los bomberos en el servicio de atención de emergencias.",
+            "c": "Incluye cascos, abrigos, pantalones, botas, protección para los ojos, protección auditiva, guantes protectores, capuchas protectoras.",
+            "d": "Todas son correctas."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 137,
+          "pregunta": "¿Cuáles son las partes del guante? (Sección pág. 20)",
+          "opciones": {
+            "a": "Capa interna de lana (protección térmica hasta la muñeca).",
+            "b": "Capa externa de material resistente: Cuero, Kevlar, Arashield, Nomex, etc.",
+            "c": "Todas son correctas.",
+            "d": "Capa intermedia impermeable."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 138,
+          "pregunta": "¿Conjunto de elementos utilizados por el personal capacitado y/o entrenado en los trabajos de control y extinción de incendios? (Sección pág. 21)",
+          "opciones": {
+            "a": "Escalas, pitones y radios.",
+            "b": "Autobomba.",
+            "c": "EPRA.",
+            "d": "EPP."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 139,
+          "pregunta": "En el capote y pantalón, es la capa destinada a mantener el equilibrio térmico del cuerpo humano evitando el estrés calorífico. (Sección pág. 21)",
+          "opciones": {
+            "a": "Ninguna de las anteriores.",
+            "b": "Barrera exotérmica o forro grueso interior.",
+            "c": "Barrera térmica o forro medio interior.",
+            "d": "Barrera térmica o forro grueso interior."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 140,
+          "pregunta": "Sobre las características de las botas, señale la alternativa correcta: (Sección pág. 21)",
+          "opciones": {
+            "a": "Debe pasar pruebas de resistencia a la abrasión y al calor radiante y convectivo, rigidez dieléctrica.",
+            "b": "Sujetador, caña y caucho, planta antideslizante y con banda de acero, puntera de acero.",
+            "c": "Todas son correctas.",
+            "d": "Debe pasar pruebas de impacto, resistencia a la llama, de punzonamiento."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 141,
+          "pregunta": "¿A cuántos decibelios deben sonar los sistemas de seguridad de alerta personal (PASS)? (Sección pág. 21)",
+          "opciones": {
+            "a": "Al menos 95 decibelios (dBA).",
+            "b": "Ninguna de las anteriores.",
+            "c": "Al menos 85 decibelios (dBA).",
+            "d": "Al menos 75 decibelios (dBA)."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 142,
+          "pregunta": "¿Cuál NO es una desventaja del uso del EPRA? (Sección pág. 22)",
+          "opciones": {
+            "a": "Visión ilimitada por el tamaño del visor.",
+            "b": "Peso y volumen depende de la marca y modelo.",
+            "c": "Tiempo depende de la condición física y entrenamiento del usuario.",
+            "d": "Movimiento es limitado por el equipo."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 143,
+          "pregunta": "¿Cuáles son las ventajas en el uso del EPRA? (Sección pág. 22)",
+          "opciones": {
+            "a": "Proporciona protección respiratoria ante atmósferas tóxicas, son ligeros, facilita la movilización del bombero para labores de búsqueda y rescate y para la extinción de incendios.",
+            "b": "Actualmente los equipos son ligeros gracias a las aplicaciones de vidrio en su estructura.",
+            "c": "Brinda protección frente al aire caliente de un incendio. Se usa a libre demanda y tiene presión negativa.",
+            "d": "Ninguna de las anteriores."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 144,
+          "pregunta": "¿Qué significa IDLH? (Sección pág. 22)",
+          "opciones": {
+            "a": "Immediately Dangerous to Liquids or Humanity.",
+            "b": "Peligro inmediato para el virus o la SARS.",
+            "c": "Peligro intermitente para la vida o la salud.",
+            "d": "Inmediatamente peligroso para la vida y la salud."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 145,
+          "pregunta": "Características del circuito cerrado de equipos autónomos: (Sección pág. 22)",
+          "opciones": {
+            "a": "Se les conoce a los equipos de sistema de aire recirculado, ya que el aire exhalado del usuario permanece en el sistema y se reutiliza.",
+            "b": "Todas son correctas.",
+            "c": "Son aquellos equipos que aprovechan la mezcla respiratoria exhalada por el usuario, para regenerarla en forma que pueda ser nuevamente inspirada.",
+            "d": "Son aquellos que regeneran el aire, mediante un cartucho que produce oxígeno por intermedio de una reacción química."
+          },
+          "respuesta_correcta": "b",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 146,
+          "pregunta": "Del aire que respiramos, ¿cuál es la afirmación correcta? (Sección pág. 22)",
+          "opciones": {
+            "a": "21% de oxígeno, 78% de nitrógeno en volumen y el otro 1% otros gases.",
+            "b": "21% de oxígeno, 76% de hidrógeno en volumen y el otro 3% otros gases.",
+            "c": "21% de oxígeno, 78% de hidrógeno en volumen y el otro 1% otros gases.",
+            "d": "12% de oxígeno, 78% de nitrógeno en volumen y el otro 10% otros gases."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 147,
+          "pregunta": "En cuanto a las pruebas de las piezas faciales, es correcto afirmar que: (Sección pág. 23)",
+          "opciones": {
+            "a": "Todas las anteriores.",
+            "b": "Los tipos de prueba de caretas en América del Norte y Europa son similares, aunque los parámetros de prueba NFPA pueden ser más estrictos.",
+            "c": "La prueba de calor radiante NFPA, la carga aplicada a las piezas faciales, es casi el doble del nivel de kilovatios de EN, aunque con una menor duración de la carga.",
+            "d": "Las piezas faciales completas probadas según EN 136 se clasifican en tres categorías según el uso previsto; algunos están restringidos en cuanto a contenido de metal."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 148,
+          "pregunta": "Sobre las recomendaciones de mantenimiento e inspección diaria/semanal del EPRA, es incorrecto decir que: (Sección pág. 23)",
+          "opciones": {
+            "a": "Verificar el funcionamiento de la alarma de baja presión.",
+            "b": "No utilice toallas de papel para secar el lente.",
+            "c": "El arnés debe estar en buenas condiciones con los correajes extendidos.",
+            "d": "La NFPA 1500, NFPA 1410 y NFPA 1852 exigen que todos los EPRA se inspeccionen."
+          },
+          "respuesta_correcta": "d",
+          "con_duda": false,
+          "observacion": "Es incorrecta porque la norma correcta de protección respiratoria es NFPA 1404, no NFPA 1410."
+        },
+        {
+          "id": 149,
+          "pregunta": "Sobre los puntos a revisar de mantenimiento e inspección diaria / semanal del EPRA, es correcto afirmar que: (Sección pág. 23)",
+          "opciones": {
+            "a": "El equipo se debe sumergir en desinfectantes para retirar todos los contaminantes.",
+            "b": "Todas son correctas.",
+            "c": "El sistema de arnés debe estar en buenas condiciones. Todas las válvulas deben funcionar. Los EPRA deben limpiarse y desinfectarse inmediatamente después de cada uso.",
+            "d": "La máscara debe limpiarse con agua fría y un desinfectante alcalino, verificando la válvula de inhalación."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 150,
+          "pregunta": "¿Cuál es la afirmación que no corresponde al mantenimiento e inspección anual del EPRA? (Sección pág. 23)",
+          "opciones": {
+            "a": "Los cilindros de acero y aluminio deben pasar una prueba hidrostática cada veinte años.",
+            "b": "El proveedor del servicio debe ser capaz de desmontar el aparato en sus componentes básicos y llevar a cabo pruebas.",
+            "c": "Los cilindros deben estar marcados con un sello o etiqueta con la fecha de fabricación y de la última prueba hidrostática.",
+            "d": "El mantenimiento, pruebas y reparaciones deben realizarse según las recomendaciones del fabricante por técnicos certificados por este."
+          },
+          "respuesta_correcta": "a",
+          "con_duda": false,
+          "observacion": null
+        },
+        {
+          "id": 151,
+          "pregunta": "¿Cuáles son los tipos de equipos autónomos? (Sección pág. 24)",
+          "opciones": {
+            "a": "Equipos autónomos de circuito abierto y ampliado.",
+            "b": "Equipos autónomos de presión positiva y presión negativa.",
+            "c": "Equipos autónomos de circuito abierto y circuito cerrado.",
+            "d": "Equipo semiautónomo y equipos con líneas de aire."
+          },
+          "respuesta_correcta": "c",
+          "con_duda": false,
+          "observacion": null
+        }
+      ]
+    }
+  ]
+}
