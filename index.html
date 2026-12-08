@@ -4402,6 +4402,326 @@
         border-color: #047857 !important;
         box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
     }
+    /* === Sala de Simulacro en Vivo (QR + Enlace + Ranking en tiempo real) === */
+    .sim-setup-actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 4px;
+    }
+    .btn.btn-live-room {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1.5px solid #0284c7 !important;
+        background: #f0f9ff !important;
+        color: #0369a1 !important;
+        font-weight: 700;
+        border-radius: 12px;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn.btn-live-room:hover,
+    .btn.btn-live-room:focus {
+        background: #e0f2fe !important;
+        color: #075985 !important;
+    }
+    .btn.btn-live-room.is-active,
+    .btn.btn-live-room.is-active:hover,
+    .btn.btn-live-room.is-active:focus {
+        background: #0284c7 !important;
+        color: #ffffff !important;
+        border-color: #0369a1 !important;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+    .btn-live-room[hidden] {
+        display: none !important;
+    }
+    dialog.live-room-dialog {
+        width: min(720px, calc(100vw - 24px));
+        max-height: 90vh;
+        margin: auto;
+        padding: 0;
+        border: 1px solid #cbd5e1;
+        border-radius: 18px;
+        background: #f8fafc;
+        color: #0f172a;
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.35);
+        overflow: hidden;
+    }
+    dialog.live-room-dialog::backdrop {
+        background: rgba(15, 23, 42, 0.68);
+        backdrop-filter: blur(4px);
+    }
+    dialog.live-room-dialog[open] {
+        display: flex;
+        flex-direction: column;
+    }
+    .lr-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 22px 14px;
+        background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+        color: #ffffff;
+    }
+    .lr-header h3 {
+        margin: 0;
+        font-size: 1.14rem;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .lr-header p {
+        margin: 4px 0 0;
+        font-size: 0.84rem;
+        color: #e0f2fe;
+        line-height: 1.4;
+    }
+    .lr-close {
+        border: 0;
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 20px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .lr-close:hover {
+        background: rgba(255, 255, 255, 0.26);
+    }
+    .lr-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 22px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .lr-tab {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .lr-tab.is-active {
+        background: #0284c7;
+        border-color: #0284c7;
+        color: #ffffff;
+    }
+    .lr-body {
+        padding: 18px 22px 22px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .lr-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 15px 16px;
+    }
+    .lr-field-label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+    .lr-input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 0.92rem;
+        color: #0f172a;
+        background: #ffffff;
+    }
+    .lr-radio-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .lr-radio-card {
+        border: 1.5px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 10px 12px;
+        cursor: pointer;
+        background: #f8fafc;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.84rem;
+        line-height: 1.35;
+    }
+    .lr-radio-card.is-selected {
+        border-color: #0284c7;
+        background: #f0f9ff;
+    }
+    .lr-qr-layout {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+    }
+    .lr-qr-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #ffffff;
+    }
+    .lr-qr-box img {
+        width: 200px;
+        height: 200px;
+        border-radius: 8px;
+        display: block;
+    }
+    .lr-room-code {
+        font-size: 1.15rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        color: #0369a1;
+        background: #e0f2fe;
+        padding: 4px 12px;
+        border-radius: 999px;
+    }
+    .lr-share-url {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #f8fafc;
+        font-size: 0.8rem;
+        color: #334155;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .lr-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    .lr-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: #ffffff;
+        color: #0f172a;
+        text-decoration: none;
+    }
+    .lr-btn.is-primary {
+        background: #0284c7;
+        border-color: #0369a1;
+        color: #ffffff;
+    }
+    .lr-btn.is-whatsapp {
+        background: #16a34a;
+        border-color: #15803d;
+        color: #ffffff;
+    }
+    .lr-leaderboard {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .lr-row {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 13px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #ffffff;
+    }
+    .lr-row.is-me {
+        border-color: #0284c7;
+        background: #f0f9ff;
+    }
+    .lr-rank {
+        font-size: 1rem;
+        font-weight: 800;
+        text-align: center;
+        color: #0f172a;
+    }
+    .lr-name {
+        font-weight: 750;
+        font-size: 0.92rem;
+        color: #0f172a;
+    }
+    .lr-meta {
+        font-size: 0.78rem;
+        color: #475569;
+        margin-top: 3px;
+    }
+    .lr-progress-bar {
+        margin-top: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+    }
+    .lr-progress-fill {
+        height: 100%;
+        background: #0284c7;
+        border-radius: 999px;
+        transition: width 0.25s ease;
+    }
+    .lr-score-badge {
+        font-size: 0.85rem;
+        font-weight: 800;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #0f172a;
+        white-space: nowrap;
+    }
+    .lr-score-badge.is-done {
+        background: #dcfce7;
+        color: #166534;
+    }
+    .lr-results-panel {
+        margin: 16px 0;
+        padding: 16px 18px;
+        border: 1px solid #bae6fd;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    }
+    .lr-results-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+        .lr-qr-layout,
+        .lr-radio-row {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 </head>
 <body>
@@ -4737,7 +5057,10 @@
                     </label>
                 </div>
             </div>
-            <button class="btn" id="btn-start-sim" onclick="startSimulation()"><span>Comenzar simulacro</span><span class="start-arrow" aria-hidden="true">→</span></button>
+            <div class="sim-setup-actions-row">
+                <button class="btn" id="btn-start-sim" onclick="startSimulation()"><span>Comenzar simulacro</span><span class="start-arrow" aria-hidden="true">→</span></button>
+                <button class="btn btn-live-room" id="btn-open-share-room-setup" type="button" onclick="window.openLiveRoomModal()" title="Comparte este examen por Código QR o enlace para rendirlo en simultáneo con ranking en vivo">🏆 Compartir / Sala en vivo</button>
+            </div>
             <div class="sim-secure-note"><span class="secure-note-icon" aria-hidden="true">⏱️</span><span><strong>Tiempo por evaluación.</strong> Sugerido: 15 minutos por lección, 30 minutos por examen final de módulo y 120 minutos (2 horas) para el examen final general de 100 preguntas.</span></div>
             <div class="sim-time-guide">Puedes usar el tiempo sugerido automáticamente o elegir la duración que prefieras arriba antes de iniciar.</div>
         </div>
@@ -4766,6 +5089,7 @@
                     <strong id="sim-time-remaining">15:00</strong>
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <button class="btn btn-live-room" id="btn-open-share-room-active" type="button" onclick="window.openLiveRoomModal()" title="Ver Código QR, enlace o ranking en vivo del grupo">🏆 Sala / QR</button>
                     <button class="btn btn-sim-autoadvance is-active" id="btn-sim-autoadvance" type="button" aria-pressed="true" onclick="window.toggleSimulationAutoAdvance()" title="Avanza automáticamente a la siguiente pregunta con animación cuando eliges la respuesta correcta">⚡ Auto-avance: ON</button>
                     <button class="btn btn-sim-blind" id="btn-sim-blind-mode" type="button" aria-pressed="false" onclick="window.toggleSimulationBlindMode()" title="Oculta si tu respuesta es correcta o incorrecta hasta terminar el examen">👁️ Ocultar respuestas</button>
                     <button class="btn" id="btn-sim-finish-early" type="button" style="background:var(--success); color:#ffffff;" onclick="finishSimulation()" aria-label="Terminar el examen ahora y calificar las preguntas respondidas">Terminar examen ✔</button>
@@ -4809,6 +5133,7 @@
                         </button>
                     </div>
                 </section>
+                <section id="live-room-results-panel" class="lr-results-panel" hidden aria-label="Ranking en vivo de la sala compartida"></section>
                 <div class="sim-results-actions">
                     <button class="btn btn-study-report" id="btn-open-study-report" type="button" onclick="openSimulationStudyReport()" aria-label="Abrir reporte detallado de lecciones y temas para estudiar">
                         <span aria-hidden="true">📊</span>
@@ -4916,6 +5241,41 @@
             <div class="sr-footer">
                 <span>Referencia: Manual Completo ESBAS CFBB-Ver-2025 (Lecciones 1 a 34). Solo análisis de estudio.</span>
                 <button type="button" class="sr-action-btn" onclick="closeSimulationStudyReport()">Cerrar</button>
+            </div>
+        </dialog>
+        <dialog id="live-room-dialog" class="live-room-dialog" aria-labelledby="live-room-dialog-title" aria-modal="true">
+            <div class="lr-header">
+                <div>
+                    <h3 id="live-room-dialog-title">Sala de Simulacro en Vivo</h3>
+                    <p id="live-room-dialog-subtitle">Comparte este examen por QR o enlace. Cada participante responde por separado sin alterar las respuestas de los demás.</p>
+                </div>
+                <button type="button" class="lr-close" aria-label="Cerrar ventana" onclick="window.closeLiveRoomModal()">&times;</button>
+            </div>
+            <div class="lr-tabs" id="lr-tabs" hidden>
+                <button type="button" class="lr-tab is-active" id="lr-tab-share" onclick="window.switchLiveRoomTab('share')">📲 QR y Enlace</button>
+                <button type="button" class="lr-tab" id="lr-tab-board" onclick="window.switchLiveRoomTab('board')">🏆 Ranking en vivo (<span id="lr-tab-count">0</span>)</button>
+            </div>
+            <div class="lr-body" id="live-room-dialog-body"></div>
+        </dialog>
+
+        <dialog id="live-room-join-dialog" class="live-room-dialog" aria-labelledby="live-room-join-title" aria-modal="true">
+            <div class="lr-header">
+                <div>
+                    <h3 id="live-room-join-title">Unirse a Sala de Simulacro en Vivo</h3>
+                    <p id="live-room-join-subtitle">Tus respuestas serán privadas y tu avance aparecerá en el ranking del grupo.</p>
+                </div>
+                <button type="button" class="lr-close" aria-label="Cerrar" onclick="document.getElementById('live-room-join-dialog')?.close()">&times;</button>
+            </div>
+            <div class="lr-body">
+                <div class="lr-card" id="lr-join-exam-summary"></div>
+                <div class="lr-card">
+                    <label class="lr-field-label" for="lr-join-name-input">Tu nombre o apodo para el ranking</label>
+                    <input type="text" id="lr-join-name-input" class="lr-input" maxlength="40" placeholder="Ej. Carlos Pérez / B-10">
+                    <div class="lr-btn-row" style="margin-top:14px;">
+                        <button type="button" class="lr-btn is-primary" id="lr-join-confirm-btn" onclick="window.confirmJoinLiveRoom()">🚀 Entrar al examen ahora</button>
+                        <button type="button" class="lr-btn" onclick="document.getElementById('live-room-join-dialog')?.close()">Cancelar</button>
+                    </div>
+                </div>
             </div>
         </dialog>
     </div>
@@ -7378,6 +7738,7 @@
             window.refreshSimulationModuleDropdown('all');
             window.switchView('sim');
             showWelcomeBanner('estudiante');
+            await handleIncomingSharedExamUrl();
         } catch (error) {
             console.error('No se pudo preparar el banco público:', error);
             window.showToast('No se pudo cargar el banco de preguntas. Recarga la página e inténtalo nuevamente.', 'error');
@@ -8296,6 +8657,7 @@
             moduleSelect.disabled = true;
             window.refreshCustomSelect('sim-module');
             window.updateSimLessonDropdown('all');
+            if (typeof window.updateLiveRoomButtonsUI === 'function') window.updateLiveRoomButtonsUI();
             return;
         }
         moduleSelect.disabled = false;
@@ -8329,6 +8691,7 @@
         moduleSelect.value = allowedModules.includes(preferredModule) ? preferredModule : 'all';
         window.refreshCustomSelect('sim-module');
         window.updateSimLessonDropdown(moduleSelect.value);
+        if (typeof window.updateLiveRoomButtonsUI === 'function') window.updateLiveRoomButtonsUI();
     };
 
     window.updateSimLessonDropdown = function(moduleName) {
@@ -10163,6 +10526,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             }
         });
         renderSimulationStudyPlan(data);
+        if (window.__activeLiveRoom && isBankShareable(currentSimulationBankType)) syncMyLiveRoomProgress('finished', data);
+        if (typeof renderLiveRoomResultsPanel === 'function') renderLiveRoomResultsPanel();
         const exportPanel = document.querySelector('.review-export-panel');
         if (exportPanel) {
             exportPanel.classList.remove('is-visible');
@@ -10231,7 +10596,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 }
                 const localQuestions = getLocalSimulationQuestions(modFilter, lessonFilter);
                 if (!localQuestions.length) throw new Error('No hay preguntas disponibles para el módulo y la lección seleccionados en este banco.');
-                currentSimulationQuestions = localQuestions;
+                currentSimulationQuestions = (window.__activeLiveRoom?.orderMode === 'same' && window.__activeLiveRoom?.seed) ? applySeededExamOrderToQuestions(localQuestions, window.__activeLiveRoom.seed) : localQuestions;
                 currentSimulationSessionId = null;
                 currentSimulationMode = 'local';
             } else {
@@ -10266,6 +10631,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             }
 
             userAnswers = {};
+            window.__liveRoomStartTimestamp = Date.now();
+            if (window.__activeLiveRoom && !isBankShareable(currentSimulationBankType)) window.leaveLiveRoom?.();
+            window.updateLiveRoomButtonsUI?.();
             window.__fullExamBaselineResult = null;
             window.__fullExamBaselineQuestions = null;
             window.__keepFailedDrillActive = false;
@@ -10316,6 +10684,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             window.updateSimulationSessionHeading();
             window.renderSimulationQuestions();
             window.showSimQuestion(0);
+            if (window.__activeLiveRoom && isBankShareable(currentSimulationBankType)) syncMyLiveRoomProgress('in_progress');
             if (currentSimulationMode === 'local' && !currentUser.isPublicVisitor && currentSimulationBankType === 'ai') {
                 window.showToast('El simulacro inició en modo local. El resultado no se guardará en Firebase.', 'error');
             }
@@ -10753,6 +11122,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 scheduleCorrectAnswerAutoAdvance(currentSimIndex);
             }
         }
+        if (window.__activeLiveRoom && isBankShareable(currentSimulationBankType)) syncMyLiveRoomProgress('in_progress');
     };
 
     window.toggleQuestionUnsure = function(questionId, button) {
@@ -11140,6 +11510,698 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             simulationTimeExpired = false;
         }
     };
+    // === Sala de Simulacro en Vivo (QR + Enlace + Ranking en tiempo real) ===
+    // Lista blanca estricta: Preguntados ('real-final-2026') NUNCA puede compartirse ni cargarse por enlace.
+    const ALLOWED_SHAREABLE_BANKS = [
+        'ai',
+        'advanced-ai',
+        'basic-ai',
+        'intermediate-ai',
+        'dates-ai',
+        'nfpa-ai',
+        'real',
+        'lo-mas-preguntable',
+        'esbas-2025'
+    ];
+    const LIVE_ROOM_NAME_STORAGE_KEY = 'esbas_live_room_participant_name';
+    const LIVE_ROOM_PARTICIPANT_ID_KEY = 'esbas_live_room_participant_id';
+
+    window.__activeLiveRoom = null;
+    window.__liveRoomParticipants = [];
+    window.__liveRoomUnsubscribe = null;
+    window.__liveRoomStartTimestamp = null;
+    window.__pendingJoinLiveRoom = null;
+    let currentLiveRoomModalTab = 'share';
+    let liveRoomDraftOrderMode = 'individual';
+    let liveRoomIncomingHandled = false;
+
+    function lrEscapeHtml(text) {
+        return String(text || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function isBankShareable(bankType) {
+        return ALLOWED_SHAREABLE_BANKS.includes(String(bankType || '').trim()) && bankType !== 'real-final-2026';
+    }
+
+    function getMyLiveRoomParticipantId() {
+        try {
+            let pid = window.localStorage.getItem(LIVE_ROOM_PARTICIPANT_ID_KEY) || '';
+            if (!pid || pid.length < 8) {
+                pid = 'p_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+                window.localStorage.setItem(LIVE_ROOM_PARTICIPANT_ID_KEY, pid);
+            }
+            return pid;
+        } catch (_) {
+            if (!window.__memLiveParticipantId) {
+                window.__memLiveParticipantId = 'p_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+            }
+            return window.__memLiveParticipantId;
+        }
+    }
+
+    function getSavedLiveRoomParticipantName() {
+        try {
+            return (window.localStorage.getItem(LIVE_ROOM_NAME_STORAGE_KEY) || '').trim();
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function saveLiveRoomParticipantName(name) {
+        try {
+            if (name && name.trim()) {
+                window.localStorage.setItem(LIVE_ROOM_NAME_STORAGE_KEY, name.trim().slice(0, 40));
+            }
+        } catch (_) {}
+    }
+
+    function generateLiveRoomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'ESB';
+        for (let i = 0; i < 4; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+    }
+
+    function mulberry32Seeded(seed) {
+        let t = Number(seed) >>> 0;
+        return function() {
+            t += 0x6D2B79F5;
+            let r = Math.imul(t ^ (t >>> 15), 1 | t);
+            r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+            return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function seededShuffleArray(items, randFn) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(randFn() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function applySeededExamOrderToQuestions(questions, seed) {
+        const rand = mulberry32Seeded(seed || 2026);
+        const canonical = questions.slice().sort((a, b) => String(a.id).localeCompare(String(b.id)));
+        const ordered = seededShuffleArray(canonical, rand);
+        return ordered.map(question => {
+            const source = typeof getSimulationQuestionSource === 'function' ? getSimulationQuestionSource(question) : question;
+            const keys = ['a', 'b', 'c', 'd'];
+            const origOpts = source?.opciones || question?.opciones || {};
+            const origCorrect = String(source?.respuesta || question?.respuesta || '').toLowerCase();
+            if (!keys.every(k => typeof origOpts[k] === 'string' && origOpts[k].length) || !keys.includes(origCorrect)) {
+                return question;
+            }
+            const entries = keys.map(k => ({
+                originalKey: k,
+                text: origOpts[k],
+                isCorrect: k === origCorrect
+            }));
+            const shuffled = seededShuffleArray(entries, rand);
+            const newOpts = {};
+            let newCorrect = origCorrect;
+            shuffled.forEach((entry, idx) => {
+                const newKey = keys[idx];
+                newOpts[newKey] = entry.text;
+                if (entry.isCorrect) newCorrect = newKey;
+            });
+            return {
+                ...source,
+                ...question,
+                opciones: newOpts,
+                respuesta: newCorrect,
+                _optionsShuffledForAttempt: true
+            };
+        });
+    }
+
+    function getCurrentExamShareConfig() {
+        const moduleSelect = document.getElementById('sim-module');
+        const lessonSelect = document.getElementById('sim-lesson');
+        const isActiveView = document.getElementById('sim-active')?.style.display !== 'none';
+        const modVal = (isActiveView && currentSimulationContext?.module) ? currentSimulationContext.module : (moduleSelect?.value || 'all');
+        const lessonVal = (isActiveView && currentSimulationContext?.lesson) ? String(currentSimulationContext.lesson) : String(lessonSelect?.value || 'all');
+        const timeMode = String(window.__selectedSimTimeMode || 'auto');
+        const timeMinutes = typeof getSimulationTimeLimitMinutes === 'function' ? getSimulationTimeLimitMinutes(lessonVal) : null;
+        return {
+            bank: String(currentSimulationBankType || 'advanced-ai'),
+            bankLabel: typeof getSimulationBankLabel === 'function' ? getSimulationBankLabel(currentSimulationBankType) : currentSimulationBankType,
+            module: modVal,
+            lesson: lessonVal,
+            timeMode: timeMode,
+            timeMinutes: timeMinutes
+        };
+    }
+
+    function buildDirectExamUrl(cfg, roomCode = '') {
+        const url = new URL(window.location.href.split('?')[0].split('#')[0]);
+        if (roomCode) {
+            url.searchParams.set('room', roomCode);
+        } else {
+            url.searchParams.set('bank', cfg.bank);
+            if (cfg.module) url.searchParams.set('mod', cfg.module);
+            if (cfg.lesson) url.searchParams.set('lesson', cfg.lesson);
+            if (cfg.timeMode) url.searchParams.set('tmode', cfg.timeMode);
+            if (cfg.timeMinutes) url.searchParams.set('tmin', String(cfg.timeMinutes));
+        }
+        return url.toString();
+    }
+
+    function getQrImageUrl(targetUrl) {
+        return 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(targetUrl);
+    }
+
+    function formatElapsedShort(seconds) {
+        const s = Math.max(0, Math.floor(Number(seconds) || 0));
+        const mm = Math.floor(s / 60);
+        const ss = s % 60;
+        return mm + 'm ' + String(ss).padStart(2, '0') + 's';
+    }
+
+    window.updateLiveRoomButtonsUI = function() {
+        const allowed = isBankShareable(currentSimulationBankType);
+        const count = Array.isArray(window.__liveRoomParticipants) ? window.__liveRoomParticipants.length : 0;
+        const activeRoom = window.__activeLiveRoom;
+        const setupBtn = document.getElementById('btn-open-share-room-setup');
+        const activeBtn = document.getElementById('btn-open-share-room-active');
+        if (setupBtn) {
+            setupBtn.hidden = !allowed;
+            setupBtn.style.display = allowed ? 'inline-flex' : 'none';
+            setupBtn.classList.toggle('is-active', Boolean(activeRoom));
+            setupBtn.textContent = activeRoom ? ('🏆 Sala ' + activeRoom.code + ' (' + count + ')') : '🏆 Compartir / Sala en vivo';
+        }
+        if (activeBtn) {
+            activeBtn.hidden = !allowed;
+            activeBtn.style.display = allowed ? 'inline-flex' : 'none';
+            activeBtn.classList.toggle('is-active', Boolean(activeRoom));
+            activeBtn.textContent = activeRoom ? ('🏆 Sala (' + count + ')') : '🏆 Sala / QR';
+        }
+        const tabCount = document.getElementById('lr-tab-count');
+        if (tabCount) tabCount.textContent = String(count);
+    };
+
+    function sortLiveRoomParticipants(list) {
+        return list.slice().sort((a, b) => {
+            const aDone = a.status === 'finished' ? 1 : 0;
+            const bDone = b.status === 'finished' ? 1 : 0;
+            if (aDone !== bDone) return bDone - aDone;
+            const pDiff = (Number(b.precision) || 0) - (Number(a.precision) || 0);
+            if (pDiff !== 0) return pDiff;
+            const cDiff = (Number(b.correct) || 0) - (Number(a.correct) || 0);
+            if (cDiff !== 0) return cDiff;
+            const aDiff = (Number(b.answered) || 0) - (Number(a.answered) || 0);
+            if (aDiff !== 0) return aDiff;
+            return (Number(a.elapsedSeconds) || 999999) - (Number(b.elapsedSeconds) || 999999);
+        });
+    }
+
+    function renderLeaderboardListHtml(participants) {
+        if (!Array.isArray(participants) || participants.length === 0) {
+            return '<div class="lr-card" style="text-align:center;color:#475569;">Aún no hay participantes conectados. Comparte el Código QR o enlace para que ingresen en vivo.</div>';
+        }
+        const myId = getMyLiveRoomParticipantId();
+        const sorted = sortLiveRoomParticipants(participants);
+        return '<div class="lr-leaderboard">' + sorted.map((p, idx) => {
+            const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : '#' + (idx + 1)));
+            const isMe = String(p.id || '') === myId;
+            const total = Math.max(1, Number(p.total) || 1);
+            const answered = Math.min(total, Math.max(0, Number(p.answered) || 0));
+            const pctProgress = Math.round((answered / total) * 100);
+            const isDone = p.status === 'finished';
+            const statusText = isDone
+                ? ('Finalizado · ' + (p.correct || 0) + '/' + total + ' aciertos · ' + formatElapsedShort(p.elapsedSeconds))
+                : ('Rindiendo: ' + answered + ' de ' + total + ' respondidas');
+            const badgeText = isDone ? (Number(p.precision || 0) + '%') : (pctProgress + '%');
+            return '<div class="lr-row ' + (isMe ? 'is-me' : '') + '">' +
+                '<div class="lr-rank">' + medal + '</div>' +
+                '<div>' +
+                    '<div class="lr-name">' + lrEscapeHtml(p.name || 'Participante') + (isMe ? ' <span style="color:#0284c7;font-size:0.78rem;">(Tú)</span>' : '') + '</div>' +
+                    '<div class="lr-meta">' + lrEscapeHtml(statusText) + '</div>' +
+                    '<div class="lr-progress-bar"><div class="lr-progress-fill" style="width:' + pctProgress + '%"></div></div>' +
+                '</div>' +
+                '<div class="lr-score-badge ' + (isDone ? 'is-done' : '') + '">' + lrEscapeHtml(badgeText) + '</div>' +
+            '</div>';
+        }).join('') + '</div>';
+    }
+
+    function renderLiveRoomResultsPanel() {
+        const panel = document.getElementById('live-room-results-panel');
+        if (!panel) return;
+        const room = window.__activeLiveRoom;
+        if (!room || !isBankShareable(currentSimulationBankType)) {
+            panel.hidden = true;
+            panel.innerHTML = '';
+            return;
+        }
+        const participants = window.__liveRoomParticipants || [];
+        const finished = participants.filter(p => p.status === 'finished');
+        const avgPrecision = finished.length
+            ? Math.round(finished.reduce((acc, p) => acc + (Number(p.precision) || 0), 0) / finished.length)
+            : null;
+        panel.hidden = false;
+        panel.innerHTML =
+            '<div class="lr-results-head">' +
+                '<div>' +
+                    '<div style="font-size:0.75rem;font-weight:800;color:#0369a1;letter-spacing:0.05em;">SALA EN VIVO · CÓDIGO ' + lrEscapeHtml(room.code) + '</div>' +
+                    '<div style="font-size:1.05rem;font-weight:800;color:#0f172a;">Ranking del grupo en tiempo real (' + participants.length + ')</div>' +
+                    (avgPrecision !== null ? '<div style="font-size:0.82rem;color:#475569;margin-top:2px;">Promedio del grupo finalizado: <strong>' + avgPrecision + '%</strong></div>' : '') +
+                '</div>' +
+                '<button type="button" class="lr-btn is-primary" onclick="window.openLiveRoomModal(\'share\')">📲 Ver QR / Invitar más</button>' +
+            '</div>' +
+            renderLeaderboardListHtml(participants);
+    }
+
+    function subscribeToLiveRoomParticipants(roomCode) {
+        if (typeof window.__liveRoomUnsubscribe === 'function') {
+            try { window.__liveRoomUnsubscribe(); } catch (_) {}
+            window.__liveRoomUnsubscribe = null;
+        }
+        if (!roomCode) return;
+        const colRef = collection(db, 'liveRooms', roomCode, 'participants');
+        window.__liveRoomUnsubscribe = onSnapshot(colRef, (snapshot) => {
+            const list = [];
+            snapshot.forEach(docSnap => {
+                list.push({ id: docSnap.id, ...(docSnap.data() || {}) });
+            });
+            window.__liveRoomParticipants = list;
+            window.updateLiveRoomButtonsUI();
+            const dialog = document.getElementById('live-room-dialog');
+            if (dialog && dialog.open && currentLiveRoomModalTab === 'board') {
+                renderLiveRoomDialogBody();
+            }
+            const resultsVisible = document.getElementById('sim-results')?.style.display !== 'none';
+            if (resultsVisible) renderLiveRoomResultsPanel();
+        }, (err) => {
+            console.warn('Error en listener de sala en vivo:', err);
+        });
+    }
+
+    async function syncMyLiveRoomProgress(status = 'in_progress', resultData = null) {
+        const room = window.__activeLiveRoom;
+        if (!room || !room.code || !isBankShareable(currentSimulationBankType)) return;
+        const myId = getMyLiveRoomParticipantId();
+        const myName = (room.myName || getSavedLiveRoomParticipantName() || 'Participante').slice(0, 40);
+        const total = resultData && Array.isArray(resultData.review)
+            ? resultData.review.length
+            : (Array.isArray(currentSimulationQuestions) ? currentSimulationQuestions.length : 0);
+        if (!total || total < 1) return;
+
+        let answered = 0;
+        let correct = 0;
+        let error = 0;
+        let blank = 0;
+        let precision = 0;
+
+        if (status === 'finished' && resultData) {
+            correct = Number(resultData.correctCount) || 0;
+            error = Number(resultData.errorCount) || 0;
+            blank = Number(resultData.blankCount) || 0;
+            answered = Math.min(total, correct + error);
+            precision = Number(resultData.precision) || 0;
+        } else {
+            const validIds = new Set(currentSimulationQuestions.map(q => String(q.id)));
+            answered = Object.keys(userAnswers || {}).filter(id => validIds.has(String(id))).length;
+        }
+
+        const elapsedSeconds = window.__liveRoomStartTimestamp
+            ? Math.max(0, Math.round((Date.now() - window.__liveRoomStartTimestamp) / 1000))
+            : 0;
+
+        try {
+            await setDoc(doc(db, 'liveRooms', room.code, 'participants', myId), {
+                name: myName,
+                total: Math.round(total),
+                answered: Math.round(answered),
+                correct: Math.round(correct),
+                error: Math.round(error),
+                blank: Math.round(blank),
+                precision: Math.round(precision),
+                status: status === 'finished' ? 'finished' : 'in_progress',
+                elapsedSeconds: elapsedSeconds,
+                updatedAt: Date.now()
+            }, { merge: true });
+        } catch (err) {
+            console.warn('No se pudo sincronizar avance con la sala en vivo:', err);
+        }
+    }
+
+    window.copyLiveRoomText = async function(text, message = 'Enlace copiado.') {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            if (typeof window.showToast === 'function') window.showToast(message, 'success');
+        } catch (err) {
+            if (typeof window.showToast === 'function') window.showToast('No se pudo copiar automáticamente.', 'error');
+        }
+    };
+
+    window.selectLiveRoomOrderMode = function(mode) {
+        liveRoomDraftOrderMode = mode === 'same' ? 'same' : 'individual';
+        document.querySelectorAll('[data-lr-order]').forEach(el => {
+            el.classList.toggle('is-selected', el.dataset.lrOrder === liveRoomDraftOrderMode);
+            const radio = el.querySelector('input[type="radio"]');
+            if (radio) radio.checked = el.dataset.lrOrder === liveRoomDraftOrderMode;
+        });
+    };
+
+    window.createLiveRoomAndShare = async function() {
+        const cfg = getCurrentExamShareConfig();
+        if (!isBankShareable(cfg.bank)) {
+            if (typeof window.showToast === 'function') {
+                window.showToast('Preguntados es privado y no se puede compartir.', 'error');
+            }
+            return;
+        }
+        const hostInput = document.getElementById('lr-host-name-input');
+        const hostName = (hostInput?.value || getSavedLiveRoomParticipantName() || 'Anfitrión').trim().slice(0, 40) || 'Anfitrión';
+        saveLiveRoomParticipantName(hostName);
+
+        const btn = document.getElementById('lr-create-room-btn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Creando sala...'; }
+
+        try {
+            const roomCode = generateLiveRoomCode();
+            const seed = Math.floor(100000 + Math.random() * 899999);
+            const roomData = {
+                bank: cfg.bank,
+                bankLabel: cfg.bankLabel,
+                module: cfg.module,
+                lesson: cfg.lesson,
+                timeMode: cfg.timeMode,
+                timeMinutes: cfg.timeMinutes ? Number(cfg.timeMinutes) : 0,
+                orderMode: liveRoomDraftOrderMode,
+                seed: seed,
+                hostName: hostName,
+                createdAt: Date.now()
+            };
+            await setDoc(doc(db, 'liveRooms', roomCode), roomData);
+
+            window.__activeLiveRoom = {
+                code: roomCode,
+                ...roomData,
+                myParticipantId: getMyLiveRoomParticipantId(),
+                myName: hostName
+            };
+            subscribeToLiveRoomParticipants(roomCode);
+            const isSimActive = document.getElementById('sim-active')?.style.display !== 'none';
+            if (isSimActive) {
+                if (!window.__liveRoomStartTimestamp) window.__liveRoomStartTimestamp = Date.now();
+                await syncMyLiveRoomProgress('in_progress');
+            }
+            window.updateLiveRoomButtonsUI();
+            currentLiveRoomModalTab = 'share';
+            renderLiveRoomDialogBody();
+            if (typeof window.showToast === 'function') {
+                window.showToast('Sala en vivo creada: ' + roomCode + '. ¡Comparte el QR o enlace!', 'success');
+            }
+        } catch (err) {
+            console.error('Error al crear sala en vivo:', err);
+            if (typeof window.showToast === 'function') {
+                window.showToast('No se pudo crear la sala en Firestore. Verifica tu conexión.', 'error');
+            }
+            if (btn) { btn.disabled = false; btn.textContent = '🏆 Crear Sala en Vivo con QR y Ranking'; }
+        }
+    };
+
+    window.leaveLiveRoom = function() {
+        if (typeof window.__liveRoomUnsubscribe === 'function') {
+            try { window.__liveRoomUnsubscribe(); } catch (_) {}
+            window.__liveRoomUnsubscribe = null;
+        }
+        window.__activeLiveRoom = null;
+        window.__liveRoomParticipants = [];
+        window.updateLiveRoomButtonsUI();
+        renderLiveRoomResultsPanel();
+        renderLiveRoomDialogBody();
+        if (typeof window.showToast === 'function') window.showToast('Saliste de la sala en vivo.', 'info');
+    };
+
+    window.switchLiveRoomTab = function(tab) {
+        currentLiveRoomModalTab = tab === 'board' ? 'board' : 'share';
+        document.getElementById('lr-tab-share')?.classList.toggle('is-active', currentLiveRoomModalTab === 'share');
+        document.getElementById('lr-tab-board')?.classList.toggle('is-active', currentLiveRoomModalTab === 'board');
+        renderLiveRoomDialogBody();
+    };
+
+    function renderLiveRoomDialogBody() {
+        const body = document.getElementById('live-room-dialog-body');
+        const tabs = document.getElementById('lr-tabs');
+        if (!body) return;
+        const room = window.__activeLiveRoom;
+        const cfg = getCurrentExamShareConfig();
+
+        if (!room) {
+            if (tabs) tabs.hidden = true;
+            const directUrl = buildDirectExamUrl(cfg);
+            const savedName = lrEscapeHtml(getSavedLiveRoomParticipantName());
+            const timeDesc = cfg.timeMinutes ? (cfg.timeMinutes + ' min') : 'Sin límite';
+            const waDirect = 'https://wa.me/?text=' + encodeURIComponent('Únete a rendir este simulacro ESBAS (' + cfg.bankLabel + '): ' + directUrl);
+
+            body.innerHTML =
+                '<div class="lr-card">' +
+                    '<div style="font-size:0.82rem;font-weight:800;color:#0369a1;">EXAMEN SELECCIONADO</div>' +
+                    '<div style="font-size:0.98rem;font-weight:800;margin-top:4px;">' + lrEscapeHtml(cfg.bankLabel) + '</div>' +
+                    '<div style="font-size:0.84rem;color:#475569;margin-top:2px;">Módulo: <strong>' + lrEscapeHtml(cfg.module) + '</strong> · Lección: <strong>' + lrEscapeHtml(cfg.lesson) + '</strong> · Tiempo: <strong>' + lrEscapeHtml(timeDesc) + '</strong></div>' +
+                '</div>' +
+                '<div class="lr-card">' +
+                    '<div style="font-size:0.95rem;font-weight:800;margin-bottom:8px;">🏆 Opción recomendada: Sala en Vivo con Ranking y QR</div>' +
+                    '<label class="lr-field-label" for="lr-host-name-input">Tu nombre o apodo para el ranking</label>' +
+                    '<input type="text" id="lr-host-name-input" class="lr-input" maxlength="40" value="' + savedName + '" placeholder="Ej. Somer / Anfitrión">' +
+                    '<div class="lr-radio-row">' +
+                        '<label class="lr-radio-card ' + (liveRoomDraftOrderMode === 'individual' ? 'is-selected' : '') + '" data-lr-order="individual" onclick="window.selectLiveRoomOrderMode(\'individual\')">' +
+                            '<input type="radio" name="lr-order" value="individual" ' + (liveRoomDraftOrderMode === 'individual' ? 'checked' : '') + '>' +
+                            '<span><strong>Aleatorio individual</strong><br><small>Cada participante recibe distinto orden de preguntas y alternativas.</small></span>' +
+                        '</label>' +
+                        '<label class="lr-radio-card ' + (liveRoomDraftOrderMode === 'same' ? 'is-selected' : '') + '" data-lr-order="same" onclick="window.selectLiveRoomOrderMode(\'same\')">' +
+                            '<input type="radio" name="lr-order" value="same" ' + (liveRoomDraftOrderMode === 'same' ? 'checked' : '') + '>' +
+                            '<span><strong>Mismo orden para todos</strong><br><small>Todos ven exactamente la misma secuencia para comentar juntos.</small></span>' +
+                        '</label>' +
+                    '</div>' +
+                    '<div class="lr-btn-row" style="margin-top:12px;">' +
+                        '<button type="button" id="lr-create-room-btn" class="lr-btn is-primary" onclick="window.createLiveRoomAndShare()">🏆 Crear Sala en Vivo con QR y Ranking</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="lr-card">' +
+                    '<div style="font-size:0.92rem;font-weight:800;margin-bottom:8px;">🔗 O compartir enlace directo rápido (sin ranking)</div>' +
+                    '<div class="lr-qr-layout">' +
+                        '<div class="lr-qr-box"><img src="' + getQrImageUrl(directUrl) + '" alt="Código QR enlace directo"></div>' +
+                        '<div>' +
+                            '<input type="text" readonly class="lr-share-url" value="' + lrEscapeHtml(directUrl) + '" onclick="this.select()">' +
+                            '<div class="lr-btn-row">' +
+                                '<button type="button" class="lr-btn is-primary" onclick="window.copyLiveRoomText(\'' + lrEscapeHtml(directUrl) + '\', \'Enlace directo copiado.\')">📋 Copiar enlace</button>' +
+                                '<a class="lr-btn is-whatsapp" target="_blank" rel="noopener" href="' + waDirect + '">💬 Enviar por WhatsApp</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            return;
+        }
+
+        if (tabs) tabs.hidden = false;
+        if (currentLiveRoomModalTab === 'board') {
+            body.innerHTML =
+                '<div class="lr-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+                    '<div><strong>Sala ' + lrEscapeHtml(room.code) + '</strong> · ' + lrEscapeHtml(room.bankLabel) + '</div>' +
+                    '<button type="button" class="lr-btn" onclick="window.leaveLiveRoom()">Salir de la sala</button>' +
+                '</div>' +
+                renderLeaderboardListHtml(window.__liveRoomParticipants || []);
+            return;
+        }
+
+        const roomUrl = buildDirectExamUrl(cfg, room.code);
+        const waRoom = 'https://wa.me/?text=' + encodeURIComponent('Únete a mi Sala ESBAS en vivo (' + room.bankLabel + ' · Código ' + room.code + '): ' + roomUrl);
+        const isSimActive = document.getElementById('sim-active')?.style.display !== 'none';
+
+        body.innerHTML =
+            '<div class="lr-card">' +
+                '<div class="lr-qr-layout">' +
+                    '<div class="lr-qr-box">' +
+                        '<img src="' + getQrImageUrl(roomUrl) + '" alt="Código QR Sala en Vivo ' + lrEscapeHtml(room.code) + '">' +
+                        '<span class="lr-room-code">' + lrEscapeHtml(room.code) + '</span>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div style="font-size:0.96rem;font-weight:800;color:#0f172a;">Escanea el QR o envía el enlace</div>' +
+                        '<p style="font-size:0.83rem;color:#475569;margin:6px 0 10px;">Cada participante responde de forma independiente en su dispositivo. Su avance aparecerá en la pestaña <strong>🏆 Ranking en vivo</strong>.</p>' +
+                        '<input type="text" readonly class="lr-share-url" value="' + lrEscapeHtml(roomUrl) + '" onclick="this.select()">' +
+                        '<div class="lr-btn-row">' +
+                            '<button type="button" class="lr-btn is-primary" onclick="window.copyLiveRoomText(\'' + lrEscapeHtml(roomUrl) + '\', \'Enlace de la sala copiado.\')">📋 Copiar enlace</button>' +
+                            '<a class="lr-btn is-whatsapp" target="_blank" rel="noopener" href="' + waRoom + '">💬 Enviar por WhatsApp</a>' +
+                            '<button type="button" class="lr-btn" onclick="window.switchLiveRoomTab(\'board\')">🏆 Ver Ranking (' + (window.__liveRoomParticipants?.length || 0) + ')</button>' +
+                        '</div>' +
+                        '<div class="lr-btn-row" style="margin-top:10px;">' +
+                            (!isSimActive ? '<button type="button" class="lr-btn is-primary" style="background:#16a34a;border-color:#15803d;" onclick="window.closeLiveRoomModal(); window.startSimulation();">🚀 Iniciar mi examen ahora</button>' : '') +
+                            '<button type="button" class="lr-btn" onclick="window.leaveLiveRoom()">Salir de la sala</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+    }
+
+    window.openLiveRoomModal = function(initialTab = 'share') {
+        if (!isBankShareable(currentSimulationBankType)) {
+            if (typeof window.showToast === 'function') {
+                window.showToast('Preguntados es un banco privado y no se puede compartir.', 'error');
+            }
+            return;
+        }
+        const dialog = document.getElementById('live-room-dialog');
+        if (!dialog) return;
+        currentLiveRoomModalTab = initialTab === 'board' ? 'board' : 'share';
+        document.getElementById('lr-tab-share')?.classList.toggle('is-active', currentLiveRoomModalTab === 'share');
+        document.getElementById('lr-tab-board')?.classList.toggle('is-active', currentLiveRoomModalTab === 'board');
+        renderLiveRoomDialogBody();
+        if (!dialog.dataset.backdropBound) {
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) window.closeLiveRoomModal();
+            });
+            dialog.dataset.backdropBound = '1';
+        }
+        if (typeof dialog.showModal === 'function') {
+            if (!dialog.open) dialog.showModal();
+        } else {
+            dialog.setAttribute('open', 'open');
+        }
+    };
+
+    window.closeLiveRoomModal = function() {
+        const dialog = document.getElementById('live-room-dialog');
+        if (!dialog) return;
+        if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+        else dialog.removeAttribute('open');
+    };
+
+    async function applySharedExamSelectionAndStart(cfg, roomObject = null) {
+        if (!cfg || !isBankShareable(cfg.bank)) return;
+        const cardBtn = document.querySelector('#sim-setup [onclick*="selectSimulationBank(\'' + cfg.bank + '\'"]');
+        await window.selectSimulationBank(cfg.bank, cardBtn || null);
+        if (cfg.module) {
+            window.refreshSimulationModuleDropdown(cfg.module);
+        }
+        const lessonSelect = document.getElementById('sim-lesson');
+        if (lessonSelect && cfg.lesson) {
+            const hasOption = Array.from(lessonSelect.options).some(opt => opt.value === String(cfg.lesson));
+            if (hasOption) {
+                lessonSelect.value = String(cfg.lesson);
+                window.refreshCustomSelect('sim-lesson');
+            }
+        }
+        if (cfg.timeMode === 'custom' && Number(cfg.timeMinutes) > 0) {
+            const customInput = document.getElementById('sim-time-custom-minutes');
+            if (customInput) customInput.value = String(cfg.timeMinutes);
+            if (typeof window.onCustomSimulationTimeInput === 'function') window.onCustomSimulationTimeInput(cfg.timeMinutes);
+        } else if (cfg.timeMode && typeof window.selectSimulationTimePreset === 'function') {
+            window.selectSimulationTimePreset(cfg.timeMode);
+        }
+        if (roomObject) {
+            window.__activeLiveRoom = roomObject;
+            subscribeToLiveRoomParticipants(roomObject.code);
+        }
+        window.updateLiveRoomButtonsUI();
+        await window.startSimulation();
+    }
+
+    window.confirmJoinLiveRoom = async function() {
+        const pending = window.__pendingJoinLiveRoom;
+        if (!pending || !isBankShareable(pending.bank)) return;
+        const input = document.getElementById('lr-join-name-input');
+        const name = (input?.value || '').trim().slice(0, 40) || 'Participante';
+        saveLiveRoomParticipantName(name);
+
+        const btn = document.getElementById('lr-join-confirm-btn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Entrando al examen...'; }
+
+        try {
+            const joinDialog = document.getElementById('live-room-join-dialog');
+            if (joinDialog && joinDialog.open) joinDialog.close();
+            await applySharedExamSelectionAndStart(pending, {
+                ...pending,
+                myParticipantId: getMyLiveRoomParticipantId(),
+                myName: name
+            });
+        } catch (err) {
+            console.error('Error al unirse a la sala:', err);
+            if (typeof window.showToast === 'function') window.showToast('No se pudo abrir el examen de la sala.', 'error');
+        } finally {
+            if (btn) { btn.disabled = false; btn.textContent = '🚀 Entrar al examen ahora'; }
+        }
+    };
+
+    async function handleIncomingSharedExamUrl() {
+        if (liveRoomIncomingHandled) return;
+        liveRoomIncomingHandled = true;
+        const params = new URLSearchParams(window.location.search);
+        const roomCode = (params.get('room') || '').trim().toUpperCase();
+        const directBank = (params.get('bank') || '').trim();
+
+        // Bloqueo explícito de Preguntados en URL compartida
+        if (directBank === 'real-final-2026') {
+            if (typeof window.showToast === 'function') {
+                window.showToast('Preguntados es privado y no puede abrirse mediante enlace compartido.', 'error');
+            }
+            return;
+        }
+
+        if (roomCode && roomCode.length >= 4 && roomCode.length <= 12) {
+            try {
+                const snap = await getDoc(doc(db, 'liveRooms', roomCode));
+                if (!snap.exists()) {
+                    if (typeof window.showToast === 'function') window.showToast('No se encontró la sala ' + roomCode + '.', 'error');
+                    return;
+                }
+                const room = snap.data() || {};
+                if (!isBankShareable(room.bank)) {
+                    if (typeof window.showToast === 'function') window.showToast('Esta sala no es válida para acceso compartido.', 'error');
+                    return;
+                }
+                window.__pendingJoinLiveRoom = { code: roomCode, ...room };
+                const summary = document.getElementById('lr-join-exam-summary');
+                if (summary) {
+                    const tDesc = room.timeMinutes ? (room.timeMinutes + ' min') : 'Tiempo sugerido / sin límite';
+                    summary.innerHTML =
+                        '<div style="font-size:0.78rem;font-weight:800;color:#0369a1;">SALA ' + lrEscapeHtml(roomCode) + ' · ANFITRIÓN: ' + lrEscapeHtml(room.hostName || 'Anfitrión') + '</div>' +
+                        '<div style="font-size:1rem;font-weight:800;margin-top:4px;">' + lrEscapeHtml(room.bankLabel || room.bank) + '</div>' +
+                        '<div style="font-size:0.84rem;color:#475569;margin-top:3px;">Módulo: <strong>' + lrEscapeHtml(room.module || 'all') + '</strong> · Lección: <strong>' + lrEscapeHtml(room.lesson || 'all') + '</strong> · Tiempo: <strong>' + lrEscapeHtml(tDesc) + '</strong></div>';
+                }
+                const nameInput = document.getElementById('lr-join-name-input');
+                if (nameInput) nameInput.value = getSavedLiveRoomParticipantName();
+                const joinDialog = document.getElementById('live-room-join-dialog');
+                if (joinDialog && typeof joinDialog.showModal === 'function') {
+                    joinDialog.showModal();
+                }
+            } catch (err) {
+                console.warn('Error al cargar sala compartida:', err);
+            }
+            return;
+        }
+
+        if (directBank && isBankShareable(directBank)) {
+            await applySharedExamSelectionAndStart({
+                bank: directBank,
+                module: params.get('mod') || 'all',
+                lesson: params.get('lesson') || 'all',
+                timeMode: params.get('tmode') || 'auto',
+                timeMinutes: Number(params.get('tmin') || 0) || null
+            }, null);
+        }
+    }
 </script>
 <script>
 (() => {
