@@ -216,11 +216,12 @@
           "opciones": {
             "a": "Dirección, especialmente si es diferente - descripción del edificio y de los ocupantes - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto de mando del incidente - establecimiento del mando.",
             "b": "Descripción del edificio y de los ocupantes - naturaleza y propagación del fuego - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto del mando del incidente - establecimiento del mando.",
-            "c": "Dirección - descripción del edificio y de los ocupantes - naturaleza y propagación del fuego - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto de mando del incidente - establecimiento del mando."
+            "c": "Dirección - descripción del edificio y de los ocupantes - naturaleza y propagación del fuego - modo de ataque seleccionado - problemas de rescate - instrucciones para las otras unidades - ubicación del puesto de mando del incidente - establecimiento del mando.",
+            "d": "Alternativa no disponible en el material original."
           },
           "respuesta_correcta": "c",
           "con_duda": false,
-          "observacion": "C. Versión completa: incluye dirección y naturaleza y propagación del fuego. Esta pregunta no figura en este manual. La alternativa D falta en el archivo original; no se habilita hasta completarla."
+          "observacion": "Clave C según la revisión. La alternativa D no está disponible en el material original y se muestra deshabilitada."
         },
         {
           "id": 16,
@@ -317,7 +318,7 @@
           },
           "respuesta_correcta": null,
           "con_duda": true,
-          "observacion": "Sin respuesta confirmada. El manual no presenta una lista de riesgos ocupacionales que permita establecer este conteo; no asignar una clave por inferencia."
+          "observacion": "Sin clave confirmada. El manual 2025 no presenta una lista de riesgos ocupacionales que permita establecer este conteo. Se incorpora al banco como pregunta sin calificación."
         },
         {
           "id": 23,
@@ -747,11 +748,12 @@
           "opciones": {
             "b": "Dar aviso a la jefatura y al área de psicología de mi UBO o departamental.",
             "c": "Comentar al jefe de la unidad para que él lo maneje.",
-            "d": "Alejarme porque cambió su carácter."
+            "d": "Alejarme porque cambió su carácter.",
+            "a": "Alternativa no disponible en el material original."
           },
           "respuesta_correcta": "b",
           "con_duda": false,
-          "observacion": "B. El manual recomienda buscar apoyo en compañeros o familiares y pedir orientación al Departamento de Psicología (MP 07-9). La alternativa A falta en el archivo original; no se habilita hasta completarla."
+          "observacion": "Clave B según la revisión (MP 07-9). La alternativa A no está disponible en el material original y se muestra deshabilitada."
         }
       ]
     },
@@ -1492,7 +1494,7 @@
           },
           "respuesta_correcta": "d",
           "con_duda": true,
-          "observacion": "Respuesta tentativa: D. Se mantiene en revisión por ser la de menor seguridad; la opción C también es cuestionable porque menciona mitones, que tampoco son un componente estándar."
+          "observacion": "Clave tentativa D según la revisión; se incorpora al banco, pero queda señalada para validación porque la alternativa C también es cuestionable (menciona mitones)."
         },
         {
           "id": 112,
