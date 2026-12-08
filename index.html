@@ -4428,6 +4428,18 @@
                         </span>
                         <span class="bank-mode-check" aria-hidden="true">✓</span>
                     </button>
+                    <button class="bank-mode-card bank-mode-real bank-mode-esbas-2025" type="button" id="btn-bank-esbas-2025" aria-pressed="false" onclick="selectSimulationBank('esbas-2025', this)">
+                        <span class="bank-mode-symbol" aria-hidden="true">📘</span>
+                        <span class="bank-mode-card-copy">
+                            <span class="bank-mode-title">ESBAS 2025</span>
+                            <span class="bank-mode-description">Banco del CFBB-Ver-2025. Exclusivamente Módulo I, lecciones 1 a 9; las preguntas pendientes no se incluyen en los simulacros.</span>
+                            <span class="bank-mode-meta">
+                                <span class="bank-mode-count" id="bank-esbas-2025-count">137 preguntas disponibles</span>
+                                <span class="bank-mode-badge" id="bank-esbas-2025-pending">14 por revisar</span>
+                            </span>
+                        </span>
+                        <span class="bank-mode-check" aria-hidden="true">✓</span>
+                    </button>
                     <button class="bank-mode-card bank-mode-real" type="button" id="btn-bank-real-final-2026" aria-pressed="false" onclick="selectSimulationBank('real-final-2026', this)">
                         <span class="bank-mode-symbol" aria-hidden="true">▤</span>
                         <span class="bank-mode-card-copy">
@@ -5283,6 +5295,8 @@
     let cachedAdvancedAIQuestionBank = null;
     let cachedDateAIQuestionBank = null;
     let cachedNFPAQuestionBank = null;
+    let cachedEsbas2025QuestionBank = null;
+    let esbas2025PendingQuestionCount = 0;
     let currentSimulationBankType = 'advanced-ai'; // ai (banco original de 400) | advanced-ai | basic-ai | intermediate-ai | dates-ai | nfpa-ai | real
     let currentSimulationContext = { module: 'all', lesson: 'all', bankType: 'advanced-ai' };
 
@@ -5310,6 +5324,9 @@
         }
         if (currentSimulationBankType === 'nfpa-ai') {
             return Array.isArray(cachedNFPAQuestionBank) ? cachedNFPAQuestionBank : [];
+        }
+        if (currentSimulationBankType === 'esbas-2025') {
+            return Array.isArray(cachedEsbas2025QuestionBank) ? cachedEsbas2025QuestionBank : [];
         }
         if (Array.isArray(appData.questions) && appData.questions.length) return appData.questions;
         return Array.isArray(cachedPublicQuestionBank) ? cachedPublicQuestionBank : [];
@@ -5408,6 +5425,88 @@
         const rawBank = await response.json();
         cachedRealQuestionBank = normalizeRealQuestionBank(rawBank);
         return cachedRealQuestionBank;
+    }
+
+    function normalizeEsbas2025QuestionBank(rawBank) {
+        if (!rawBank || rawBank.modulo !== 'Módulo I' || !Array.isArray(rawBank.lecciones)) {
+            throw new Error('El archivo ESBAS 2025 no tiene la estructura esperada para el Módulo I.');
+        }
+        const questions = [];
+        const ids = new Set();
+        let registeredCount = 0;
+        let pendingCount = 0;
+
+        rawBank.lecciones.forEach(lessonEntry => {
+            const lessonNumber = Number(lessonEntry?.numero_leccion);
+            if (!Number.isInteger(lessonNumber) || lessonNumber < 1 || lessonNumber > 9) return;
+            if (!Array.isArray(lessonEntry.preguntas)) {
+                throw new Error('El banco ESBAS 2025 contiene una lección incompleta.');
+            }
+            lessonEntry.preguntas.forEach(question => {
+                registeredCount++;
+                const answer = String(question?.respuesta_correcta || '').toLowerCase();
+                const hasOptions = ['a', 'b', 'c', 'd'].every(key =>
+                    typeof question?.opciones?.[key] === 'string' && question.opciones[key].trim().length > 0
+                );
+                if (!question || question.con_duda === true || !String(question.pregunta || '').trim() ||
+                    !hasOptions || !['a', 'b', 'c', 'd'].includes(answer)) {
+                    pendingCount++;
+                    return;
+                }
+
+                const sourceId = String(question.id || '');
+                const id = 'esbas-2025-m1-l' + lessonNumber + '-q' + sourceId;
+                if (!sourceId || ids.has(id)) {
+                    throw new Error('El banco ESBAS 2025 contiene identificadores vacíos o duplicados.');
+                }
+                ids.add(id);
+                questions.push({
+                    id,
+                    modulo: 'Módulo I',
+                    tipo: 'leccion',
+                    leccion_num: lessonNumber,
+                    leccion_nombre: String(lessonEntry.titulo || 'Lección ' + lessonNumber),
+                    examen_modulo_num: null,
+                    pregunta_num: Number(question.id) || registeredCount,
+                    pregunta_global: null,
+                    pregunta: String(question.pregunta).trim(),
+                    opciones: {
+                        a: String(question.opciones.a).trim(),
+                        b: String(question.opciones.b).trim(),
+                        c: String(question.opciones.c).trim(),
+                        d: String(question.opciones.d).trim()
+                    },
+                    respuesta: answer,
+                    sustento: String(question.observacion || ''),
+                    _source: 'esbas-2025'
+                });
+            });
+        });
+
+        const expected = Number(rawBank.total_preguntas || registeredCount);
+        if (registeredCount !== expected || !questions.length) {
+            throw new Error('La cantidad de preguntas ESBAS 2025 no coincide con el total registrado.');
+        }
+        return { questions, pendingCount, registeredCount };
+    }
+
+    async function loadEsbas2025QuestionBank() {
+        if (cachedEsbas2025QuestionBank) return cachedEsbas2025QuestionBank;
+        const response = await fetch('./data/ESBAS-2025-Modulo-I.json', {
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error('No se pudo cargar el banco ESBAS 2025 (' + response.status + ').');
+        const rawBank = await response.json();
+        const normalized = normalizeEsbas2025QuestionBank(rawBank);
+        cachedEsbas2025QuestionBank = normalized.questions;
+        esbas2025PendingQuestionCount = normalized.pendingCount;
+
+        const countLabel = document.getElementById('bank-esbas-2025-count');
+        const pendingLabel = document.getElementById('bank-esbas-2025-pending');
+        if (countLabel) countLabel.textContent = cachedEsbas2025QuestionBank.length + ' preguntas disponibles';
+        if (pendingLabel) pendingLabel.textContent = esbas2025PendingQuestionCount + ' por revisar';
+        return cachedEsbas2025QuestionBank;
     }
 
     function classifyRealFinal2026StudyFocus(statement) {
@@ -6301,7 +6400,7 @@
     }
 
     window.selectSimulationBank = async function(type, button) {
-        const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026'];
+        const allowedTypes = ['ai', 'advanced-ai', 'basic-ai', 'intermediate-ai', 'dates-ai', 'nfpa-ai', 'real', 'real-final-2026', 'esbas-2025'];
         const nextType = allowedTypes.includes(type) ? type : 'advanced-ai';
         if (nextType === 'real-final-2026' && !cachedRealFinal2026QuestionBank) {
             const unlocked = await unlockProtectedExamWithDialog();
@@ -6311,6 +6410,7 @@
             document.getElementById('btn-bank-ai'),
             document.getElementById('btn-bank-advanced-ai'),
             document.getElementById('btn-bank-real'),
+            document.getElementById('btn-bank-esbas-2025'),
             document.getElementById('btn-bank-real-final-2026'),
             document.getElementById('btn-bank-basic-ai'),
             document.getElementById('btn-bank-intermediate-ai'),
@@ -6328,6 +6428,8 @@
             setAppLoading(true, 'Cargando preguntas nivel avanzado con IA', 'Preparando las 500 preguntas integradoras y los exámenes finales…', '✧');
         } else if (nextType === 'real' && !cachedRealQuestionBank) {
             setAppLoading(true, 'Cargando preguntas reales', 'Preparando las preguntas recopiladas de tus evaluaciones…', '📚');
+        } else if (nextType === 'esbas-2025' && !cachedEsbas2025QuestionBank) {
+            setAppLoading(true, 'Cargando ESBAS 2025', 'Preparando las preguntas del Módulo I, lecciones 1 a 9…', '📘');
         } else if (nextType === 'basic-ai' && !cachedBasicAIQuestionBank) {
             setAppLoading(true, 'Cargando preguntas nivel básico con IA', 'Preparando las 500 preguntas básicas y los exámenes finales…', '✧');
         } else if (nextType === 'intermediate-ai' && !cachedIntermediateAIQuestionBank) {
@@ -6344,6 +6446,8 @@
                 await loadAdvancedAIQuestionBank();
             } else if (nextType === 'real') {
                 await loadRealQuestionBank();
+            } else if (nextType === 'esbas-2025') {
+                await loadEsbas2025QuestionBank();
             } else if (nextType === 'real-final-2026') {
                 if (!cachedRealFinal2026QuestionBank) {
                     throw new Error('Debes iniciar sesión para abrir Preguntados.');
@@ -6366,6 +6470,7 @@
                 'ai': 'btn-bank-ai',
                 'advanced-ai': 'btn-bank-advanced-ai',
                 'real': 'btn-bank-real',
+                'esbas-2025': 'btn-bank-esbas-2025',
                 'real-final-2026': 'btn-bank-real-final-2026',
                 'basic-ai': 'btn-bank-basic-ai',
                 'intermediate-ai': 'btn-bank-intermediate-ai',
@@ -6381,6 +6486,10 @@
             if (aiCount && cachedPublicQuestionBank) aiCount.textContent = cachedPublicQuestionBank.length + ' preguntas';
             const realCount = document.getElementById('bank-real-count');
             if (realCount && cachedRealQuestionBank) realCount.textContent = cachedRealQuestionBank.length + ' preguntas registradas';
+            const esbas2025Count = document.getElementById('bank-esbas-2025-count');
+            if (esbas2025Count && cachedEsbas2025QuestionBank) esbas2025Count.textContent = cachedEsbas2025QuestionBank.length + ' preguntas disponibles';
+            const esbas2025Pending = document.getElementById('bank-esbas-2025-pending');
+            if (esbas2025Pending && cachedEsbas2025QuestionBank) esbas2025Pending.textContent = esbas2025PendingQuestionCount + ' por revisar';
             const realFinal2026Count = document.getElementById('bank-real-final-2026-count');
             if (realFinal2026Count && cachedRealFinal2026QuestionBank) realFinal2026Count.textContent = cachedRealFinal2026QuestionBank.length + ' preguntas';
             const advancedCount = document.getElementById('bank-advanced-ai-count');
@@ -9429,6 +9538,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                     await loadAdvancedAIQuestionBank();
                 } else if (currentSimulationBankType === 'real') {
                     await loadRealQuestionBank();
+                } else if (currentSimulationBankType === 'esbas-2025') {
+                    await loadEsbas2025QuestionBank();
                 } else if (currentSimulationBankType === 'real-final-2026') {
                     await loadRealFinal2026QuestionBank();
                 } else if (currentSimulationBankType === 'basic-ai') {
@@ -9498,7 +9609,9 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
                 const timeText = timeLimitMinutes
                     ? ' Tiempo límite: ' + timeLimitMinutes + ' minutos.'
                     : ' Esta práctica combinada no tiene un límite de tiempo asignado.';
-                if (currentSimulationBankType === 'advanced-ai') {
+                if (currentSimulationBankType === 'esbas-2025') {
+                    modeNote.textContent = 'ESBAS 2025: se utilizaron ' + cachedEsbas2025QuestionBank.length + ' preguntas del Módulo I, lecciones 1 a 9. Las preguntas pendientes de revisión no se incluyen. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
+                } else if (currentSimulationBankType === 'advanced-ai') {
                     modeNote.textContent = 'Preguntas nivel avanzado con IA: se utilizaron únicamente preguntas de tu banco avanzado. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
                 } else if (currentSimulationBankType === 'real') {
                     modeNote.textContent = 'Preguntas reales: se utilizaron únicamente preguntas de tu banco real. Este intento se corrige en este dispositivo y no se guarda en Firebase.' + timeText;
@@ -9550,6 +9663,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         if (currentSimulationBankType === 'real') {
             const realBank = Array.isArray(cachedRealQuestionBank) ? cachedRealQuestionBank : [];
             const source = realBank.find(question =>
+                String(question.id) === String(simQuestion.id) && hasAnswerKey(question)
+            ) || simQuestion;
+            return applyAttemptOrder(source);
+        }
+        if (currentSimulationBankType === 'esbas-2025') {
+            const esbasBank = Array.isArray(cachedEsbas2025QuestionBank) ? cachedEsbas2025QuestionBank : [];
+            const source = esbasBank.find(question =>
                 String(question.id) === String(simQuestion.id) && hasAnswerKey(question)
             ) || simQuestion;
             return applyAttemptOrder(source);
@@ -10124,15 +10244,19 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             const timeText = timeLimitMinutes
                 ? ' Tiempo límite: ' + timeLimitMinutes + ' minutos.'
                 : ' Esta práctica combinada no tiene límite de tiempo.';
-            modeNote.textContent = currentSimulationBankType === 'real'
-                ? 'Repetición de preguntas reales: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
-                : (currentSimulationBankType === 'basic-ai'
-                    ? 'Repetición de Preguntas Básicas con IA: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
-                    : (currentSimulationBankType === 'intermediate-ai'
-                        ? 'Repetición de Preguntas Intermedias con IA: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
-                        : (currentUser?.isPublicVisitor
-                        ? 'Repetición del mismo examen en acceso público. Se conservaron las mismas preguntas y el resultado no se guardará en Firebase.' + timeText
-                        : 'Repetición del mismo examen: se conservaron las mismas preguntas y el mismo orden. Este nuevo intento se corregirá en este dispositivo y no se guardará en Firebase.' + timeText)));
+            if (currentSimulationBankType === 'esbas-2025') {
+                modeNote.textContent = 'Repetición de ESBAS 2025: se mantuvo el mismo conjunto de preguntas del Módulo I.' + timeText;
+            } else {
+                modeNote.textContent = currentSimulationBankType === 'real'
+                    ? 'Repetición de preguntas reales: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
+                    : (currentSimulationBankType === 'basic-ai'
+                        ? 'Repetición de Preguntas Básicas con IA: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
+                        : (currentSimulationBankType === 'intermediate-ai'
+                            ? 'Repetición de Preguntas Intermedias con IA: se conservó el mismo conjunto de preguntas. La corrección se realizará en este dispositivo y este nuevo intento no se guardará en Firebase.' + timeText
+                            : (currentUser?.isPublicVisitor
+                            ? 'Repetición del mismo examen en acceso público. Se conservaron las mismas preguntas y el resultado no se guardará en Firebase.' + timeText
+                            : 'Repetición del mismo examen: se conservaron las mismas preguntas y el mismo orden. Este nuevo intento se corregirá en este dispositivo y no se guardará en Firebase.' + timeText)));
+            }
         }
 
         window.updateSimulationSessionHeading();
