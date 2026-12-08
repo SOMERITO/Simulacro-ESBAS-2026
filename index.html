@@ -5622,6 +5622,22 @@
 
     async function loadEsbas2025QuestionBank() {
         if (cachedEsbas2025QuestionBank) return cachedEsbas2025QuestionBank;
+        const response = await fetch('./data/ESBAS-2025-Modulo-I.json', {
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error('No se pudo cargar el banco ESBAS 2025 (' + response.status + ').');
+        const rawBank = await response.json();
+        const normalized = normalizeEsbas2025QuestionBank(rawBank);
+        cachedEsbas2025QuestionBank = normalized.questions;
+        esbas2025PendingQuestionCount = normalized.pendingCount;
+
+        const countLabel = document.getElementById('bank-esbas-2025-count');
+        const pendingLabel = document.getElementById('bank-esbas-2025-pending');
+        if (countLabel) countLabel.textContent = cachedEsbas2025QuestionBank.length + ' preguntas disponibles';
+        if (pendingLabel) pendingLabel.textContent = esbas2025PendingQuestionCount + ' con observaciones';
+        return cachedEsbas2025QuestionBank;
+    }
 
     function normalizeLoMasPreguntableQuestionBank(rawBank) {
         const moduleNames = {1: 'Módulo I', 2: 'Módulo II', 3: 'Módulo III'};
@@ -5667,7 +5683,7 @@
                     d: options[3].trim()
                 },
                 respuesta: answerKeys[answerIndex],
-                sustento: explanation + (reference ? (explanation ? '\n' : '') + 'Referencia: ' + reference : ''),
+                sustento: explanation + (reference ? (explanation ? '\\n' : '') + 'Referencia: ' + reference : ''),
                 _source: 'lo-mas-preguntable'
             };
         };
@@ -5750,22 +5766,6 @@
         const countLabel = document.getElementById('bank-lo-mas-preguntable-count');
         if (countLabel) countLabel.textContent = cachedLoMasPreguntableQuestionBank.length + ' preguntas';
         return cachedLoMasPreguntableQuestionBank;
-    }
-        const response = await fetch('./data/ESBAS-2025-Modulo-I.json', {
-            cache: 'no-store',
-            headers: { 'Accept': 'application/json' }
-        });
-        if (!response.ok) throw new Error('No se pudo cargar el banco ESBAS 2025 (' + response.status + ').');
-        const rawBank = await response.json();
-        const normalized = normalizeEsbas2025QuestionBank(rawBank);
-        cachedEsbas2025QuestionBank = normalized.questions;
-        esbas2025PendingQuestionCount = normalized.pendingCount;
-
-        const countLabel = document.getElementById('bank-esbas-2025-count');
-        const pendingLabel = document.getElementById('bank-esbas-2025-pending');
-        if (countLabel) countLabel.textContent = cachedEsbas2025QuestionBank.length + ' preguntas disponibles';
-        if (pendingLabel) pendingLabel.textContent = esbas2025PendingQuestionCount + ' con observaciones';
-        return cachedEsbas2025QuestionBank;
     }
 
     function classifyRealFinal2026StudyFocus(statement) {
