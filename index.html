@@ -4215,6 +4215,35 @@
         color: #92400e;
         line-height: 1.45;
     }
+    /* === Botón Modo Examen Real (ocultar corrección inmediata) === */
+    .btn-sim-blind {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1.5px solid #4f46e5;
+        background: #eef2ff;
+        color: #3730a3;
+        font-weight: 700;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-sim-blind:hover {
+        background: #e0e7ff;
+    }
+    .btn-sim-blind.is-active {
+        background: #4f46e5;
+        color: #ffffff;
+        border-color: #4338ca;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .option-item.is-blind-selected {
+        border-color: #4f46e5 !important;
+        background: #eef2ff !important;
+        color: #1e1b4b !important;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.18);
+    }
+    .option-item.is-blind-selected .sim-option-letter {
+        color: #4338ca;
+    }
 </style>
 </head>
 <body>
@@ -4551,6 +4580,7 @@
                     <strong id="sim-time-remaining">15:00</strong>
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <button class="btn btn-sim-blind" id="btn-sim-blind-mode" type="button" aria-pressed="false" onclick="window.toggleSimulationBlindMode()" title="Oculta si tu respuesta es correcta o incorrecta hasta terminar el examen">👁️ Ocultar respuestas</button>
                     <button class="btn" id="btn-sim-finish-early" type="button" style="background:var(--success); color:#ffffff;" onclick="finishSimulation()" aria-label="Terminar el examen ahora y calificar las preguntas respondidas">Terminar examen ✔</button>
                     <button class="btn btn-outline sim-cancel-button" onclick="cancelSimulation()">Cancelar examen</button>
                 </div>
@@ -5199,6 +5229,60 @@
     let simulationFinishing = false;
     let userAnswers = {};
     let unsureQuestionIds = new Set();
+    const SIM_BLIND_MODE_KEY = 'esbas_sim_hide_feedback';
+    let simulationHideFeedbackMode = (() => {
+        try { return window.localStorage.getItem(SIM_BLIND_MODE_KEY) === '1'; } catch (_) { return false; }
+    })();
+
+    function updateSimulationBlindModeButton() {
+        const btn = document.getElementById('btn-sim-blind-mode');
+        if (!btn) return;
+        btn.classList.toggle('is-active', simulationHideFeedbackMode);
+        btn.setAttribute('aria-pressed', String(simulationHideFeedbackMode));
+        btn.textContent = simulationHideFeedbackMode ? '🙈 Modo examen real: ON' : '👁️ Ocultar respuestas';
+    }
+
+    function renderBlindSelection(simQuestion, selectedKey) {
+        const questionIndex = currentSimulationQuestions.findIndex(q => String(q.id) === String(simQuestion.id));
+        if (questionIndex < 0) return;
+        const card = document.getElementById('sim-q-card-' + questionIndex);
+        if (!card) return;
+        const chosenKey = String(selectedKey || '').trim().toLowerCase();
+        card.querySelectorAll('.option-item[data-option-key]').forEach(option => {
+            const key = String(option.dataset.optionKey || '').toLowerCase();
+            option.classList.remove('selected', 'is-correct', 'is-incorrect', 'is-dimmed', 'is-blind-selected');
+            if (chosenKey && key === chosenKey) option.classList.add('is-blind-selected');
+            option.setAttribute('aria-pressed', String(Boolean(chosenKey && key === chosenKey)));
+            option.setAttribute('aria-disabled', 'false');
+            option.tabIndex = 0;
+        });
+        const feedback = card.querySelector('.sim-feedback');
+        if (feedback) feedback.hidden = true;
+        const unsureBar = card.querySelector('.sim-unsure-bar');
+        if (unsureBar) unsureBar.hidden = true;
+    }
+
+    window.toggleSimulationBlindMode = function() {
+        simulationHideFeedbackMode = !simulationHideFeedbackMode;
+        try { window.localStorage.setItem(SIM_BLIND_MODE_KEY, simulationHideFeedbackMode ? '1' : '0'); } catch (_) {}
+        updateSimulationBlindModeButton();
+        currentSimulationQuestions.forEach(q => {
+            const chosen = userAnswers[q.id];
+            if (simulationHideFeedbackMode) {
+                renderBlindSelection(q, chosen || '');
+            } else if (chosen) {
+                renderImmediateFeedback(q, chosen);
+            }
+        });
+        if (typeof window.showToast === 'function') {
+            window.showToast(
+                simulationHideFeedbackMode
+                    ? 'Modo examen real activado: tus respuestas se corregirán solo al terminar.'
+                    : 'Corrección inmediata activada nuevamente.',
+                'info'
+            );
+        }
+    };
     let currentSimIndex = 0;
     let activeModuleFilter = 'all';
     let activeLessonFilter = 'all';
@@ -7855,7 +7939,7 @@
             }
             return sameModule && sameLesson;
         });
-        return currentSimulationBankType === 'real-final-2026' ? selected : shuffleQuestionList(selected);
+        return shuffleQuestionList(selected).map(shuffleSimulationQuestionAlternatives);
     }
 
 const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
@@ -9811,7 +9895,7 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         card.querySelectorAll('.option-item[data-option-key]').forEach(option => {
             if (option.getAttribute('aria-disabled') === 'true') return;
             const key = String(option.dataset.optionKey || '').toLowerCase();
-            option.classList.remove('selected', 'is-correct', 'is-incorrect', 'is-dimmed');
+            option.classList.remove('selected', 'is-correct', 'is-incorrect', 'is-dimmed', 'is-blind-selected');
             if (key === correctKey) option.classList.add('is-correct');
             else if (key === chosenKey) option.classList.add('is-incorrect');
             else option.classList.add('is-dimmed');
@@ -9980,8 +10064,13 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const currentQuestion = currentSimulationQuestions[index];
         const progress = document.getElementById('sim-progress');
         if (progress) progress.innerText = 'Pregunta ' + (index + 1) + ' de ' + currentSimulationQuestions.length;
+        updateSimulationBlindModeButton();
         if (currentQuestion && userAnswers[currentQuestion.id]) {
-            renderImmediateFeedback(currentQuestion, userAnswers[currentQuestion.id]);
+            if (simulationHideFeedbackMode) {
+                renderBlindSelection(currentQuestion, userAnswers[currentQuestion.id]);
+            } else {
+                renderImmediateFeedback(currentQuestion, userAnswers[currentQuestion.id]);
+            }
         }
         window.updateSimulationProgress();
         const navigationFooter = document.querySelector('#sim-active .sim-nav-footer');
@@ -10014,10 +10103,14 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         const answerKey = String(selectedKey || '').toLowerCase();
         if (!question || !['a','b','c','d'].includes(answerKey)) return;
         if (Array.isArray(question.opciones_no_disponibles) && question.opciones_no_disponibles.includes(answerKey)) return;
-        if (Object.prototype.hasOwnProperty.call(userAnswers, question.id)) return;
+        if (!simulationHideFeedbackMode && Object.prototype.hasOwnProperty.call(userAnswers, question.id)) return;
 
         userAnswers[question.id] = answerKey;
-        renderImmediateFeedback(question, answerKey);
+        if (simulationHideFeedbackMode) {
+            renderBlindSelection(question, answerKey);
+        } else {
+            renderImmediateFeedback(question, answerKey);
+        }
         window.updateSimulationProgress();
     };
 
@@ -10196,15 +10289,11 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
         }
 
         // Recupera la pregunta con su clave original antes de preparar el nuevo intento.
-        currentSimulationQuestions = failedQuestions.map(question => {
+        currentSimulationQuestions = shuffleQuestionList(failedQuestions).map(question => {
             const source = getSimulationQuestionSource(question);
             const cleanQuestion = { ...source };
             delete cleanQuestion._optionsShuffledForAttempt;
-
-            // El examen final real conserva exactamente las alternativas originales.
-            return currentSimulationBankType === 'real-final-2026'
-                ? cleanQuestion
-                : shuffleSimulationQuestionAlternatives(cleanQuestion);
+            return shuffleSimulationQuestionAlternatives(cleanQuestion);
         });
 
         currentSimulationContext = {
@@ -10264,10 +10353,8 @@ const OFFICIAL_ESBAS_LESSON_TITLES = Object.freeze({
             return;
         }
 
-        // Se conserva el mismo conjunto de preguntas y se mezclan las alternativas para este nuevo intento.
-        if (currentSimulationBankType !== 'real-final-2026') {
-            currentSimulationQuestions = currentSimulationQuestions.map(shuffleSimulationQuestionAlternatives);
-        }
+        // Se mezclan tanto el orden de las preguntas como sus alternativas en todos los bancos.
+        currentSimulationQuestions = shuffleQuestionList(currentSimulationQuestions).map(shuffleSimulationQuestionAlternatives);
         currentSimulationSessionId = null;
         currentSimulationMode = 'local';
         userAnswers = {};
